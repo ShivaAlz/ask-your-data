@@ -881,3 +881,23 @@ body {
     display: none;
   }
 }
+
+.plain-findings {
+  margin-bottom: 16px;
+  max-width: 760px;
+}
+
+.plain-findings ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.plain-findings li {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.plain-findings li strong {
+  color: var(--text-primary);
+}
