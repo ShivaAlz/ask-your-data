@@ -48,14 +48,14 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 - England, Scotland and Wales are separate countries in the source; "United Kingdom" is used by a few studies.
 - 68 studies do not report a male:female ratio, 15 do not report a sample size.
 
-## Round 3: frontend (Dashboard page)
+## Round 3: frontend (Dashboard page) (done)
 
 - [x] Vite + React + TypeScript + Recharts app in `web/` (`npm run dev`)
-- [x] Dashboard: 4 stat tiles and 6 charts (prevalence by year scatter, by decade, male:female ratio, top countries, by sample size) with a region filter; every chart has a table view; light and dark mode
+- [x] Dashboard: headline insight, "1 in N children" pictogram, boys:girls figures, scatter with DSM editions, world map, decade and ratio lines, country and sample size bars; region highlight (selected vs all studies); every chart has a table view; light and dark mode
 - [x] Ask page placeholder with example questions; hash routing (`#/`, `#/ask`) for GitHub Pages
 - [x] Export script now writes straight to `web/public/data/`
 - [x] GitHub Actions workflow `.github/workflows/deploy-pages.yml`
-- [ ] GitHub repo `ask-your-data` (Shiva creates it), first push, turn on Pages (Source: GitHub Actions)
+- [x] GitHub repo ShivaAlz/ask-your-data, Pages from GitHub Actions. Live: https://shivaalz.github.io/ask-your-data/
 
 ## Round 4: Ask page backend
 
