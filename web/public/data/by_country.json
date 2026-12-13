@@ -1,0 +1,366 @@
+{
+  "query": "02_by_country.sql",
+  "generatedAt": "2026-12-13T07:27:14.930Z",
+  "rows": [
+    {
+      "region": "North America",
+      "country": "USA",
+      "studies": 59,
+      "prevalence_sum": 716.2339999999999,
+      "avg_prevalence_per_1000": 12.14,
+      "total_sample_size": 79669014
+    },
+    {
+      "region": "Europe",
+      "country": "England",
+      "studies": 16,
+      "prevalence_sum": 104.29999999999998,
+      "avg_prevalence_per_1000": 6.52,
+      "total_sample_size": 8063035
+    },
+    {
+      "region": "Europe",
+      "country": "Sweden",
+      "studies": 14,
+      "prevalence_sum": 95.7,
+      "avg_prevalence_per_1000": 6.84,
+      "total_sample_size": 5025798
+    },
+    {
+      "region": "North America",
+      "country": "Canada",
+      "studies": 11,
+      "prevalence_sum": 94.09,
+      "avg_prevalence_per_1000": 8.55,
+      "total_sample_size": 4536704
+    },
+    {
+      "region": "Oceania",
+      "country": "Australia",
+      "studies": 9,
+      "prevalence_sum": 134.31,
+      "avg_prevalence_per_1000": 14.92,
+      "total_sample_size": 1099616
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "Japan",
+      "studies": 8,
+      "prevalence_sum": 62.185,
+      "avg_prevalence_per_1000": 7.77,
+      "total_sample_size": 774227
+    },
+    {
+      "region": "Europe",
+      "country": "Denmark",
+      "studies": 8,
+      "prevalence_sum": 53.88999999999999,
+      "avg_prevalence_per_1000": 6.74,
+      "total_sample_size": 2472839
+    },
+    {
+      "region": "Europe",
+      "country": "Spain",
+      "studies": 7,
+      "prevalence_sum": 81.85000000000001,
+      "avg_prevalence_per_1000": 11.69,
+      "total_sample_size": 1354769
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "China",
+      "studies": 7,
+      "prevalence_sum": 35.908,
+      "avg_prevalence_per_1000": 5.13,
+      "total_sample_size": 4470695
+    },
+    {
+      "region": "Europe",
+      "country": "France",
+      "studies": 5,
+      "prevalence_sum": 8.73,
+      "avg_prevalence_per_1000": 1.75,
+      "total_sample_size": 1043094
+    },
+    {
+      "region": "Europe",
+      "country": "Norway",
+      "studies": 5,
+      "prevalence_sum": 23.54,
+      "avg_prevalence_per_1000": 4.71,
+      "total_sample_size": 1631986
+    },
+    {
+      "region": "Europe",
+      "country": "United Kingdom",
+      "studies": 4,
+      "prevalence_sum": 36.01,
+      "avg_prevalence_per_1000": 9,
+      "total_sample_size": 286254
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "South Korea",
+      "studies": 4,
+      "prevalence_sum": 55.629999999999995,
+      "avg_prevalence_per_1000": 13.91,
+      "total_sample_size": 56573955
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "Taiwan",
+      "studies": 4,
+      "prevalence_sum": 17.64,
+      "avg_prevalence_per_1000": 4.41,
+      "total_sample_size": 5690743
+    },
+    {
+      "region": "South Asia",
+      "country": "India",
+      "studies": 4,
+      "prevalence_sum": 20.13,
+      "avg_prevalence_per_1000": 5.03,
+      "total_sample_size": 62363
+    },
+    {
+      "region": "Middle East",
+      "country": "Iran",
+      "studies": 3,
+      "prevalence_sum": 11.950000000000001,
+      "avg_prevalence_per_1000": 3.98,
+      "total_sample_size": 1352678
+    },
+    {
+      "region": "Europe",
+      "country": "Wales",
+      "studies": 3,
+      "prevalence_sum": 8.86,
+      "avg_prevalence_per_1000": 2.95,
+      "total_sample_size": 124212
+    },
+    {
+      "region": "Europe",
+      "country": "Finland",
+      "studies": 3,
+      "prevalence_sum": 17.29,
+      "avg_prevalence_per_1000": 5.76,
+      "total_sample_size": 1236950
+    },
+    {
+      "region": "Africa",
+      "country": "Nigeria",
+      "studies": 2,
+      "prevalence_sum": 30.33,
+      "avg_prevalence_per_1000": 15.17,
+      "total_sample_size": 3732
+    },
+    {
+      "region": "Europe",
+      "country": "Ireland",
+      "studies": 2,
+      "prevalence_sum": 10.43,
+      "avg_prevalence_per_1000": 5.22,
+      "total_sample_size": 70589
+    },
+    {
+      "region": "Europe",
+      "country": "Iceland",
+      "studies": 2,
+      "prevalence_sum": 13.32,
+      "avg_prevalence_per_1000": 6.66,
+      "total_sample_size": 65382
+    },
+    {
+      "region": "Europe",
+      "country": "Germany",
+      "studies": 2,
+      "prevalence_sum": 3.9899999999999998,
+      "avg_prevalence_per_1000": 2,
+      "total_sample_size": 6679616
+    },
+    {
+      "region": "Europe",
+      "country": "Scotland",
+      "studies": 2,
+      "prevalence_sum": 6.1899999999999995,
+      "avg_prevalence_per_1000": 3.1,
+      "total_sample_size": 3881245
+    },
+    {
+      "region": "Middle East",
+      "country": "Oman",
+      "studies": 2,
+      "prevalence_sum": 2.18,
+      "avg_prevalence_per_1000": 1.09,
+      "total_sample_size": 1636568
+    },
+    {
+      "region": "Middle East",
+      "country": "United Arab Emirates",
+      "studies": 1,
+      "prevalence_sum": 2.9,
+      "avg_prevalence_per_1000": 2.9,
+      "total_sample_size": 694
+    },
+    {
+      "region": "Middle East",
+      "country": "Bahrain",
+      "studies": 1,
+      "prevalence_sum": 0.43,
+      "avg_prevalence_per_1000": 0.43,
+      "total_sample_size": null
+    },
+    {
+      "region": "Africa",
+      "country": "Uganda",
+      "studies": 1,
+      "prevalence_sum": 12,
+      "avg_prevalence_per_1000": 12,
+      "total_sample_size": 1169
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "country": "Brazil",
+      "studies": 1,
+      "prevalence_sum": 2.72,
+      "avg_prevalence_per_1000": 2.72,
+      "total_sample_size": 1470
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "country": "Mexico",
+      "studies": 1,
+      "prevalence_sum": 8.7,
+      "avg_prevalence_per_1000": 8.7,
+      "total_sample_size": 12200
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "country": "Venezuela",
+      "studies": 1,
+      "prevalence_sum": 1.7,
+      "avg_prevalence_per_1000": 1.7,
+      "total_sample_size": 254905
+    },
+    {
+      "region": "Europe",
+      "country": "Poland",
+      "studies": 1,
+      "prevalence_sum": 3.5,
+      "avg_prevalence_per_1000": 3.5,
+      "total_sample_size": 707975
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "Indonesia",
+      "studies": 1,
+      "prevalence_sum": 1.2,
+      "avg_prevalence_per_1000": 1.2,
+      "total_sample_size": 5120
+    },
+    {
+      "region": "Europe",
+      "country": "Italy",
+      "studies": 1,
+      "prevalence_sum": 7.9,
+      "avg_prevalence_per_1000": 7.9,
+      "total_sample_size": 10138
+    },
+    {
+      "region": "Europe",
+      "country": "Portugal",
+      "studies": 1,
+      "prevalence_sum": 0.92,
+      "avg_prevalence_per_1000": 0.92,
+      "total_sample_size": null
+    },
+    {
+      "region": "Europe",
+      "country": "Greece",
+      "studies": 1,
+      "prevalence_sum": 11.5,
+      "avg_prevalence_per_1000": 11.5,
+      "total_sample_size": 182879
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "country": "Caribbean",
+      "studies": 1,
+      "prevalence_sum": 5.3,
+      "avg_prevalence_per_1000": 5.3,
+      "total_sample_size": 13109
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "country": "Ecuador",
+      "studies": 1,
+      "prevalence_sum": 1.1,
+      "avg_prevalence_per_1000": 1.1,
+      "total_sample_size": 51453
+    },
+    {
+      "region": "South Asia",
+      "country": "Sri Lanka",
+      "studies": 1,
+      "prevalence_sum": 10.7,
+      "avg_prevalence_per_1000": 10.7,
+      "total_sample_size": 374
+    },
+    {
+      "region": "Middle East",
+      "country": "Qatar",
+      "studies": 1,
+      "prevalence_sum": 11.4,
+      "avg_prevalence_per_1000": 11.4,
+      "total_sample_size": 142855
+    },
+    {
+      "region": "South Asia",
+      "country": "Nepal",
+      "studies": 1,
+      "prevalence_sum": 3,
+      "avg_prevalence_per_1000": 3,
+      "total_sample_size": 4098
+    },
+    {
+      "region": "East & Southeast Asia",
+      "country": "Vietnam",
+      "studies": 1,
+      "prevalence_sum": 7.52,
+      "avg_prevalence_per_1000": 7.52,
+      "total_sample_size": 17277
+    },
+    {
+      "region": "Middle East",
+      "country": "Saudi Arabia",
+      "studies": 1,
+      "prevalence_sum": 25,
+      "avg_prevalence_per_1000": 25,
+      "total_sample_size": 398
+    },
+    {
+      "region": "Middle East",
+      "country": "Israel",
+      "studies": 1,
+      "prevalence_sum": 4.8,
+      "avg_prevalence_per_1000": 4.8,
+      "total_sample_size": 423524
+    },
+    {
+      "region": "Middle East",
+      "country": "Lebanon",
+      "studies": 1,
+      "prevalence_sum": 15.3,
+      "avg_prevalence_per_1000": 15.3,
+      "total_sample_size": 998
+    },
+    {
+      "region": "South Asia",
+      "country": "Bangladesh",
+      "studies": 1,
+      "prevalence_sum": 0.75,
+      "avg_prevalence_per_1000": 0.75,
+      "total_sample_size": 5286
+    }
+  ]
+}

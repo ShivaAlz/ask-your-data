@@ -1,0 +1,73 @@
+# Ask your data: plan
+
+A small web app on top of a public autism prevalence dataset:
+- a **Dashboard** with a few fixed charts (precomputed JSON, fast and free)
+- an **Ask** page where you type a question in plain English, Claude on Amazon Bedrock writes the SQL, Athena runs it, and the answer comes back as a chart with the SQL shown underneath.
+
+## Dataset
+
+CDC, *Autism Prevalence Studies* data table: https://data.cdc.gov/d/9mw4-6adp
+- 207 peer-reviewed prevalence studies, 1966 to 2022, from many countries
+- columns include country, study years, sample size, number of cases, prevalence per 1,000, confidence interval, male:female ratio, case identification method
+- US government data (CDC), public domain. Cite the CDC as the source.
+- Source last updated 2026-09-09, downloaded 2026-12-10 to `data/raw/autism_prevalence_studies.csv`
+
+## AWS setup so far
+
+| What | Value |
+|---|---|
+| Region | `eu-central-1` (Frankfurt) for everything |
+| S3 bucket | `ask-your-data-shiva-2026` |
+| Raw data | `s3://ask-your-data-shiva-2026/autism_prevalence/autism_prevalence_studies.csv` |
+| Athena results | `s3://ask-your-data-shiva-2026/athena-results/` |
+| Athena database | `ask_your_data` |
+| Athena table | `autism_prevalence_raw` (all columns STRING, see `sql/01_create_table.sql`) |
+| Budgets | Monthly cost budget for all services, 10 USD; plus an AI cost budget, 10 USD |
+
+## Round 1 (done)
+
+- [x] Budget alert (AI cost budget, 10 USD)
+- [x] Pick dataset: CDC autism prevalence studies
+- [x] Upload CSV to S3
+- [x] Athena database + table
+- [x] First query (`sql/02_first_query.sql`): studies per country. USA 59 studies with an average of 12.14 per 1,000, then England 16 and Sweden 14. This matches a local check of the CSV.
+
+Finished later in round 1:
+- [x] Add a second budget for **all** services (Monthly cost budget, 10 USD). The current one only counts AI services.
+- [x] Confirm the budget alert email.
+
+## Round 2: clean data + dashboard queries (done)
+
+- [x] Clean view `ask_your_data.autism_prevalence` (`sql/03_clean_view.sql`): number types, fixed country typos (`United Kindgom`, `United Kindgon`, `Korea`, `Basque Country, Spain`), a `region` column, study start/end year, CI split into `ci_lower` / `ci_upper`. Checked with `sql/04_check_view.sql`: 207 studies, Europe 77, North America 70, 184 with a CI.
+- [x] Five dashboard queries in `sql/dashboard/`: studies (one row each), by country, by decade, male:female ratio, by sample size band. Each is grouped by region so the frontend can filter by region and re-average using the `*_sum` columns.
+- [x] AWS CLI v2 installed; IAM user `shiva.alemzadeh` (no console access) with `AmazonAthenaFullAccess` + inline policy `ask-your-data-bucket` (`infra/iam-dev-user-policy.json`); `aws configure` set to `eu-central-1`.
+- [x] `scripts/export-dashboard.ts` runs the queries and writes `data/dashboard/*.json` (`cd scripts && npm run export-dashboard`). Each query scans about 78 KB.
+
+Data quality notes (left as they are in the source, worth a sentence in the README):
+- 4 studies have a CI that does not contain the estimate or is reversed: Wing et al. (4.48, CI 0.27–0.84), Steffenberg et al. (0.66, CI 0.32–0.62), Saito et al. (32.2, CI 26.6–3.76), Roman-Urrestarazu et al. (17.6, CI 16.9–17.1).
+- England, Scotland and Wales are separate countries in the source; "United Kingdom" is used by a few studies.
+- 68 studies do not report a male:female ratio, 15 do not report a sample size.
+
+## Round 3: frontend (Dashboard page)
+
+- [x] Vite + React + TypeScript + Recharts app in `web/` (`npm run dev`)
+- [x] Dashboard: 4 stat tiles and 6 charts (prevalence by year scatter, by decade, male:female ratio, top countries, by sample size) with a region filter; every chart has a table view; light and dark mode
+- [x] Ask page placeholder with example questions; hash routing (`#/`, `#/ask`) for GitHub Pages
+- [x] Export script now writes straight to `web/public/data/`
+- [x] GitHub Actions workflow `.github/workflows/deploy-pages.yml`
+- [ ] GitHub repo `ask-your-data` (Shiva creates it), first push, turn on Pages (Source: GitHub Actions)
+
+## Round 4: Ask page backend
+
+- Enable access to a Claude model in Bedrock (eu-central-1)
+- Lambda in TypeScript (Node.js): question → Bedrock → `{ sql, chartType }` → Athena → rows
+- Guardrails: only `SELECT` on the one view, forced `LIMIT`, Athena workgroup with a per-query data scan limit, read-only IAM role
+- API Gateway HTTP API in front of the Lambda, CORS for the GitHub Pages domain
+- Daily request limit (small counter, for example in DynamoDB)
+- Ask page in the frontend: question box, chart, generated SQL underneath
+
+## Round 5: polish
+
+- README: what it is, a GIF, a small architecture diagram, example questions, cost notes
+- 1–2 minute demo video
+- Link from the portfolio site (shivaalz.github.io) Projects section

@@ -1,0 +1,216 @@
+{
+  "query": "05_by_sample_size.sql",
+  "generatedAt": "2026-12-13T07:27:19.327Z",
+  "rows": [
+    {
+      "region": "Africa",
+      "sample_size_band": "< 10k",
+      "studies": 3,
+      "prevalence_sum": 42.33,
+      "avg_prevalence_per_1000": 14.11
+    },
+    {
+      "region": "East & Southeast Asia",
+      "sample_size_band": "100k - 1M",
+      "studies": 3,
+      "prevalence_sum": 10.425,
+      "avg_prevalence_per_1000": 3.48
+    },
+    {
+      "region": "East & Southeast Asia",
+      "sample_size_band": "10k - 100k",
+      "studies": 6,
+      "prevalence_sum": 38.908,
+      "avg_prevalence_per_1000": 6.48
+    },
+    {
+      "region": "East & Southeast Asia",
+      "sample_size_band": "1M+",
+      "studies": 5,
+      "prevalence_sum": 13.57,
+      "avg_prevalence_per_1000": 2.71
+    },
+    {
+      "region": "East & Southeast Asia",
+      "sample_size_band": "< 10k",
+      "studies": 10,
+      "prevalence_sum": 95.18,
+      "avg_prevalence_per_1000": 9.52
+    },
+    {
+      "region": "East & Southeast Asia",
+      "sample_size_band": "unknown",
+      "studies": 1,
+      "prevalence_sum": 22,
+      "avg_prevalence_per_1000": 22
+    },
+    {
+      "region": "Europe",
+      "sample_size_band": "100k - 1M",
+      "studies": 22,
+      "prevalence_sum": 111.30000000000001,
+      "avg_prevalence_per_1000": 5.06
+    },
+    {
+      "region": "Europe",
+      "sample_size_band": "10k - 100k",
+      "studies": 28,
+      "prevalence_sum": 135,
+      "avg_prevalence_per_1000": 4.82
+    },
+    {
+      "region": "Europe",
+      "sample_size_band": "1M+",
+      "studies": 8,
+      "prevalence_sum": 65.16999999999999,
+      "avg_prevalence_per_1000": 8.15
+    },
+    {
+      "region": "Europe",
+      "sample_size_band": "< 10k",
+      "studies": 16,
+      "prevalence_sum": 163.28000000000003,
+      "avg_prevalence_per_1000": 10.21
+    },
+    {
+      "region": "Europe",
+      "sample_size_band": "unknown",
+      "studies": 3,
+      "prevalence_sum": 13.170000000000002,
+      "avg_prevalence_per_1000": 4.39
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "sample_size_band": "100k - 1M",
+      "studies": 1,
+      "prevalence_sum": 1.7,
+      "avg_prevalence_per_1000": 1.7
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "sample_size_band": "10k - 100k",
+      "studies": 3,
+      "prevalence_sum": 15.1,
+      "avg_prevalence_per_1000": 5.03
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "sample_size_band": "< 10k",
+      "studies": 1,
+      "prevalence_sum": 2.72,
+      "avg_prevalence_per_1000": 2.72
+    },
+    {
+      "region": "Middle East",
+      "sample_size_band": "100k - 1M",
+      "studies": 4,
+      "prevalence_sum": 18.38,
+      "avg_prevalence_per_1000": 4.6
+    },
+    {
+      "region": "Middle East",
+      "sample_size_band": "10k - 100k",
+      "studies": 1,
+      "prevalence_sum": 1.8,
+      "avg_prevalence_per_1000": 1.8
+    },
+    {
+      "region": "Middle East",
+      "sample_size_band": "1M+",
+      "studies": 1,
+      "prevalence_sum": 0.63,
+      "avg_prevalence_per_1000": 0.63
+    },
+    {
+      "region": "Middle East",
+      "sample_size_band": "< 10k",
+      "studies": 4,
+      "prevalence_sum": 52.72,
+      "avg_prevalence_per_1000": 13.18
+    },
+    {
+      "region": "Middle East",
+      "sample_size_band": "unknown",
+      "studies": 1,
+      "prevalence_sum": 0.43,
+      "avg_prevalence_per_1000": 0.43
+    },
+    {
+      "region": "North America",
+      "sample_size_band": "100k - 1M",
+      "studies": 22,
+      "prevalence_sum": 190.334,
+      "avg_prevalence_per_1000": 8.65
+    },
+    {
+      "region": "North America",
+      "sample_size_band": "10k - 100k",
+      "studies": 29,
+      "prevalence_sum": 458.48999999999995,
+      "avg_prevalence_per_1000": 15.81
+    },
+    {
+      "region": "North America",
+      "sample_size_band": "1M+",
+      "studies": 7,
+      "prevalence_sum": 41.25,
+      "avg_prevalence_per_1000": 5.89
+    },
+    {
+      "region": "North America",
+      "sample_size_band": "< 10k",
+      "studies": 3,
+      "prevalence_sum": 36.3,
+      "avg_prevalence_per_1000": 12.1
+    },
+    {
+      "region": "North America",
+      "sample_size_band": "unknown",
+      "studies": 9,
+      "prevalence_sum": 83.95,
+      "avg_prevalence_per_1000": 9.33
+    },
+    {
+      "region": "Oceania",
+      "sample_size_band": "100k - 1M",
+      "studies": 3,
+      "prevalence_sum": 12.44,
+      "avg_prevalence_per_1000": 4.15
+    },
+    {
+      "region": "Oceania",
+      "sample_size_band": "10k - 100k",
+      "studies": 1,
+      "prevalence_sum": 3.92,
+      "avg_prevalence_per_1000": 3.92
+    },
+    {
+      "region": "Oceania",
+      "sample_size_band": "< 10k",
+      "studies": 4,
+      "prevalence_sum": 113.85,
+      "avg_prevalence_per_1000": 28.46
+    },
+    {
+      "region": "Oceania",
+      "sample_size_band": "unknown",
+      "studies": 1,
+      "prevalence_sum": 4.1,
+      "avg_prevalence_per_1000": 4.1
+    },
+    {
+      "region": "South Asia",
+      "sample_size_band": "10k - 100k",
+      "studies": 3,
+      "prevalence_sum": 6.13,
+      "avg_prevalence_per_1000": 2.04
+    },
+    {
+      "region": "South Asia",
+      "sample_size_band": "< 10k",
+      "studies": 4,
+      "prevalence_sum": 28.45,
+      "avg_prevalence_per_1000": 7.11
+    }
+  ]
+}

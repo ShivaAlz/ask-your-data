@@ -1,0 +1,16 @@
+{
+  "name": "ask-your-data-scripts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export-dashboard": "tsx export-dashboard.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@aws-sdk/client-athena": "^3.1189.0"
+  }
+}

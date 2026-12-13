@@ -1,0 +1,238 @@
+{
+  "query": "03_by_decade.sql",
+  "generatedAt": "2026-12-13T07:27:16.209Z",
+  "rows": [
+    {
+      "region": "Europe",
+      "decade": 1960,
+      "studies": 1,
+      "prevalence_sum": 0.45,
+      "avg_prevalence_per_1000": 0.45,
+      "median_prevalence_per_1000": 0.45
+    },
+    {
+      "region": "Europe",
+      "decade": 1970,
+      "studies": 3,
+      "prevalence_sum": 5.4,
+      "avg_prevalence_per_1000": 1.8,
+      "median_prevalence_per_1000": 0.49
+    },
+    {
+      "region": "North America",
+      "decade": 1970,
+      "studies": 1,
+      "prevalence_sum": 0.077,
+      "avg_prevalence_per_1000": 0.08,
+      "median_prevalence_per_1000": 0.08
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 1980,
+      "studies": 4,
+      "prevalence_sum": 4.755,
+      "avg_prevalence_per_1000": 1.19,
+      "median_prevalence_per_1000": 1.38
+    },
+    {
+      "region": "Europe",
+      "decade": 1980,
+      "studies": 6,
+      "prevalence_sum": 2.49,
+      "avg_prevalence_per_1000": 0.42,
+      "median_prevalence_per_1000": 0.45
+    },
+    {
+      "region": "North America",
+      "decade": 1980,
+      "studies": 3,
+      "prevalence_sum": 1.697,
+      "avg_prevalence_per_1000": 0.57,
+      "median_prevalence_per_1000": 0.36
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 1990,
+      "studies": 2,
+      "prevalence_sum": 3.3099999999999996,
+      "avg_prevalence_per_1000": 1.65,
+      "median_prevalence_per_1000": 2.11
+    },
+    {
+      "region": "Europe",
+      "decade": 1990,
+      "studies": 8,
+      "prevalence_sum": 20.930000000000003,
+      "avg_prevalence_per_1000": 2.62,
+      "median_prevalence_per_1000": 0.95
+    },
+    {
+      "region": "North America",
+      "decade": 1990,
+      "studies": 1,
+      "prevalence_sum": 0.38,
+      "avg_prevalence_per_1000": 0.38,
+      "median_prevalence_per_1000": 0.38
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2000,
+      "studies": 3,
+      "prevalence_sum": 6.82,
+      "avg_prevalence_per_1000": 2.27,
+      "median_prevalence_per_1000": 1.6
+    },
+    {
+      "region": "Europe",
+      "decade": 2000,
+      "studies": 23,
+      "prevalence_sum": 137.60999999999999,
+      "avg_prevalence_per_1000": 5.98,
+      "median_prevalence_per_1000": 5.7
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "decade": 2000,
+      "studies": 2,
+      "prevalence_sum": 7,
+      "avg_prevalence_per_1000": 3.5,
+      "median_prevalence_per_1000": 5.3
+    },
+    {
+      "region": "Middle East",
+      "decade": 2000,
+      "studies": 1,
+      "prevalence_sum": 2.9,
+      "avg_prevalence_per_1000": 2.9,
+      "median_prevalence_per_1000": 2.9
+    },
+    {
+      "region": "North America",
+      "decade": 2000,
+      "studies": 20,
+      "prevalence_sum": 101.25000000000001,
+      "avg_prevalence_per_1000": 5.06,
+      "median_prevalence_per_1000": 5
+    },
+    {
+      "region": "Oceania",
+      "decade": 2000,
+      "studies": 3,
+      "prevalence_sum": 12.51,
+      "avg_prevalence_per_1000": 4.17,
+      "median_prevalence_per_1000": 3.92
+    },
+    {
+      "region": "South Asia",
+      "decade": 2000,
+      "studies": 1,
+      "prevalence_sum": 10.7,
+      "avg_prevalence_per_1000": 10.7,
+      "median_prevalence_per_1000": 10.7
+    },
+    {
+      "region": "Africa",
+      "decade": 2010,
+      "studies": 3,
+      "prevalence_sum": 42.33,
+      "avg_prevalence_per_1000": 14.11,
+      "median_prevalence_per_1000": 12
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2010,
+      "studies": 11,
+      "prevalence_sum": 99.76799999999999,
+      "avg_prevalence_per_1000": 9.07,
+      "median_prevalence_per_1000": 7.52
+    },
+    {
+      "region": "Europe",
+      "decade": 2010,
+      "studies": 30,
+      "prevalence_sum": 255.09000000000003,
+      "avg_prevalence_per_1000": 8.5,
+      "median_prevalence_per_1000": 7.9
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "decade": 2010,
+      "studies": 3,
+      "prevalence_sum": 12.52,
+      "avg_prevalence_per_1000": 4.17,
+      "median_prevalence_per_1000": 2.72
+    },
+    {
+      "region": "Middle East",
+      "decade": 2010,
+      "studies": 9,
+      "prevalence_sum": 46.059999999999995,
+      "avg_prevalence_per_1000": 5.12,
+      "median_prevalence_per_1000": 2.04
+    },
+    {
+      "region": "North America",
+      "decade": 2010,
+      "studies": 35,
+      "prevalence_sum": 492.02,
+      "avg_prevalence_per_1000": 14.06,
+      "median_prevalence_per_1000": 13.4
+    },
+    {
+      "region": "Oceania",
+      "decade": 2010,
+      "studies": 5,
+      "prevalence_sum": 78.2,
+      "avg_prevalence_per_1000": 15.64,
+      "median_prevalence_per_1000": 5.1
+    },
+    {
+      "region": "South Asia",
+      "decade": 2010,
+      "studies": 6,
+      "prevalence_sum": 23.88,
+      "avg_prevalence_per_1000": 3.98,
+      "median_prevalence_per_1000": 2.33
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2020,
+      "studies": 5,
+      "prevalence_sum": 65.43,
+      "avg_prevalence_per_1000": 13.09,
+      "median_prevalence_per_1000": 7.12
+    },
+    {
+      "region": "Europe",
+      "decade": 2020,
+      "studies": 6,
+      "prevalence_sum": 65.95,
+      "avg_prevalence_per_1000": 10.99,
+      "median_prevalence_per_1000": 11.5
+    },
+    {
+      "region": "Middle East",
+      "decade": 2020,
+      "studies": 1,
+      "prevalence_sum": 25,
+      "avg_prevalence_per_1000": 25,
+      "median_prevalence_per_1000": 25
+    },
+    {
+      "region": "North America",
+      "decade": 2020,
+      "studies": 10,
+      "prevalence_sum": 214.9,
+      "avg_prevalence_per_1000": 21.49,
+      "median_prevalence_per_1000": 23
+    },
+    {
+      "region": "Oceania",
+      "decade": 2020,
+      "studies": 1,
+      "prevalence_sum": 43.6,
+      "avg_prevalence_per_1000": 43.6,
+      "median_prevalence_per_1000": 43.6
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "query": "04_sex_ratio.sql",
+  "generatedAt": "2026-12-13T07:27:18.046Z",
+  "rows": [
+    {
+      "region": "Europe",
+      "decade": 1960,
+      "studies_with_ratio": 1,
+      "ratio_sum": 2.6,
+      "avg_male_female_ratio": 2.6
+    },
+    {
+      "region": "Europe",
+      "decade": 1970,
+      "studies_with_ratio": 1,
+      "ratio_sum": 1.7,
+      "avg_male_female_ratio": 1.7
+    },
+    {
+      "region": "North America",
+      "decade": 1970,
+      "studies_with_ratio": 1,
+      "ratio_sum": 3.1,
+      "avg_male_female_ratio": 3.1
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 1980,
+      "studies_with_ratio": 3,
+      "ratio_sum": 18.700000000000003,
+      "avg_male_female_ratio": 6.23
+    },
+    {
+      "region": "Europe",
+      "decade": 1980,
+      "studies_with_ratio": 6,
+      "ratio_sum": 14,
+      "avg_male_female_ratio": 2.33
+    },
+    {
+      "region": "North America",
+      "decade": 1980,
+      "studies_with_ratio": 3,
+      "ratio_sum": 8.9,
+      "avg_male_female_ratio": 2.97
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 1990,
+      "studies_with_ratio": 2,
+      "ratio_sum": 4.6,
+      "avg_male_female_ratio": 2.3
+    },
+    {
+      "region": "Europe",
+      "decade": 1990,
+      "studies_with_ratio": 7,
+      "ratio_sum": 27.799999999999997,
+      "avg_male_female_ratio": 3.97
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2000,
+      "studies_with_ratio": 2,
+      "ratio_sum": 13.6,
+      "avg_male_female_ratio": 6.8
+    },
+    {
+      "region": "Europe",
+      "decade": 2000,
+      "studies_with_ratio": 16,
+      "ratio_sum": 80.60000000000001,
+      "avg_male_female_ratio": 5.04
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "decade": 2000,
+      "studies_with_ratio": 1,
+      "ratio_sum": 3.3,
+      "avg_male_female_ratio": 3.3
+    },
+    {
+      "region": "North America",
+      "decade": 2000,
+      "studies_with_ratio": 12,
+      "ratio_sum": 50.2,
+      "avg_male_female_ratio": 4.18
+    },
+    {
+      "region": "Oceania",
+      "decade": 2000,
+      "studies_with_ratio": 2,
+      "ratio_sum": 12.3,
+      "avg_male_female_ratio": 6.15
+    },
+    {
+      "region": "Africa",
+      "decade": 2010,
+      "studies_with_ratio": 1,
+      "ratio_sum": 1.1,
+      "avg_male_female_ratio": 1.1
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2010,
+      "studies_with_ratio": 5,
+      "ratio_sum": 22.8,
+      "avg_male_female_ratio": 4.56
+    },
+    {
+      "region": "Europe",
+      "decade": 2010,
+      "studies_with_ratio": 23,
+      "ratio_sum": 91.07000000000001,
+      "avg_male_female_ratio": 3.96
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "decade": 2010,
+      "studies_with_ratio": 2,
+      "ratio_sum": 8.8,
+      "avg_male_female_ratio": 4.4
+    },
+    {
+      "region": "Middle East",
+      "decade": 2010,
+      "studies_with_ratio": 8,
+      "ratio_sum": 27.3,
+      "avg_male_female_ratio": 3.41
+    },
+    {
+      "region": "North America",
+      "decade": 2010,
+      "studies_with_ratio": 20,
+      "ratio_sum": 83.19999999999999,
+      "avg_male_female_ratio": 4.16
+    },
+    {
+      "region": "Oceania",
+      "decade": 2010,
+      "studies_with_ratio": 2,
+      "ratio_sum": 8.899999999999999,
+      "avg_male_female_ratio": 4.45
+    },
+    {
+      "region": "South Asia",
+      "decade": 2010,
+      "studies_with_ratio": 3,
+      "ratio_sum": 6.4,
+      "avg_male_female_ratio": 2.13
+    },
+    {
+      "region": "East & Southeast Asia",
+      "decade": 2020,
+      "studies_with_ratio": 4,
+      "ratio_sum": 14.3,
+      "avg_male_female_ratio": 3.58
+    },
+    {
+      "region": "Europe",
+      "decade": 2020,
+      "studies_with_ratio": 6,
+      "ratio_sum": 31.740000000000002,
+      "avg_male_female_ratio": 5.29
+    },
+    {
+      "region": "Middle East",
+      "decade": 2020,
+      "studies_with_ratio": 1,
+      "ratio_sum": 2.2,
+      "avg_male_female_ratio": 2.2
+    },
+    {
+      "region": "North America",
+      "decade": 2020,
+      "studies_with_ratio": 7,
+      "ratio_sum": 26.8,
+      "avg_male_female_ratio": 3.83
+    }
+  ]
+}
