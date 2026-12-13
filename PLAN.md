@@ -71,7 +71,7 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 ## Round 5: polish
 
 - [x] README: what it is, GIF of the Ask page, Mermaid architecture diagram, guardrails, example questions, data caveats, how to run and deploy. Screenshots and GIF in `docs/`.
-- [ ] 1–2 minute demo video (script below; record with the Windows Snipping Tool screen recorder or OBS, upload to YouTube as unlisted or attach to the repo).
+- Demo video: not for now. The script below is kept for later.
 - [ ] Link from the portfolio site (shivaalz.github.io). It has no Projects section yet; it is a scroll story built in another session, so add it there.
 
 ### Demo video script (about 90 seconds)
