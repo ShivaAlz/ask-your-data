@@ -17,6 +17,45 @@ export type Effect = {
   studies: number;
 };
 
+export type Coefficients = {
+  intercept: number;
+  year_published: number;
+  log_sample_size: number;
+  levels: { criterion_group: Record<string, number>; method_group: Record<string, number>; region: Record<string, number> };
+  residual_sd: number;
+};
+
+export type Prediction = {
+  author: string;
+  year: number;
+  country: string;
+  region: string;
+  sample_size: number;
+  criterion_group: string;
+  method_group: string;
+  actual: number;
+  predicted: number;
+};
+
+export type StudyInput = {
+  year: number;
+  sampleSize: number;
+  region: string;
+  criterion: string;
+  method: string;
+};
+
+// Same formula as the OLS fit in analysis/model.py, on the log scale.
+export const predictPerThousand = (c: Coefficients, input: StudyInput) =>
+  Math.exp(
+    c.intercept +
+      c.year_published * input.year +
+      c.log_sample_size * Math.log10(input.sampleSize) +
+      (c.levels.region[input.region] ?? 0) +
+      (c.levels.criterion_group[input.criterion] ?? 0) +
+      (c.levels.method_group[input.method] ?? 0),
+  );
+
 export type ModelResults = {
   studies: number;
   studies_left_out: string;
@@ -25,6 +64,8 @@ export type ModelResults = {
   models: Record<string, ModelScore>;
   factors: FactorContribution[];
   effects: Effect[];
+  coefficients: Coefficients;
+  predictions: Prediction[];
 };
 
 type LoadState =

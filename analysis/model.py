@@ -28,7 +28,7 @@ from sklearn.dummy import DummyRegressor
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import RidgeCV
-from sklearn.model_selection import RepeatedKFold, cross_validate
+from sklearn.model_selection import KFold, RepeatedKFold, cross_val_predict, cross_validate
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -120,9 +120,48 @@ REFERENCES = {
 }
 
 
-def effect_sizes(data: pd.DataFrame) -> list[dict]:
+def fit_ols(data: pd.DataFrame):
     terms = " + ".join(f"C({col}, Treatment({ref!r}))" for col, ref in REFERENCES.items())
-    fit = smf.ols(f"{TARGET} ~ year_published + log_sample_size + {terms}", data).fit()
+    return smf.ols(f"{TARGET} ~ year_published + log_sample_size + {terms}", data).fit()
+
+
+def coefficients(fit) -> dict:
+    """The OLS fit on the log scale, so the page can predict any combination."""
+    levels: dict[str, dict[str, float]] = {col: {ref: 0.0} for col, ref in REFERENCES.items()}
+    for name, value in fit.params.items():
+        if "[T." in name:
+            column = name.split(",")[0].removeprefix("C(")
+            levels[column][name.split("[T.")[1].rstrip("]")] = round(float(value), 4)
+    return {
+        "intercept": round(float(fit.params["Intercept"]), 4),
+        "year_published": round(float(fit.params["year_published"]), 4),
+        "log_sample_size": round(float(fit.params["log_sample_size"]), 4),
+        "levels": levels,
+        "residual_sd": round(float(np.sqrt(fit.mse_resid)), 4),
+    }
+
+
+def held_out_predictions(data: pd.DataFrame) -> list[dict]:
+    """Each study's prediction from a model that never saw it (one 5-fold run)."""
+    X = data[NUMERIC + CATEGORICAL]
+    predicted = cross_val_predict(make_linear(NUMERIC, CATEGORICAL), X, data[TARGET], cv=KFold(5, shuffle=True, random_state=7))
+    return [
+        {
+            "author": row.author,
+            "year": int(row.year_published),
+            "country": row.country,
+            "region": row.region,
+            "sample_size": int(row.sample_size),
+            "criterion_group": row.criterion_group,
+            "method_group": row.method_group,
+            "actual": round(float(row.prevalence_per_1000), 2),
+            "predicted": round(float(np.exp(p)), 2),
+        }
+        for row, p in zip(data.itertuples(), predicted)
+    ]
+
+
+def effect_sizes(fit, data: pd.DataFrame) -> list[dict]:
     ci = fit.conf_int()
     rows = []
     for name in fit.params.index:
@@ -156,6 +195,7 @@ def main() -> None:
 
     models = compare_models(X, y)
     full_r2 = models["Linear, all factors"]["r2"]
+    fit = fit_ols(data)
     results = {
         "studies": len(data),
         "studies_left_out": "15 studies without a sample size",
@@ -163,7 +203,9 @@ def main() -> None:
         "target": "log of prevalence per 1,000",
         "models": models,
         "factors": factor_contributions(X, y, full_r2),
-        "effects": effect_sizes(data),
+        "effects": effect_sizes(fit, data),
+        "coefficients": coefficients(fit),
+        "predictions": held_out_predictions(data),
     }
 
     for path in (RESULTS, WEB_RESULTS):

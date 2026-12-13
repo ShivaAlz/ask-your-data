@@ -1,6 +1,9 @@
 import { EffectsForest } from "../charts/EffectsForest";
 import { FactorBars } from "../charts/FactorBars";
 import { ModelComparison } from "../charts/ModelComparison";
+import { PredictedVsActual } from "../charts/PredictedVsActual";
+import { FindingCards } from "../components/FindingCards";
+import { StudySimulator } from "../components/StudySimulator";
 import { useModelResults, type ModelResults } from "../data/useModelResults";
 
 const Model = ({ results }: { results: ModelResults }) => {
@@ -32,38 +35,8 @@ const Model = ({ results }: { results: ModelResults }) => {
         </div>
       </section>
 
-      <section className="card plain-findings">
-        <h2>What this means, in plain words</h2>
-        <ol>
-          <li>
-            <strong>The biggest reason studies disagree is time.</strong> A study published in 2020 reports far more
-            autism than one from 1980, even when the two are alike in every other way we can measure. The numbers rise
-            by about 8% a year. That does not have to mean more children are autistic. Over the same years the
-            definition of autism widened and screening got better, and this data can't tell those apart.
-          </li>
-          <li>
-            <strong>Large studies report lower numbers.</strong> A study of 100,000 children typically finds about half
-            the rate of a study of 10,000. This is a known pattern in prevalence research. A small study can examine
-            each child closely, while a large one usually counts children who already have a diagnosis on record.
-          </li>
-          <li>
-            <strong>Where a study was done matters too, but less.</strong> With year and size held the same, North
-            American studies report about 1.4 times as much as European ones, and studies from South Asia, the Middle
-            East and Latin America report a third or less. My guess is that this says more about who gets diagnosed
-            than about how many children are autistic, but the data can't prove either.
-          </li>
-          <li>
-            <strong>The diagnostic manual looks important, until you know the year.</strong> Each manual belongs to its
-            own decade, so "which manual" and "which year" carry the same information. Once the year is known, the
-            manual adds nothing the model can use.
-          </li>
-          <li>
-            <strong>Even with all of this, a lot stays unexplained.</strong> Knowing when, where and how big a study
-            was gets you within about 1.8 times of its result, typically. The rest sits in details this table doesn't
-            record.
-          </li>
-        </ol>
-      </section>
+      <FindingCards results={results} />
+      <StudySimulator coefficients={results.coefficients} predictions={results.predictions} />
 
       <div className="grid">
         <div className="span-2">
@@ -71,6 +44,9 @@ const Model = ({ results }: { results: ModelResults }) => {
         </div>
         <div className="span-2">
           <EffectsForest effects={results.effects} />
+        </div>
+        <div className="span-2">
+          <PredictedVsActual predictions={results.predictions} />
         </div>
         <div className="span-2">
           <ModelComparison models={results.models} cv={results.cv} />

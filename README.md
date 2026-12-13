@@ -77,6 +77,8 @@ What I found most interesting is what happens to the diagnostic criterion. On it
 |---|---|
 | ![Bars showing how much each factor explains alone and how much is lost when it is left out](docs/model-factors.jpg) | ![Forest plot of effect sizes for year, sample size, region, criterion and method](docs/model-effects.jpg) |
 
+The page also has a small simulator. You pick a year, a study size, a region, a manual and a counting method, and it shows what the model expects such a study to report, as a number and as "1 in N children". A "Try a real study" button loads one of the 192 studies so you can compare the model's guess with what the study actually found. Another chart plots every study's held-out prediction against its real result: 70% land within 2×.
+
 The analysis is in Python (pandas, scikit-learn, statsmodels). `analysis/model.py` writes the results to `web/public/data/model.json`, and the page draws them.
 
 ## Example questions

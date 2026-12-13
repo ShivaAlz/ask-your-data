@@ -882,22 +882,156 @@ body {
   }
 }
 
-.plain-findings {
+.findings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   margin-bottom: 16px;
-  max-width: 760px;
 }
 
-.plain-findings ol {
-  margin: 8px 0 0;
-  padding-left: 20px;
+.finding-card {
+  background: var(--surface-1);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border);
+  padding: 16px;
 }
 
-.plain-findings li {
+.finding-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--series-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-headline {
+  margin: 6px 0 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.finding-body {
+  margin: 0;
   color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: 12px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
-.plain-findings li strong {
+@media (max-width: 860px) {
+  .findings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .findings {
+    grid-template-columns: 1fr;
+  }
+}
+
+.simulator {
+  margin-bottom: 16px;
+}
+
+.sim-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 28px;
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .sim-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.sim-label strong {
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--series-1);
+}
+
+.sim-field select {
+  font: inherit;
+  font-size: 0.875rem;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+.sim-result {
+  background: var(--accent-wash);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.sim-kicker {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.sim-number {
+  margin: 2px 0 6px;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--series-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-number span {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+}
+
+.sim-range,
+.sim-real,
+.sim-note {
+  margin: 0 0 10px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.sim-real strong {
+  color: var(--text-primary);
+}
+
+.sim-result .one-in-n {
+  margin: 8px 0 10px;
+}
+
+.ghost-button {
+  white-space: nowrap;
 }
