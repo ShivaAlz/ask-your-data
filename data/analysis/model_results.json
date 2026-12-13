@@ -1,0 +1,252 @@
+{
+  "studies": 192,
+  "studies_left_out": "15 studies without a sample size",
+  "cv": "5-fold cross-validation, repeated 20 times",
+  "target": "log of prevalence per 1,000",
+  "models": {
+    "Always guess the average": {
+      "r2": -0.047,
+      "r2_sd": 0.082,
+      "typical_factor_off": 2.79
+    },
+    "Year only (linear)": {
+      "r2": 0.418,
+      "r2_sd": 0.158,
+      "typical_factor_off": 2.04
+    },
+    "Linear, all factors": {
+      "r2": 0.609,
+      "r2_sd": 0.103,
+      "typical_factor_off": 1.78
+    },
+    "Gradient boosting, all factors": {
+      "r2": 0.562,
+      "r2_sd": 0.13,
+      "typical_factor_off": 1.79
+    }
+  },
+  "factors": [
+    {
+      "factor": "Publication year",
+      "r2_alone": 0.418,
+      "r2_lost_when_dropped": 0.246
+    },
+    {
+      "factor": "Sample size",
+      "r2_alone": 0.023,
+      "r2_lost_when_dropped": 0.102
+    },
+    {
+      "factor": "Region",
+      "r2_alone": -0.005,
+      "r2_lost_when_dropped": 0.073
+    },
+    {
+      "factor": "How cases were found",
+      "r2_alone": -0.051,
+      "r2_lost_when_dropped": 0.003
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "r2_alone": 0.229,
+      "r2_lost_when_dropped": 0.0
+    },
+    {
+      "factor": "Age of children",
+      "r2_alone": 0.006,
+      "r2_lost_when_dropped": -0.002
+    }
+  ],
+  "effects": [
+    {
+      "factor": "Diagnostic criterion",
+      "level": "Clinical judgement or autism test",
+      "reference": "DSM-IV",
+      "times": 0.71,
+      "low": 0.5,
+      "high": 1.01,
+      "p": 0.057,
+      "studies": 29
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "DSM-5",
+      "reference": "DSM-IV",
+      "times": 0.93,
+      "low": 0.55,
+      "high": 1.59,
+      "p": 0.795,
+      "studies": 10
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "DSM-III or ICD-9",
+      "reference": "DSM-IV",
+      "times": 0.84,
+      "low": 0.51,
+      "high": 1.36,
+      "p": 0.471,
+      "studies": 12
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "ICD-10",
+      "reference": "DSM-IV",
+      "times": 0.83,
+      "low": 0.58,
+      "high": 1.17,
+      "p": 0.286,
+      "studies": 31
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "Kanner or Rutter",
+      "reference": "DSM-IV",
+      "times": 0.79,
+      "low": 0.42,
+      "high": 1.5,
+      "p": 0.467,
+      "studies": 9
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "Parent or self report",
+      "reference": "DSM-IV",
+      "times": 1.23,
+      "low": 0.78,
+      "high": 1.93,
+      "p": 0.378,
+      "studies": 22
+    },
+    {
+      "factor": "Diagnostic criterion",
+      "level": "Services or school records",
+      "reference": "DSM-IV",
+      "times": 1.34,
+      "low": 0.88,
+      "high": 2.02,
+      "p": 0.168,
+      "studies": 16
+    },
+    {
+      "factor": "How cases were found",
+      "level": "Registry",
+      "reference": "Health, school or service records",
+      "times": 1.51,
+      "low": 1.01,
+      "high": 2.24,
+      "p": 0.043,
+      "studies": 22
+    },
+    {
+      "factor": "How cases were found",
+      "level": "Survey only",
+      "reference": "Health, school or service records",
+      "times": 0.92,
+      "low": 0.64,
+      "high": 1.31,
+      "p": 0.63,
+      "studies": 59
+    },
+    {
+      "factor": "How cases were found",
+      "level": "Survey plus records",
+      "reference": "Health, school or service records",
+      "times": 1.27,
+      "low": 0.82,
+      "high": 1.97,
+      "p": 0.276,
+      "studies": 14
+    },
+    {
+      "factor": "Region",
+      "level": "Africa",
+      "reference": "Europe",
+      "times": 0.4,
+      "low": 0.16,
+      "high": 0.98,
+      "p": 0.046,
+      "studies": 3
+    },
+    {
+      "factor": "Region",
+      "level": "East & Southeast Asia",
+      "reference": "Europe",
+      "times": 0.64,
+      "low": 0.44,
+      "high": 0.93,
+      "p": 0.019,
+      "studies": 24
+    },
+    {
+      "factor": "Region",
+      "level": "Latin America & Caribbean",
+      "reference": "Europe",
+      "times": 0.35,
+      "low": 0.18,
+      "high": 0.7,
+      "p": 0.003,
+      "studies": 5
+    },
+    {
+      "factor": "Region",
+      "level": "Middle East",
+      "reference": "Europe",
+      "times": 0.38,
+      "low": 0.23,
+      "high": 0.64,
+      "p": 0.0,
+      "studies": 10
+    },
+    {
+      "factor": "Region",
+      "level": "North America",
+      "reference": "Europe",
+      "times": 1.43,
+      "low": 1.03,
+      "high": 1.99,
+      "p": 0.031,
+      "studies": 61
+    },
+    {
+      "factor": "Region",
+      "level": "Oceania",
+      "reference": "Europe",
+      "times": 1.02,
+      "low": 0.58,
+      "high": 1.8,
+      "p": 0.942,
+      "studies": 8
+    },
+    {
+      "factor": "Region",
+      "level": "South Asia",
+      "reference": "Europe",
+      "times": 0.23,
+      "low": 0.12,
+      "high": 0.42,
+      "p": 0.0,
+      "studies": 7
+    },
+    {
+      "factor": "Publication year",
+      "level": "One year later",
+      "reference": "the year before",
+      "times": 1.08,
+      "low": 1.07,
+      "high": 1.09,
+      "p": 0.0,
+      "studies": 192
+    },
+    {
+      "factor": "Sample size",
+      "level": "10 times larger study",
+      "reference": "a study 10 times smaller",
+      "times": 0.56,
+      "low": 0.49,
+      "high": 0.64,
+      "p": 0.0,
+      "studies": 192
+    }
+  ]
+}
