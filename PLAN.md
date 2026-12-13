@@ -70,6 +70,14 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 
 ## Round 5: polish
 
-- README: what it is, a GIF, a small architecture diagram, example questions, cost notes
-- 1–2 minute demo video
-- Link from the portfolio site (shivaalz.github.io) Projects section
+- [x] README: what it is, GIF of the Ask page, Mermaid architecture diagram, guardrails, example questions, data caveats, how to run and deploy. Screenshots and GIF in `docs/`.
+- [ ] 1–2 minute demo video (script below; record with the Windows Snipping Tool screen recorder or OBS, upload to YouTube as unlisted or attach to the repo).
+- [ ] Link from the portfolio site (shivaalz.github.io). It has no Projects section yet; it is a scroll story built in another session, so add it there.
+
+### Demo video script (about 90 seconds)
+
+1. **Dashboard, top (15 s).** "This is a small analytics app on a public CDC table of 207 autism prevalence studies. The headline: studies since 2015 report about 25 times the prevalence of studies before 1990." Point at the 1-in-84 pictogram.
+2. **Scatter and map (15 s).** Scroll to the scatter: "Prevalence climbs as the definition widens; the lines are the DSM editions." Click one region chip to show highlight instead of filter. Show the map briefly.
+3. **Ask page (35 s).** Type "Which region has the highest average prevalence since 2010?". While it loads: "Claude on Amazon Bedrock writes one SQL query and picks a chart; Athena runs it on the CSV in S3." Hover a bar, switch to Table, scroll to the SQL.
+4. **A question it can't answer (10 s).** Ask "What causes autism?" and show the polite refusal: the data is about prevalence, not causes.
+5. **Under the hood (15 s).** Show the README diagram: Lambda in TypeScript, SQL check, read-only role, Athena scan limit, 50 questions a day.
