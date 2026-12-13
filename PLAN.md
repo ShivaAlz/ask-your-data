@@ -81,3 +81,10 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 3. **Ask page (35 s).** Type "Which region has the highest average prevalence since 2010?". While it loads: "Claude on Amazon Bedrock writes one SQL query and picks a chart; Athena runs it on the CSV in S3." Hover a bar, switch to Table, scroll to the SQL.
 4. **A question it can't answer (10 s).** Ask "What causes autism?" and show the polite refusal: the data is about prevalence, not causes.
 5. **Under the hood (15 s).** Show the README diagram: Lambda in TypeScript, SQL check, read-only role, Athena scan limit, 50 questions a day.
+
+## Round 6: model page (done)
+
+- [x] `sql/analysis/01_studies_for_model.sql` exported to `data/analysis/studies_clean.csv`
+- [x] `analysis/prepare_features.py`: criterion (94 spellings to 8 groups), method (59 to 4), age min/max
+- [x] `analysis/model.py`: repeated 5-fold CV. Linear R² 0.61, gradient boosting 0.56, year only 0.42. Drop-one-factor R² loss: year 0.25, sample size 0.10, region 0.07, the rest about 0. OLS effects with 95% intervals.
+- [x] Model page (`#/model`): factor bars, forest plot, model comparison, method notes. Checked light, dark and mobile.

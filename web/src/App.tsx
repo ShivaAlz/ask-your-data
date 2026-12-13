@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { AskPage } from "./pages/AskPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { ModelPage } from "./pages/ModelPage";
 
-// Hash routing (#/ and #/ask) so the app works on GitHub Pages without server rewrites.
-type Page = "dashboard" | "ask";
+// Hash routing (#/, #/model and #/ask) so the app works on GitHub Pages without server rewrites.
+type Page = "dashboard" | "model" | "ask";
 
-const pageFromHash = (): Page => (window.location.hash === "#/ask" ? "ask" : "dashboard");
+const pageFromHash = (): Page => {
+  if (window.location.hash === "#/ask") return "ask";
+  if (window.location.hash === "#/model") return "model";
+  return "dashboard";
+};
+
+const PAGES = { dashboard: DashboardPage, model: ModelPage, ask: AskPage };
 
 export const App = () => {
   const [page, setPage] = useState<Page>(pageFromHash);
@@ -27,12 +34,15 @@ export const App = () => {
           <a href="#/" aria-current={page === "dashboard" ? "page" : undefined}>
             Dashboard
           </a>
+          <a href="#/model" aria-current={page === "model" ? "page" : undefined}>
+            Model
+          </a>
           <a href="#/ask" aria-current={page === "ask" ? "page" : undefined}>
             Ask
           </a>
         </nav>
       </header>
-      <main>{page === "dashboard" ? <DashboardPage /> : <AskPage />}</main>
+      <main>{(() => { const Current = PAGES[page]; return <Current />; })()}</main>
     </div>
   );
 };
