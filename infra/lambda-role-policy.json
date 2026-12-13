@@ -1,0 +1,60 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CallClaude",
+      "Effect": "Allow",
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:eu-central-1:401229503584:inference-profile/eu.anthropic.claude-opus-4-6-v1",
+        "arn:aws:bedrock:eu-*::foundation-model/anthropic.claude-opus-4-6-v1"
+      ]
+    },
+    {
+      "Sid": "RunQueriesInOwnWorkgroup",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults"],
+      "Resource": "arn:aws:athena:eu-central-1:401229503584:workgroup/ask-your-data"
+    },
+    {
+      "Sid": "ReadTableDefinitions",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetTable", "glue:GetTables"],
+      "Resource": [
+        "arn:aws:glue:eu-central-1:401229503584:catalog",
+        "arn:aws:glue:eu-central-1:401229503584:database/ask_your_data",
+        "arn:aws:glue:eu-central-1:401229503584:table/ask_your_data/*"
+      ]
+    },
+    {
+      "Sid": "ReadData",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::ask-your-data-shiva-2026/autism_prevalence/*"
+    },
+    {
+      "Sid": "WriteQueryResults",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject"],
+      "Resource": "arn:aws:s3:::ask-your-data-shiva-2026/athena-results/ask/*"
+    },
+    {
+      "Sid": "ListBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::ask-your-data-shiva-2026"
+    },
+    {
+      "Sid": "DailyLimitCounter",
+      "Effect": "Allow",
+      "Action": "dynamodb:UpdateItem",
+      "Resource": "arn:aws:dynamodb:eu-central-1:401229503584:table/ask-your-data-daily-limit"
+    },
+    {
+      "Sid": "Logs",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:eu-central-1:401229503584:log-group:/aws/lambda/ask-your-data-ask:*"
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ask, AskError, type Answer } from "../ask/api";
+import { AnswerCard } from "../ask/AnswerCard";
+
 const EXAMPLE_QUESTIONS = [
   "Which countries have the most studies?",
   "How did average prevalence change per decade in Europe?",
@@ -5,19 +9,118 @@ const EXAMPLE_QUESTIONS = [
   "What is the male to female ratio in studies from Asia?",
 ];
 
-// Placeholder until the Lambda + Bedrock backend exists (round 4 in PLAN.md).
-export const AskPage = () => (
-  <section className="card ask-placeholder">
-    <h2>Ask a question about the data</h2>
-    <p className="subtitle">
-      Coming soon: type a question in plain English, Claude on Amazon Bedrock writes the SQL, Athena runs it, and the
-      answer appears here as a chart with the SQL underneath.
-    </p>
-    <h3>Questions it should handle</h3>
-    <ul>
-      {EXAMPLE_QUESTIONS.map((question) => (
-        <li key={question}>{question}</li>
-      ))}
-    </ul>
-  </section>
-);
+const MAX_LENGTH = 300;
+
+// Shown while waiting, so the 5–10 seconds read as work being done.
+const STEPS = ["Claude is writing the SQL…", "Athena is running the query…", "Drawing the chart…"];
+
+const useStepText = (active: boolean) => {
+  const [step, setStep] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    setStep(0);
+    const timers = [setTimeout(() => setStep(1), 3500), setTimeout(() => setStep(2), 7000)];
+    return () => timers.forEach(clearTimeout);
+  }, [active]);
+  return STEPS[step];
+};
+
+export const AskPage = () => {
+  const [question, setQuestion] = useState("");
+  const [answers, setAnswers] = useState<Answer[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const controller = useRef<AbortController | null>(null);
+  const stepText = useStepText(loading);
+
+  useEffect(() => () => controller.current?.abort(), []);
+
+  const submit = async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || loading) return;
+    setQuestion(trimmed);
+    setLoading(true);
+    setError(null);
+    const current = new AbortController();
+    controller.current = current;
+    try {
+      const answer = await ask(trimmed, current.signal);
+      setAnswers((previous) => [answer, ...previous]);
+      setRemaining(answer.remaining);
+    } catch (caught) {
+      if (current.signal.aborted) return;
+      setError(caught instanceof AskError ? caught.message : "Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const onSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    void submit(question);
+  };
+
+  return (
+    <div className="ask-page">
+      <section className="hero ask-hero">
+        <div className="hero-text">
+          <p className="kicker">Ask your data</p>
+          <h2 className="hero-headline">Ask a question about 207 autism prevalence studies</h2>
+          <p className="hero-body">
+            Type a question in plain English. Claude on Amazon Bedrock turns it into SQL, Amazon Athena runs it on the
+            CDC data, and the answer appears as a chart with the SQL underneath.
+          </p>
+          <form className="ask-form" onSubmit={onSubmit}>
+            <label htmlFor="question" className="visually-hidden">
+              Your question
+            </label>
+            <input
+              id="question"
+              type="text"
+              value={question}
+              maxLength={MAX_LENGTH}
+              placeholder="e.g. Which region has the highest average prevalence?"
+              onChange={(event) => setQuestion(event.target.value)}
+              disabled={loading}
+              autoComplete="off"
+            />
+            <button type="submit" className="ask-button" disabled={loading || !question.trim()}>
+              {loading ? "Asking…" : "Ask"}
+            </button>
+          </form>
+          <div className="filters" role="group" aria-label="Example questions">
+            <span className="filters-label">Try</span>
+            {EXAMPLE_QUESTIONS.map((example) => (
+              <button key={example} type="button" className="chip" disabled={loading} onClick={() => void submit(example)}>
+                {example}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div aria-live="polite">
+        {loading && (
+          <section className="card answer-card answer-loading">
+            <p className="answer-question">{question}</p>
+            <p className="subtitle">{stepText}</p>
+            <div className="loading-bar" />
+          </section>
+        )}
+        {error && <p className="status error">{error}</p>}
+      </div>
+
+      <div className="answers">
+        {answers.map((answer, index) => (
+          <AnswerCard key={answers.length - index} answer={answer} />
+        ))}
+      </div>
+
+      <p className="footnote">
+        Each question runs one read-only query on a single table. The demo allows a limited number of questions per day
+        {remaining !== null ? ` (${remaining} left today)` : ""}. Claude can misread a question, so check the SQL.
+      </p>
+    </div>
+  );
+};

@@ -57,14 +57,16 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 - [x] GitHub Actions workflow `.github/workflows/deploy-pages.yml`
 - [x] GitHub repo ShivaAlz/ask-your-data, Pages from GitHub Actions. Live: https://shivaalz.github.io/ask-your-data/
 
-## Round 4: Ask page backend
+## Round 4: Ask page backend (done)
 
-- Enable access to a Claude model in Bedrock (eu-central-1)
-- Lambda in TypeScript (Node.js): question → Bedrock → `{ sql, chartType }` → Athena → rows
-- Guardrails: only `SELECT` on the one view, forced `LIMIT`, Athena workgroup with a per-query data scan limit, read-only IAM role
-- API Gateway HTTP API in front of the Lambda, CORS for the GitHub Pages domain
-- Daily request limit (small counter, for example in DynamoDB)
-- Ask page in the frontend: question box, chart, generated SQL underneath
+- [x] Claude on Bedrock (eu-central-1). Anthropic use case form submitted once for the account. Model: Claude Opus 4.6 through the EU inference profile `eu.anthropic.claude-opus-4-6-v1`, called on the `bedrock-runtime` endpoint with `AnthropicBedrock` from `@anthropic-ai/bedrock-sdk`. Newer Claude models and the `bedrock-mantle` endpoint said "not available for this account" when tested on 2026-12-13; the model is one setting (`MODEL_ID`) if that changes.
+- [x] Lambda in TypeScript (`lambda/`): question → Claude (structured JSON output: SQL, chart type, x/y columns, title, explanation) → SQL check → Athena → rows. Try it locally with `npm run ask -- "question"`.
+- [x] Guardrails: SQL check (one `SELECT`/`WITH` statement, only the one view, no comments, `LIMIT` capped at 200); Athena workgroup `ask-your-data` with a 100 MB scan limit per query; Lambda role can only call that one model, run queries in that workgroup, read the data and update the counter.
+- [x] API Gateway HTTP API `POST /ask`, CORS for shivaalz.github.io and localhost, throttled to about 1 request/second (bursts of 5).
+- [x] Daily limit: 50 questions per UTC day, counter in DynamoDB table `ask-your-data-daily-limit` (items expire after 3 days).
+- [x] Ask page: question box, example questions, chart Claude picked (bar, line, scatter, single number or table), table view, SQL underneath with a copy button.
+- Deploy: `bash infra/deploy.sh` (Git Bash). Safe to run again; it updates the code and settings.
+- Measured: about 4–20 s per question (cold start is the slow end), about 78 KB scanned per query.
 
 ## Round 5: polish
 
