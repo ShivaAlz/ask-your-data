@@ -1,14 +1,14 @@
 // Runs the eval set in evals/questions.json through the agent and scores the answers.
 //   npm run eval                          all questions
 //   npm run eval -- why-increase causes   only these ids
-// Each run calls Bedrock and Athena with your own AWS credentials (26 questions, about 1 to 2 USD).
+// Each run calls Bedrock and Athena with your own AWS credentials (26 questions, about 1 USD).
 // Writes evals/results/<timestamp>.json and prints a summary.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { answerQuestion, type Answer } from "./ask.js";
 import type { ResultRow } from "./athena.js";
 
-type Expect = { number?: number; tolerance?: number; top?: string; minSources?: number; refuse?: boolean };
+type Expect = { number?: number; tolerance?: number; top?: string; minSources?: number; citesAny?: string[]; refuse?: boolean };
 type EvalQuestion = { id: string; kind: "data" | "search" | "refuse"; question: string; expect: Expect };
 type EvalResult = {
   id: string;
@@ -45,6 +45,9 @@ const check = (answer: Answer, expect: Expect): string | null => {
   }
   if (expect.top && !firstRowHas(rows, expect.top)) return `expected "${expect.top}" in the first row`;
   if (expect.minSources && answer.sources.length < expect.minSources) return "cited no study";
+  if (expect.citesAny && !answer.sources.some((s) => expect.citesAny?.some((name) => s.author.includes(name)))) {
+    return `expected a source by ${expect.citesAny.join(" or ")}`;
+  }
   return null;
 };
 

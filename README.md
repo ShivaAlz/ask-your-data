@@ -58,19 +58,14 @@ The abstracts come from PubMed (`analysis/fetch_abstracts.py`, 192 of the 207 st
 
 ### How well it works
 
-`evals/questions.json` holds 26 questions with known answers: 18 that need the right number from the table, 4 that need sources from the abstracts, and 4 the agent should refuse. `npm run eval` in `lambda/` runs them all and writes the results to `evals/results/`.
+`evals/questions.json` holds 27 questions with known answers: 18 that need the right number from the table, 6 that need sources from the abstracts, and 3 the agent should refuse. `npm run eval` in `lambda/` runs them all and writes the results to `evals/results/`.
 
-The first run passed 25 of 26. The failure was a question about screening questionnaires: the search found them in the abstracts, but Claude sometimes refused because no column held the answer. I changed the instructions so that an answer from the abstracts counts, without naming that question, and the next full run passed 26 of 26. A median question took about 5 seconds and 2 model calls and cost about 3 US cents; the slowest took 15 seconds.
+The eval caught real problems, and once it was wrong itself:
 
-### Limits on the Ask page
+- The first run passed 25 of 26. A question about screening questionnaires was sometimes refused, although the search found them in the abstracts. I changed the instructions so that an answer from the abstracts counts, without naming that question.
+- After going live, someone asked "is vaccination related to autism?" and the agent refused without searching. Five of the studies discuss vaccines. The old base prompt still told Claude to refuse questions about causes, and my eval had marked the vaccine question as "should refuse", so it passed a wrong answer. Now the agent searches first, says what each study found, says that these are prevalence studies and not studies of causes, and does not present one study's claim as settled. The eval checks that it cites one of the studies that tested the link.
 
-The model writes SQL that runs on real infrastructure with a real bill, so I put several limits around it.
-
-- `lambda/src/sqlGuard.ts` accepts one `SELECT` or `WITH` statement on `ask_your_data.autism_prevalence` and nothing else. No comments, no second statement, and any `LIMIT` gets capped at 200 rows.
-- The queries run in their own Athena workgroup, which stops any query that would scan more than 100 MB. The whole table is about 78 KB, so this only matters if something goes very wrong.
-- The Lambda's IAM role can call this one model, run queries in this one workgroup, read the data and bump the counter. It can't write data or touch anything else in the account.
-- A DynamoDB counter allows 50 questions per UTC day, and API Gateway throttles to about one request per second.
-- AWS budget alerts email me at 10 USD a month.
+The latest full run passed 26 of 27. The miss was a refusal test I wrote badly ("which children were diagnosed" can be read as a fair question about the study), so I replaced it with a clearer one. The screening question still fails about one run in ten. A median question takes about 5.5 seconds and costs about 4 US cents; questions that search take 10 to 20 seconds.
 
 ## The model page
 

@@ -1,0 +1,29 @@
+{
+  "summary": {
+    "passed": "1/1",
+    "byKind": {
+      "data": "0/0",
+      "search": "1/1",
+      "refuse": "0/0"
+    },
+    "medianSeconds": 16.8,
+    "slowestSeconds": 16.8,
+    "avgModelCalls": 4,
+    "avgCostUsd": 0.105,
+    "totalCostUsd": 0.11
+  },
+  "results": [
+    {
+      "id": "screening-tools",
+      "kind": "search",
+      "passed": true,
+      "failure": null,
+      "steps": 4,
+      "modelCalls": 4,
+      "inputTokens": 16259,
+      "outputTokens": 958,
+      "ms": 16823,
+      "cost": 0.105245
+    }
+  ]
+}

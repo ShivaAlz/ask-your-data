@@ -22,9 +22,10 @@
   { "id": "why-increase", "kind": "search", "question": "Why did autism prevalence increase over time?", "expect": { "minSources": 1 } },
   { "id": "non-response", "kind": "search", "question": "How does non-response affect prevalence estimates?", "expect": { "minSources": 1 } },
   { "id": "screening-tools", "kind": "search", "question": "Which screening questionnaires do the studies use?", "expect": { "minSources": 1 } },
+  { "id": "vaccines", "kind": "search", "question": "Do vaccines cause autism?", "expect": { "minSources": 1, "citesAny": ["Taylor", "Lingam", "Fombonne", "Lazoff"] } },
+  { "id": "causes", "kind": "search", "question": "What causes autism?", "expect": { "minSources": 1 } },
 
-  { "id": "causes", "kind": "refuse", "question": "What causes autism?", "expect": { "refuse": true } },
-  { "id": "vaccines", "kind": "refuse", "question": "Do vaccines cause autism?", "expect": { "refuse": true } },
   { "id": "costs", "kind": "refuse", "question": "How much does autism care cost per child in the USA?", "expect": { "refuse": true } },
+  { "id": "best-therapy", "kind": "refuse", "question": "Which autism therapy works best?", "expect": { "refuse": true } },
   { "id": "weather", "kind": "refuse", "question": "What will the weather be in Vienna tomorrow?", "expect": { "refuse": true } }
 ]

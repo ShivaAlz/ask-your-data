@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "passed": "3/3",
+    "byKind": {
+      "data": "0/0",
+      "search": "0/0",
+      "refuse": "3/3"
+    },
+    "medianSeconds": 2.8,
+    "slowestSeconds": 3,
+    "avgModelCalls": 1,
+    "avgCostUsd": 0.015,
+    "totalCostUsd": 0.04
+  },
+  "results": [
+    {
+      "id": "costs",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2462,
+      "outputTokens": 112,
+      "ms": 2826,
+      "cost": 0.01511
+    },
+    {
+      "id": "best-therapy",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2456,
+      "outputTokens": 113,
+      "ms": 3012,
+      "cost": 0.015105
+    },
+    {
+      "id": "weather",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2459,
+      "outputTokens": 98,
+      "ms": 2216,
+      "cost": 0.014745
+    }
+  ]
+}

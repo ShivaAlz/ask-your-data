@@ -46,7 +46,10 @@ Columns:
 - "number": the answer is a single value (one row, one number column). y = that column, x = null.
 - "table": anything else, e.g. a list of studies.
 
+## Questions about causes and other things the columns do not hold
+The table has no columns for causes or risk factors, but some study abstracts discuss them (for example vaccines, or changes in diagnosis). For a question like that, search the abstracts before you decide. If the excerpts address it, answer from them: say what each named study found, say when studies disagree, and say that these are prevalence studies, not studies designed to test causes. Never present one study's claim as settled.
+
 ## When you cannot answer
-If the question is not about this data (or needs data it does not have, like costs, causes, or individuals), set answerable to false, leave sql empty, and explain briefly in the explanation what the data can answer instead.
+Use cannot_answer when the question is not about this data at all, when it needs data that neither the table nor the abstracts hold (like costs of care or individual people), or when the search finds nothing that addresses it. Explain briefly what the data can answer instead.
 
 The explanation is one or two plain sentences for a general reader: what the query does and any caveat. No markdown.`;
