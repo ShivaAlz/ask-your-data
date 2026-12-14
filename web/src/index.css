@@ -85,6 +85,47 @@ h3 {
   padding: 24px 20px 48px;
 }
 
+.app-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+.app-footer strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.app-footer nav {
+  display: flex;
+  gap: 16px;
+}
+
+.app-footer a {
+  padding: 0;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.app-footer a:hover {
+  color: var(--text-primary);
+}
+
+.app-footer-note {
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+}
+
 .app-header {
   display: flex;
   justify-content: space-between;

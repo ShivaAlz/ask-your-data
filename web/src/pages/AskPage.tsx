@@ -118,7 +118,7 @@ export const AskPage = () => {
       </div>
 
       <p className="footnote">
-        Each question runs one read-only query on a single table. The demo allows a limited number of questions per day
+        Claude can only read one table, with at most four queries per question. The demo allows a limited number of questions per day
         {remaining !== null ? ` (${remaining} left today)` : ""}. Claude can misread a question, so check the SQL.
       </p>
     </div>

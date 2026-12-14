@@ -47,6 +47,20 @@ export const App = () => {
         </nav>
       </header>
       <main>{(() => { const Current = PAGES[page]; return <Current />; })()}</main>
+      <footer className="app-footer">
+        <p>
+          Built by <strong>Shiva Alemzadeh</strong>, software engineer working with biomedical data.
+        </p>
+        <nav aria-label="About the author">
+          <a href="https://www.linkedin.com/in/shiva-alemzadeh-97149813a/">LinkedIn</a>
+          <a href="https://github.com/ShivaAlz">GitHub</a>
+          <a href="https://github.com/ShivaAlz/ask-your-data">Source code</a>
+        </nav>
+        <p className="app-footer-note">
+          Data: <a href="https://data.cdc.gov/d/9mw4-6adp">CDC Autism Prevalence Studies</a>, public domain. For exploring
+          research, not medical advice.
+        </p>
+      </footer>
     </div>
   );
 };
