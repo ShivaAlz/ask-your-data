@@ -1,5 +1,6 @@
-// The agent loop: Claude can run SQL, look at the result or the error, and try again before it answers.
-// It stops after MAX_SQL_RUNS queries or when the time budget is used up, because API Gateway cuts off at 30 s.
+// The agent loop: Claude can run SQL, search the study abstracts, look at what comes back (or the error),
+// and try again before it answers. It stops after a few tool calls or when the time budget is used up,
+// because API Gateway cuts off at 30 s.
 
 import type { MessageParam, Tool, ToolResultBlockParam, ToolUseBlock } from "@anthropic-ai/sdk/resources/messages";
 import { z } from "zod";
@@ -7,9 +8,11 @@ import { client, MODEL_ID, CHART_TYPES, NoPlanError } from "./claude.js";
 import { SYSTEM_PROMPT } from "./prompt.js";
 import { checkSql, UnsafeSqlError } from "./sqlGuard.js";
 import { runQuery, QueryFailedError, type QueryResult } from "./athena.js";
+import { searchStudies, type StudyHit } from "./studySearch.js";
 
 const MAX_SQL_RUNS = 4;
-const MAX_TURNS = MAX_SQL_RUNS + 2;
+const MAX_SEARCHES = 2;
+const MAX_TURNS = MAX_SQL_RUNS + MAX_SEARCHES + 1;
 const TIME_BUDGET_MS = 22_000;
 const ROWS_SHOWN_TO_MODEL = 20;
 
@@ -20,20 +23,39 @@ const ChartSchema = z.object({
   title: z.string(),
 });
 
-const AnswerInput = z.object({ sql: z.string(), chart: ChartSchema, explanation: z.string() });
+const SourceSchema = z.object({ author: z.string(), year_published: z.number() });
+const AnswerInput = z.object({
+  sql: z.string(),
+  chart: ChartSchema,
+  explanation: z.string(),
+  sources: z.array(SourceSchema).optional(),
+});
 const CannotAnswerInput = z.object({ explanation: z.string() });
 const RunSqlInput = z.object({ sql: z.string() });
+const SearchInput = z.object({ query: z.string() });
 
 export type Chart = z.infer<typeof ChartSchema>;
 
 export type Step =
   | { kind: "sql"; sql: string; ok: true; rows: number }
-  | { kind: "sql"; sql: string; ok: false; error: string };
+  | { kind: "sql"; sql: string; ok: false; error: string }
+  | { kind: "search"; query: string; hits: number };
+
+export type Source = { author: string; year_published: number; title: string };
 
 export type Usage = { modelCalls: number; inputTokens: number; outputTokens: number; ms: number };
 
 export type AgentAnswer =
-  | { status: "answered"; sql: string; chart: Chart; explanation: string; result: QueryResult; steps: Step[]; usage: Usage }
+  | {
+      status: "answered";
+      sql: string;
+      chart: Chart;
+      explanation: string;
+      sources: Source[];
+      result: QueryResult;
+      steps: Step[];
+      usage: Usage;
+    }
   | { status: "not_answerable"; explanation: string; steps: Step[]; usage: Usage };
 
 const TOOLS: Tool[] = [
@@ -42,6 +64,12 @@ const TOOLS: Tool[] = [
     description:
       "Run one read-only SELECT on the view and see the columns and the first rows, or the error. Use it to check values or to test your query before answering.",
     input_schema: { type: "object", properties: { sql: { type: "string" } }, required: ["sql"] },
+  },
+  {
+    name: "search_studies",
+    description:
+      "Keyword search over the titles and abstracts of the studies. Returns the 5 best matches with author, year, country, title and the most relevant sentences. Use it for questions about methods, reasons or context that the table columns do not hold.",
+    input_schema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },
   },
   {
     name: "answer",
@@ -62,6 +90,15 @@ const TOOLS: Tool[] = [
           required: ["type", "x", "y", "title"],
         },
         explanation: { type: "string" },
+        sources: {
+          type: "array",
+          description: "Studies from search_studies that the explanation relies on. Leave empty if you did not search.",
+          items: {
+            type: "object",
+            properties: { author: { type: "string" }, year_published: { type: "integer" } },
+            required: ["author", "year_published"],
+          },
+        },
       },
       required: ["sql", "chart", "explanation"],
     },
@@ -76,10 +113,12 @@ const TOOLS: Tool[] = [
 const AGENT_NOTES = `
 
 ## How you work
-You have three tools: run_sql, answer and cannot_answer.
+You have four tools: run_sql, search_studies, answer and cannot_answer.
 - Use run_sql to test your query, or to look up values you are not sure about (for example SELECT DISTINCT country).
 - If run_sql returns an error or an empty result, read it, fix the query and try again.
-- You can run at most ${MAX_SQL_RUNS} queries, so do not explore more than you need. A simple question needs one test run.
+- Use search_studies when the question asks why, how, or about methods and context that the columns do not hold. Search with a few specific keywords, not a whole sentence. Base what you say about reasons only on what the excerpts say, name the studies (author and year) in the explanation, and list them in sources.
+- Every answer still needs a SQL query and a chart: pick the query that best supports the explanation (for "why did prevalence rise", the trend over time).
+- You can run at most ${MAX_SQL_RUNS} queries and ${MAX_SEARCHES} searches, so do not explore more than you need. A simple question needs one test run and no search.
 - Always reply with a tool call, never with plain text. Finish with exactly one call to answer (with the final SQL) or cannot_answer.`;
 
 const describeResult = (result: QueryResult): string => {
@@ -97,11 +136,14 @@ export const runAgent = async (question: string): Promise<AgentAnswer> => {
   const started = Date.now();
   const steps: Step[] = [];
   const results = new Map<string, QueryResult>();
+  const seen = new Map<string, StudyHit>();
+  const sqlRuns = () => steps.filter((step) => step.kind === "sql").length;
+  const searches = () => steps.filter((step) => step.kind === "search").length;
   const usage: Usage = { modelCalls: 0, inputTokens: 0, outputTokens: 0, ms: 0 };
   const messages: MessageParam[] = [{ role: "user", content: question }];
 
   type Outcome =
-    | { status: "answered"; sql: string; chart: Chart; explanation: string; result: QueryResult }
+    | { status: "answered"; sql: string; chart: Chart; explanation: string; sources: Source[]; result: QueryResult }
     | { status: "not_answerable"; explanation: string };
   const finish = (outcome: Outcome): AgentAnswer => ({ ...outcome, steps, usage: { ...usage, ms: Date.now() - started } });
 
@@ -115,15 +157,19 @@ export const runAgent = async (question: string): Promise<AgentAnswer> => {
   };
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
-    const outOfRuns = steps.length >= MAX_SQL_RUNS;
     const outOfTime = Date.now() - started > TIME_BUDGET_MS;
+    const tools = TOOLS.filter((tool) => {
+      if (tool.name === "run_sql") return !outOfTime && sqlRuns() < MAX_SQL_RUNS;
+      if (tool.name === "search_studies") return !outOfTime && searches() < MAX_SEARCHES;
+      return true;
+    });
 
     const response = await client.messages.create({
       model: MODEL_ID,
       max_tokens: 8000,
       thinking: { type: "adaptive" },
       system: [{ type: "text", text: SYSTEM_PROMPT + AGENT_NOTES, cache_control: { type: "ephemeral" } }],
-      tools: outOfRuns || outOfTime ? TOOLS.filter((t) => t.name !== "run_sql") : TOOLS,
+      tools,
       messages,
       output_config: { effort: "medium" },
     });
@@ -141,12 +187,33 @@ export const runAgent = async (question: string): Promise<AgentAnswer> => {
       if (call.name === "cannot_answer") {
         return finish({ status: "not_answerable", explanation: CannotAnswerInput.parse(call.input).explanation });
       }
+      if (call.name === "search_studies") {
+        const { query } = SearchInput.parse(call.input);
+        const hits = searchStudies(query);
+        for (const hit of hits) seen.set(`${hit.author}|${hit.year_published}`, hit);
+        steps.push({ kind: "search", query, hits: hits.length });
+        const content = hits.length ? JSON.stringify(hits) : "No study matched these keywords. Try other words.";
+        toolResults.push({ type: "tool_result", tool_use_id: call.id, content });
+        continue;
+      }
       const final = call.name === "answer" ? AnswerInput.parse(call.input) : null;
       const input = final ?? RunSqlInput.parse(call.input);
       try {
         const result = await execute(input.sql);
         if (final) {
-          return finish({ status: "answered", sql: checkSql(final.sql), chart: final.chart, explanation: final.explanation, result });
+          // Keep only sources the search actually returned, so a made-up citation never reaches the page.
+          const sources = (final.sources ?? []).flatMap((source) => {
+            const hit = seen.get(`${source.author}|${source.year_published}`);
+            return hit ? [{ author: hit.author, year_published: hit.year_published, title: hit.title }] : [];
+          });
+          return finish({
+            status: "answered",
+            sql: checkSql(final.sql),
+            chart: final.chart,
+            explanation: final.explanation,
+            sources,
+            result,
+          });
         }
         steps.push({ kind: "sql", sql: input.sql, ok: true, rows: result.rows.length });
         toolResults.push({ type: "tool_result", tool_use_id: call.id, content: describeResult(result) });

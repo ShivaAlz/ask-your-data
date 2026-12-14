@@ -96,6 +96,10 @@ Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and c
 - [x] Step 1: agent loop (`lambda/src/agent.ts`). Claude gets three tools: `run_sql` (test a query and see the first 20 rows or the error), `answer` and `cannot_answer`. A failed query (SQL check or Athena error) goes back to Claude as a tool error so it can fix the SQL. Limits: 4 queries, 22 s time budget (API Gateway cuts off at 30 s); when either runs out, `run_sql` is taken away so Claude has to answer. Same query is not run twice. The response now also has `steps`, and each request logs model calls, tokens and time.
   - Tested locally: UK count and average (2 model calls, 6 s), DSM-IV vs DSM-5 (3 calls, 12 s), "What causes autism?" (1 call, 3 s, not answerable), median by region (2 calls, 6 s).
   - Not deployed yet.
-- [ ] Step 2: `search_studies` tool over study titles and abstracts (RAG)
+- [x] Step 2: `search_studies` tool (RAG over the studies).
+  - `analysis/fetch_abstracts.py` gets abstracts from PubMed (NCBI E-utilities): 198 of 207 studies have a PubMed ID, 192 have an abstract. Saved to `data/text/abstracts.json`, which is **not committed** (abstracts belong to the publishers); run the script once before `npm run build` or deploy.
+  - `lambda/src/studySearch.ts`: BM25 keyword search over title and abstract, in memory, returns the top 5 studies with the two most relevant sentences. Chosen over embeddings because the dev IAM user has no access to embedding models and 200 short texts do not need a vector database.
+  - The answer can list `sources`; only studies the search really returned are kept, so a made-up citation cannot reach the page.
+  - Tested: "Why do registry-based studies report different prevalence than survey studies?" searched once, ran one query, cited Posserud et al. (2010); checked against the abstract (0.21% minimum vs 0.87% adjusted). "Which countries have the most studies?" did not search. Build bundles the abstracts (4.3 MB).
 - [ ] Step 3: show the steps on the Ask page
 - [ ] Step 4: eval set (about 30 questions with known answers) and a cost and latency log

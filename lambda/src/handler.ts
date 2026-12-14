@@ -54,6 +54,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
       explanation: answer.explanation,
       columns: answer.result.columns,
       rows: answer.result.rows,
+      sources: answer.sources,
       steps: answer.steps,
       remaining,
     });
