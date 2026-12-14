@@ -26,7 +26,7 @@ const AnswerTable = ({ answer }: { answer: Answered }) => (
                     link
                   </a>
                 ) : (
-                  formatCell(row[column])
+                  formatCell(row[column], column)
                 )}
               </td>
             ))}

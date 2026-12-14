@@ -24,11 +24,20 @@ export const labelOf = (column: string) => {
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
 
-export const formatCell = (value: AnswerRow[string]) => {
+// Years and decades are labels, not amounts: 1999, not 1,999 or 2K.
+const isYearColumn = (column?: string) => column !== undefined && /year|decade/i.test(column);
+
+export const formatCell = (value: AnswerRow[string], column?: string) => {
   if (value === null) return "–";
-  if (typeof value === "number") return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  if (typeof value === "number") {
+    if (isYearColumn(column) && Number.isInteger(value)) return String(value);
+    return value.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
   return value;
 };
+
+const formatTick = (value: number, column: string) =>
+  isYearColumn(column) ? String(value) : value.toLocaleString("en-US", { notation: "compact" });
 
 const isNumeric = (rows: AnswerRow[], column: string | null): column is string =>
   column !== null && rows.some((row) => typeof row[column] === "number") && rows.every((row) => row[column] === null || typeof row[column] === "number");
@@ -67,8 +76,8 @@ export const canDraw = (chart: ChartSpec, rows: AnswerRow[]): boolean => {
 
 const TooltipFor = ({ row, x, y, extra }: { row: AnswerRow; x: string; y: string; extra: string[] }) => (
   <ChartTooltip
-    title={`${labelOf(x)}: ${formatCell(row[x])}`}
-    lines={[y, ...extra].map((column) => ({ label: labelOf(column), value: formatCell(row[column]) }))}
+    title={`${labelOf(x)}: ${formatCell(row[x], x)}`}
+    lines={[y, ...extra].map((column) => ({ label: labelOf(column), value: formatCell(row[column], column) }))}
   />
 );
 
@@ -84,7 +93,7 @@ export const AnswerChart = ({ chart, rows, columns }: AnswerChartProps) => {
   if (chart.type === "number") {
     return (
       <div className="answer-number">
-        <span className="stat-value">{formatCell(rows[0][y])}</span>
+        <span className="stat-value">{formatCell(rows[0][y], y)}</span>
         <span className="stat-label">{labelOf(y)}</span>
       </div>
     );
@@ -106,7 +115,7 @@ export const AnswerChart = ({ chart, rows, columns }: AnswerChartProps) => {
             }}
           />
           <Bar dataKey={y} fill={colors.series} barSize={16} radius={[0, 4, 4, 0]} isAnimationActive={false}>
-            <LabelList dataKey={y} position="right" fill={colors.textSecondary} fontSize={12} formatter={(v) => formatCell(v as number)} />
+            <LabelList dataKey={y} position="right" fill={colors.textSecondary} fontSize={12} formatter={(v) => formatCell(v as number, y)} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -157,7 +166,7 @@ export const AnswerChart = ({ chart, rows, columns }: AnswerChartProps) => {
           scale={logX ? "log" : "auto"}
           domain={xTicks ? [xTicks[0], xTicks[xTicks.length - 1]] : ["dataMin", "dataMax"]}
           ticks={xTicks}
-          tickFormatter={(v: number) => v.toLocaleString("en-US", { notation: "compact" })}
+          tickFormatter={(v: number) => formatTick(v, x)}
           {...axisProps}
         />
         <YAxis
