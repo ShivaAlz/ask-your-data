@@ -1035,3 +1035,82 @@ body {
 .ghost-button {
   white-space: nowrap;
 }
+
+.answer-sources {
+  margin-top: 14px;
+}
+
+.answer-sources h3 {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.answer-sources ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.answer-sources li + li {
+  margin-top: 4px;
+}
+
+.source-cite {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.answer-sources a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 2px;
+}
+
+.answer-sources a:hover {
+  color: var(--text-primary);
+}
+
+.answer-steps {
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.answer-steps summary {
+  cursor: pointer;
+  width: fit-content;
+}
+
+.answer-steps summary:hover {
+  color: var(--text-primary);
+}
+
+.answer-steps ol {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.answer-steps li + li {
+  margin-top: 8px;
+}
+
+.answer-steps .step-failed {
+  color: var(--text-primary);
+}
+
+.answer-steps pre {
+  margin: 4px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--page);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}

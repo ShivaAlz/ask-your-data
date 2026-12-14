@@ -8,6 +8,14 @@ export type AnswerRow = Record<string, Cell>;
 
 export type ChartSpec = { type: ChartType; x: string | null; y: string | null; title: string };
 
+// What the agent did before answering: SQL test runs and searches over the study abstracts.
+export type Step =
+  | { kind: "sql"; sql: string; ok: true; rows: number }
+  | { kind: "sql"; sql: string; ok: false; error: string }
+  | { kind: "search"; query: string; hits: number };
+
+export type Source = { author: string; year_published: number; title: string; pmid: string | null };
+
 export type Answer =
   | {
       status: "answered";
@@ -17,9 +25,11 @@ export type Answer =
       explanation: string;
       columns: string[];
       rows: AnswerRow[];
+      sources?: Source[];
+      steps?: Step[];
       remaining: number;
     }
-  | { status: "not_answerable"; question: string; explanation: string; remaining: number };
+  | { status: "not_answerable"; question: string; explanation: string; steps?: Step[]; remaining: number };
 
 export class AskError extends Error {}
 

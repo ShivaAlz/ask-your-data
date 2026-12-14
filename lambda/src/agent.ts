@@ -41,7 +41,7 @@ export type Step =
   | { kind: "sql"; sql: string; ok: false; error: string }
   | { kind: "search"; query: string; hits: number };
 
-export type Source = { author: string; year_published: number; title: string };
+export type Source = { author: string; year_published: number; title: string; pmid: string | null };
 
 export type Usage = { modelCalls: number; inputTokens: number; outputTokens: number; ms: number };
 
@@ -192,7 +192,8 @@ export const runAgent = async (question: string): Promise<AgentAnswer> => {
         const hits = searchStudies(query);
         for (const hit of hits) seen.set(`${hit.author}|${hit.year_published}`, hit);
         steps.push({ kind: "search", query, hits: hits.length });
-        const content = hits.length ? JSON.stringify(hits) : "No study matched these keywords. Try other words.";
+        const forModel = hits.map(({ author, year_published, country, title, excerpt }) => ({ author, year_published, country, title, excerpt }));
+        const content = hits.length ? JSON.stringify(forModel) : "No study matched these keywords. Try other words.";
         toolResults.push({ type: "tool_result", tool_use_id: call.id, content });
         continue;
       }
@@ -204,7 +205,7 @@ export const runAgent = async (question: string): Promise<AgentAnswer> => {
           // Keep only sources the search actually returned, so a made-up citation never reaches the page.
           const sources = (final.sources ?? []).flatMap((source) => {
             const hit = seen.get(`${source.author}|${source.year_published}`);
-            return hit ? [{ author: hit.author, year_published: hit.year_published, title: hit.title }] : [];
+            return hit ? [{ author: hit.author, year_published: hit.year_published, title: hit.title, pmid: hit.pmid }] : [];
           });
           return finish({
             status: "answered",

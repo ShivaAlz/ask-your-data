@@ -11,15 +11,15 @@ const EXAMPLE_QUESTIONS = [
 
 const MAX_LENGTH = 300;
 
-// Shown while waiting, so the 5–10 seconds read as work being done.
-const STEPS = ["Claude is writing the SQL…", "Athena is running the query…", "Drawing the chart…"];
+// Shown while waiting, so the 5–20 seconds read as work being done.
+const STEPS = ["Claude is planning…", "Testing queries and reading the studies…", "Writing the answer…"];
 
 const useStepText = (active: boolean) => {
   const [step, setStep] = useState(0);
   useEffect(() => {
     if (!active) return;
     setStep(0);
-    const timers = [setTimeout(() => setStep(1), 3500), setTimeout(() => setStep(2), 7000)];
+    const timers = [setTimeout(() => setStep(1), 3000), setTimeout(() => setStep(2), 9000)];
     return () => timers.forEach(clearTimeout);
   }, [active]);
   return STEPS[step];

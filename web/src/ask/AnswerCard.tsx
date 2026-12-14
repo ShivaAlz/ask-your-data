@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Answer } from "./api";
+import type { Answer, Source, Step } from "./api";
 import { AnswerChart, canDraw, formatCell, labelOf } from "./AnswerChart";
 
 type Answered = Extract<Answer, { status: "answered" }>;
@@ -59,6 +59,55 @@ const SqlBlock = ({ sql }: { sql: string }) => {
   );
 };
 
+const Sources = ({ sources }: { sources: Source[] }) => (
+  <div className="answer-sources">
+    <h3>From the studies</h3>
+    <ul>
+      {sources.map((source) => (
+        <li key={`${source.author}-${source.year_published}`}>
+          <span className="source-cite">
+            {source.author} ({source.year_published})
+          </span>{" "}
+          {source.pmid ? (
+            <a href={`https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/`} target="_blank" rel="noreferrer">
+              {source.title}
+            </a>
+          ) : (
+            source.title
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+const stepLabel = (step: Step): string => {
+  if (step.kind === "search") return `Searched the study abstracts for "${step.query}" (${step.hits} found)`;
+  if (step.ok) return `Tested a query (${step.rows} ${step.rows === 1 ? "row" : "rows"})`;
+  return `A query failed, so Claude fixed it: ${step.error}`;
+};
+
+// Closed by default: the answer comes first, the agent's work is there for anyone curious.
+const Steps = ({ steps }: { steps: Step[] }) => (
+  <details className="answer-steps">
+    <summary>
+      How Claude got here: {steps.length} {steps.length === 1 ? "step" : "steps"} before answering
+    </summary>
+    <ol>
+      {steps.map((step, index) => (
+        <li key={index} className={step.kind === "sql" && !step.ok ? "step-failed" : undefined}>
+          {stepLabel(step)}
+          {step.kind === "sql" && (
+            <pre>
+              <code>{step.sql}</code>
+            </pre>
+          )}
+        </li>
+      ))}
+    </ol>
+  </details>
+);
+
 export const AnswerCard = ({ answer }: { answer: Answer }) => {
   const drawable = answer.status === "answered" && canDraw(answer.chart, answer.rows);
   const [showTable, setShowTable] = useState(false);
@@ -69,6 +118,7 @@ export const AnswerCard = ({ answer }: { answer: Answer }) => {
         <p className="answer-question">{answer.question}</p>
         <h2>This data can't answer that</h2>
         <p className="subtitle">{answer.explanation}</p>
+        {answer.steps && answer.steps.length > 0 && <Steps steps={answer.steps} />}
       </section>
     );
   }
@@ -99,7 +149,9 @@ export const AnswerCard = ({ answer }: { answer: Answer }) => {
       <p className="answer-meta">
         {answer.rows.length} {answer.rows.length === 1 ? "row" : "rows"}
       </p>
+      {answer.sources && answer.sources.length > 0 && <Sources sources={answer.sources} />}
       <SqlBlock sql={answer.sql} />
+      {answer.steps && answer.steps.length > 0 && <Steps steps={answer.steps} />}
     </section>
   );
 };

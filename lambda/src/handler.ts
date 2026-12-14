@@ -2,7 +2,7 @@
 // CORS is set on the API itself, so the handler only deals with the body.
 
 import type { APIGatewayProxyEventV2, APIGatewayProxyResultV2 } from "aws-lambda";
-import { answerQuestion, MAX_QUESTION_LENGTH } from "./ask.js";
+import { answerQuestion, MAX_QUESTION_LENGTH, toResponseBody } from "./ask.js";
 import { takeSlot } from "./dailyLimit.js";
 import { UnsafeSqlError } from "./sqlGuard.js";
 import { QueryFailedError } from "./athena.js";
@@ -43,21 +43,7 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
   try {
     const answer = await answerQuestion(question);
     console.log(JSON.stringify({ question, status: answer.status, steps: answer.steps.length, ...answer.usage }));
-    if (answer.status === "not_answerable") {
-      return reply(200, { status: answer.status, question, explanation: answer.explanation, steps: answer.steps, remaining });
-    }
-    return reply(200, {
-      status: answer.status,
-      question,
-      sql: answer.sql,
-      chart: answer.chart,
-      explanation: answer.explanation,
-      columns: answer.result.columns,
-      rows: answer.result.rows,
-      sources: answer.sources,
-      steps: answer.steps,
-      remaining,
-    });
+    return reply(200, toResponseBody(answer, remaining));
   } catch (error) {
     if (error instanceof UnsafeSqlError || error instanceof QueryFailedError || error instanceof NoPlanError) {
       return reply(422, { error: error.message, remaining });

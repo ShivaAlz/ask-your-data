@@ -101,5 +101,7 @@ Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and c
   - `lambda/src/studySearch.ts`: BM25 keyword search over title and abstract, in memory, returns the top 5 studies with the two most relevant sentences. Chosen over embeddings because the dev IAM user has no access to embedding models and 200 short texts do not need a vector database.
   - The answer can list `sources`; only studies the search really returned are kept, so a made-up citation cannot reach the page.
   - Tested: "Why do registry-based studies report different prevalence than survey studies?" searched once, ran one query, cited Posserud et al. (2010); checked against the abstract (0.21% minimum vs 0.87% adjusted). "Which countries have the most studies?" did not search. Build bundles the abstracts (4.3 MB).
-- [ ] Step 3: show the steps on the Ask page
+- [x] Step 3: the Ask page shows "From the studies" (sources with PubMed links) and a closed "How Claude got here" list of the agent's steps (searches, test queries, failed queries). The loading text now matches the agent ("Claude is planning…", "Testing queries and reading the studies…").
+  - `toResponseBody` in `lambda/src/ask.ts` builds the JSON for both the Lambda and a new local dev server (`npm run serve` in `lambda/`, then `VITE_ASK_URL=http://localhost:8787/ask npm run dev` in `web/`), so the page can be tried before deploying.
+  - Checked in the browser with "Why do registry-based studies report different prevalence than survey studies?": 3 steps, 3 sources (Bertrand 2001, Shenouda 2022, Parner 2011).
 - [ ] Step 4: eval set (about 30 questions with known answers) and a cost and latency log

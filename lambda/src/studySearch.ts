@@ -4,9 +4,17 @@
 
 import abstracts from "../../data/text/abstracts.json" with { type: "json" };
 
-type Study = { author: string; title: string; year_published: number; country: string; abstract: string };
+type Study = { author: string; title: string; year_published: number; country: string; pmid: string | null; abstract: string };
 
-export type StudyHit = { author: string; year_published: number; country: string; title: string; excerpt: string; score: number };
+export type StudyHit = {
+  author: string;
+  year_published: number;
+  country: string;
+  title: string;
+  pmid: string | null;
+  excerpt: string;
+  score: number;
+};
 
 const STOPWORDS = new Set(
   "the a an of in and or for to on with by at from as is are was were be been this that these those we our it its than which who into using used study studies children child autism autistic".split(" "),
@@ -68,6 +76,7 @@ export const searchStudies = (query: string, limit = 5): StudyHit[] => {
         year_published: study.year_published,
         country: study.country,
         title: study.title,
+        pmid: study.pmid,
         excerpt: excerpt(study, new Set(queryWords)),
         score: Math.round(s * 100) / 100,
       };
