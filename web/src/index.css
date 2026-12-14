@@ -101,11 +101,6 @@ h3 {
   margin: 0;
 }
 
-.app-footer strong {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
 .app-footer nav {
   display: flex;
   gap: 16px;

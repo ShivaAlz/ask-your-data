@@ -49,7 +49,7 @@ export const App = () => {
       <main>{(() => { const Current = PAGES[page]; return <Current />; })()}</main>
       <footer className="app-footer">
         <p>
-          Built by <strong>Shiva Alemzadeh, Ph.D.</strong>, software engineer in Vienna.
+          Built by Shiva Alemzadeh, Ph.D., software engineer in Vienna.
         </p>
         <nav aria-label="About the author">
           <a href="https://www.linkedin.com/in/shiva-alemzadeh-97149813a/">LinkedIn</a>
