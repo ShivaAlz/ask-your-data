@@ -42,17 +42,19 @@ export const handler = async (event: APIGatewayProxyEventV2): Promise<APIGateway
 
   try {
     const answer = await answerQuestion(question);
+    console.log(JSON.stringify({ question, status: answer.status, steps: answer.steps.length, ...answer.usage }));
     if (answer.status === "not_answerable") {
-      return reply(200, { status: answer.status, question, explanation: answer.explanation, remaining });
+      return reply(200, { status: answer.status, question, explanation: answer.explanation, steps: answer.steps, remaining });
     }
     return reply(200, {
       status: answer.status,
       question,
       sql: answer.sql,
-      chart: answer.plan.chart,
-      explanation: answer.plan.explanation,
+      chart: answer.chart,
+      explanation: answer.explanation,
       columns: answer.result.columns,
       rows: answer.result.rows,
+      steps: answer.steps,
       remaining,
     });
   } catch (error) {

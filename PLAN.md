@@ -88,3 +88,14 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 - [x] `analysis/prepare_features.py`: criterion (94 spellings to 8 groups), method (59 to 4), age min/max
 - [x] `analysis/model.py`: repeated 5-fold CV. Linear R² 0.61, gradient boosting 0.56, year only 0.42. Drop-one-factor R² loss: year 0.25, sample size 0.10, region 0.07, the rest about 0. OLS effects with 95% intervals.
 - [x] Model page (`#/model`): factor bars, forest plot, model comparison, method notes. Checked light, dark and mobile.
+
+## Round 7: agent (in progress)
+
+Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and cost tracking.
+
+- [x] Step 1: agent loop (`lambda/src/agent.ts`). Claude gets three tools: `run_sql` (test a query and see the first 20 rows or the error), `answer` and `cannot_answer`. A failed query (SQL check or Athena error) goes back to Claude as a tool error so it can fix the SQL. Limits: 4 queries, 22 s time budget (API Gateway cuts off at 30 s); when either runs out, `run_sql` is taken away so Claude has to answer. Same query is not run twice. The response now also has `steps`, and each request logs model calls, tokens and time.
+  - Tested locally: UK count and average (2 model calls, 6 s), DSM-IV vs DSM-5 (3 calls, 12 s), "What causes autism?" (1 call, 3 s, not answerable), median by region (2 calls, 6 s).
+  - Not deployed yet.
+- [ ] Step 2: `search_studies` tool over study titles and abstracts (RAG)
+- [ ] Step 3: show the steps on the Ask page
+- [ ] Step 4: eval set (about 30 questions with known answers) and a cost and latency log
