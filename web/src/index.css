@@ -330,16 +330,28 @@ body {
   letter-spacing: -0.01em;
 }
 
-.app-header h1::before {
+.app-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-header {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+/* A thin spectrum line under the header: the only place, besides the mark, where the spectrum colors appear. */
+.app-header::after {
   content: "";
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--series-1);
-  box-shadow: 0 0 0 4px var(--accent-wash);
-  vertical-align: 1px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #e5484d, #f2a33a, #3fb36b, #3b82e0, #8a5cd6);
+  opacity: 0.5;
 }
 
 .hero {

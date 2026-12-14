@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SpectrumMark } from "./components/SpectrumMark";
 import { AskPage } from "./pages/AskPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ModelPage } from "./pages/ModelPage";
@@ -27,8 +28,11 @@ export const App = () => {
     <div className="app">
       <header className="app-header">
         <div>
-          <h1>Ask your data</h1>
-          <p className="subtitle">207 published autism prevalence studies, 1966–2022</p>
+          <h1>
+            <SpectrumMark />
+            Autism Prevalence Explorer
+          </h1>
+          <p className="subtitle">How common is autism? What 207 published studies report, 1966–2022. Data: CDC.</p>
         </div>
         <nav>
           <a href="#/" aria-current={page === "dashboard" ? "page" : undefined}>

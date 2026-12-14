@@ -68,8 +68,8 @@ export const AskPage = () => {
           <p className="kicker">Ask your data</p>
           <h2 className="hero-headline">Ask a question about 207 autism prevalence studies</h2>
           <p className="hero-body">
-            Type a question in plain English. Claude on Amazon Bedrock turns it into SQL, Amazon Athena runs it on the
-            CDC data, and the answer appears as a chart with the SQL underneath.
+            Type a question in plain English. Claude on Amazon Bedrock queries the CDC data with Amazon Athena and, for
+            "why" questions, searches the study abstracts. You get a chart, the SQL behind it and the studies it used.
           </p>
           <form className="ask-form" onSubmit={onSubmit}>
             <label htmlFor="question" className="visually-hidden">
