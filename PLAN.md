@@ -89,7 +89,7 @@ Data quality notes (left as they are in the source, worth a sentence in the READ
 - [x] `analysis/model.py`: repeated 5-fold CV. Linear R² 0.61, gradient boosting 0.56, year only 0.42. Drop-one-factor R² loss: year 0.25, sample size 0.10, region 0.07, the rest about 0. OLS effects with 95% intervals.
 - [x] Model page (`#/model`): factor bars, forest plot, model comparison, method notes. Checked light, dark and mobile.
 
-## Round 7: agent (in progress)
+## Round 7: agent (done)
 
 Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and cost tracking.
 
@@ -104,4 +104,9 @@ Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and c
 - [x] Step 3: the Ask page shows "From the studies" (sources with PubMed links) and a closed "How Claude got here" list of the agent's steps (searches, test queries, failed queries). The loading text now matches the agent ("Claude is planning…", "Testing queries and reading the studies…").
   - `toResponseBody` in `lambda/src/ask.ts` builds the JSON for both the Lambda and a new local dev server (`npm run serve` in `lambda/`, then `VITE_ASK_URL=http://localhost:8787/ask npm run dev` in `web/`), so the page can be tried before deploying.
   - Checked in the browser with "Why do registry-based studies report different prevalence than survey studies?": 3 steps, 3 sources (Bertrand 2001, Shenouda 2022, Parner 2011).
-- [ ] Step 4: eval set (about 30 questions with known answers) and a cost and latency log
+- [x] Step 4: eval set and cost/latency tracking.
+  - `evals/questions.json`: 26 questions (18 table answers with known numbers from Athena, 4 that need sources, 4 to refuse). `npm run eval` scores them and writes `evals/results/<time>.json` with time, model calls, tokens and an estimated cost (5/25 USD per million tokens in/out; check Bedrock pricing).
+  - First run 25/26: "Which screening questionnaires do the studies use?" was refused 1 time in 3 although the search found SCQ, ASSQ and CAST. Fix: instructions now say an answer from the abstracts counts, and the `cannot_answer` description says to use it only when neither table nor abstracts can answer. The example in the prompt is deliberately a different topic. After that: 3/3 on that question, refusals still 4/4, full run 26/26, median 4.9 s, slowest 15.3 s, 1.9 model calls and about 0.03 USD per question, 0.87 USD per run.
+  - The Lambda already logs one JSON line per question (status, steps, model calls, tokens, ms) to CloudWatch.
+- Deployed and pushed 2026-12-14. The deploy policy is attached to the dev user again; detach it when done.
+- Left over: `lambda/src/truth.tmp.ts` (the queries used to get the eval answers) can be deleted.

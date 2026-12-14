@@ -5,6 +5,7 @@
   "scripts": {
     "ask": "tsx src/local.ts",
     "serve": "tsx src/devServer.ts",
+    "eval": "tsx src/eval.ts",
     "typecheck": "tsc --noEmit",
     "build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/index.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\""
   },

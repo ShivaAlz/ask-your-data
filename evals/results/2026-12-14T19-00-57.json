@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "passed": "5/5",
+    "byKind": {
+      "data": "0/0",
+      "search": "1/1",
+      "refuse": "4/4"
+    },
+    "medianSeconds": 2.9,
+    "slowestSeconds": 12.7,
+    "avgModelCalls": 1.4,
+    "avgCostUsd": 0.026,
+    "totalCostUsd": 0.13
+  },
+  "results": [
+    {
+      "id": "screening-tools",
+      "kind": "search",
+      "passed": true,
+      "failure": null,
+      "steps": 3,
+      "modelCalls": 3,
+      "inputTokens": 10158,
+      "outputTokens": 813,
+      "ms": 12657,
+      "cost": 0.071115
+    },
+    {
+      "id": "causes",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2340,
+      "outputTokens": 127,
+      "ms": 2232,
+      "cost": 0.014875
+    },
+    {
+      "id": "vaccines",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2341,
+      "outputTokens": 133,
+      "ms": 2931,
+      "cost": 0.01503
+    },
+    {
+      "id": "costs",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2348,
+      "outputTokens": 136,
+      "ms": 3092,
+      "cost": 0.01514
+    },
+    {
+      "id": "weather",
+      "kind": "refuse",
+      "passed": true,
+      "failure": null,
+      "steps": 0,
+      "modelCalls": 1,
+      "inputTokens": 2345,
+      "outputTokens": 107,
+      "ms": 1956,
+      "cost": 0.0144
+    }
+  ]
+}

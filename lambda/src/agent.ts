@@ -105,7 +105,8 @@ const TOOLS: Tool[] = [
   },
   {
     name: "cannot_answer",
-    description: "Use when the data cannot answer the question. Explain briefly what the data can answer instead.",
+    description:
+      "Use only when neither the table nor the study abstracts can answer the question. Explain briefly what the data can answer instead.",
     input_schema: { type: "object", properties: { explanation: { type: "string" } }, required: ["explanation"] },
   },
 ];
@@ -117,6 +118,7 @@ You have four tools: run_sql, search_studies, answer and cannot_answer.
 - Use run_sql to test your query, or to look up values you are not sure about (for example SELECT DISTINCT country).
 - If run_sql returns an error or an empty result, read it, fix the query and try again.
 - Use search_studies when the question asks why, how, or about methods and context that the columns do not hold. Search with a few specific keywords, not a whole sentence. Base what you say about reasons only on what the excerpts say, name the studies (author and year) in the explanation, and list them in sources.
+- If the excerpts answer the question but no column holds the answer (for example, how studies recruited their participants), that still counts as answerable: answer from the excerpts and pair it with the closest supporting query from the table.
 - Every answer still needs a SQL query and a chart: pick the query that best supports the explanation (for "why did prevalence rise", the trend over time).
 - You can run at most ${MAX_SQL_RUNS} queries and ${MAX_SEARCHES} searches, so do not explore more than you need. A simple question needs one test run and no search.
 - Always reply with a tool call, never with plain text. Finish with exactly one call to answer (with the final SQL) or cannot_answer.`;

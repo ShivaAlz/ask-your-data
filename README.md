@@ -10,7 +10,7 @@ There are three pages. The Dashboard tells the main story of the data with a few
 
 The Model page asks why studies disagree so much, and answers it with a small, cross-validated regression. More on that [below](#the-model-page).
 
-The Ask page is the part I wanted to build. Claude on Amazon Bedrock turns your question into one SQL query and picks a chart type. Amazon Athena runs the query on the CSV in S3, and the page draws the result. I always show the SQL under the chart. A language model will sometimes read a question differently than you meant it, and the SQL is how you notice.
+The Ask page is the part I wanted to build. It runs a small agent: Claude on Amazon Bedrock can test SQL on Amazon Athena, search the abstracts of the studies, look at what comes back, and fix its query before it answers. The page draws the result, lists the studies Claude relied on, and shows the steps it took. I always show the SQL under the chart. A language model will sometimes read a question differently than you meant it, and the SQL is how you notice.
 
 ## How it works
 
@@ -33,8 +33,9 @@ flowchart LR
   end
   D --> J
   A -- POST /ask --> G --> L
-  L -- question --> B
-  B -- SQL + chart spec --> L
+  L -- question + tool results --> B
+  B -- tool calls --> L
+  L -- search --> X[(study abstracts<br/>BM25, in memory)]
   L --> T
   L -- checked SQL --> W --> S
   W -- rows --> L -- JSON --> A
@@ -44,7 +45,22 @@ The raw CDC file sits in S3 untouched. Athena reads it as a table where every co
 
 For the Dashboard, `scripts/export-dashboard.ts` runs the queries in `sql/dashboard/` and writes the results into `web/public/data/`. Filtering and highlighting by region then happen in the browser.
 
-For the Ask page, the Lambda in `lambda/src/` sends the question to Claude together with a short description of the view. Claude replies with structured JSON: the SQL, a chart type, the columns for the axes, a title and one sentence explaining what the query does. The chart type is one of bar, line, scatter, a single number or a table. If the data can't answer the question, for example "what causes autism?", Claude says so and no query runs. Otherwise the Lambda checks the SQL, runs it on Athena and sends the rows back. Every chart can also be switched to a plain table.
+For the Ask page, the Lambda in `lambda/src/` runs an agent loop (`agent.ts`). Claude gets the question, a short description of the view and four tools:
+
+- `run_sql` tests a query and returns the first 20 rows or the error. A failed query goes back to Claude as an error, so it can fix the SQL and try again.
+- `search_studies` does a keyword (BM25) search over the titles and PubMed abstracts of the studies and returns the five best matches with their most relevant sentences. Claude uses it for "why" and "how" questions that the columns can't answer.
+- `answer` gives the final SQL, a chart type (bar, line, scatter, a single number or a table), a short explanation and the studies it relied on.
+- `cannot_answer` is for questions the data can't answer, like "what causes autism?".
+
+The code runs every tool call, not Claude. Each question gets at most 4 queries, 2 searches and 22 seconds, because API Gateway cuts off at 30 seconds. A source only reaches the page if the search really returned that study, so the model can't invent a citation. Every chart can also be switched to a plain table.
+
+The abstracts come from PubMed (`analysis/fetch_abstracts.py`, 192 of the 207 studies have one). They stay out of the repo because they belong to the publishers.
+
+### How well it works
+
+`evals/questions.json` holds 26 questions with known answers: 18 that need the right number from the table, 4 that need sources from the abstracts, and 4 the agent should refuse. `npm run eval` in `lambda/` runs them all and writes the results to `evals/results/`.
+
+The first run passed 25 of 26. The failure was a question about screening questionnaires: the search found them in the abstracts, but Claude sometimes refused because no column held the answer. I changed the instructions so that an answer from the abstracts counts, without naming that question, and the next full run passed 26 of 26. A median question took about 5 seconds and 2 model calls and cost about 3 US cents; the slowest took 15 seconds.
 
 ### Limits on the Ask page
 
@@ -119,7 +135,8 @@ A few things change how you should read the charts.
 | `analysis/` | Python: feature grouping and the cross-validated model behind the Model page |
 | `scripts/` | `export-dashboard.ts`, which runs the dashboard queries and writes JSON for the web app |
 | `web/` | Vite, React, TypeScript and Recharts app with the Dashboard and Ask pages |
-| `lambda/` | The Ask backend: prompt, Claude call, SQL check, Athena, daily limit |
+| `lambda/` | The Ask backend: agent loop, tools, study search, SQL check, Athena, daily limit, eval runner |
+| `evals/` | Eval questions with known answers, and the results of each run |
 | `infra/` | IAM policies and `deploy.sh`, which creates or updates the AWS resources |
 | `docs/` | Screenshots and the GIF in this README |
 
@@ -139,7 +156,11 @@ You can try the Ask backend from a terminal with your own AWS credentials. They 
 cd lambda
 npm install
 npm run ask -- "Which countries have the most studies?"
+npm run eval      # the 26 eval questions, about 1 USD per run
+npm run serve     # local API for the web app: VITE_ASK_URL=http://localhost:8787/ask npm run dev
 ```
+
+The study search needs the abstracts first: `python analysis/fetch_abstracts.py` from the repo root writes `data/text/abstracts.json`.
 
 To rerun the model, with Python 3.11 or newer:
 

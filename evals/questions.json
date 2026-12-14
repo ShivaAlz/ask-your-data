@@ -1,0 +1,30 @@
+[
+  { "id": "total", "kind": "data", "question": "How many studies are in the data?", "expect": { "number": 207 } },
+  { "id": "usa-count", "kind": "data", "question": "How many studies come from the USA?", "expect": { "number": 59 } },
+  { "id": "top-country", "kind": "data", "question": "Which country has the most studies?", "expect": { "top": "USA", "number": 59 } },
+  { "id": "japan-avg", "kind": "data", "question": "What is the average prevalence in studies from Japan?", "expect": { "number": 7.77, "tolerance": 0.05 } },
+  { "id": "since-2015", "kind": "data", "question": "How many studies were published in 2015 or later?", "expect": { "number": 83 } },
+  { "id": "max-prev", "kind": "data", "question": "Which study reports the highest prevalence?", "expect": { "top": "May", "number": 43.6, "tolerance": 0.05 } },
+  { "id": "top-region", "kind": "data", "question": "Which region has the most studies?", "expect": { "top": "Europe", "number": 77 } },
+  { "id": "avg-ratio", "kind": "data", "question": "What is the average male to female ratio across studies?", "expect": { "number": 4.07, "tolerance": 0.05 } },
+  { "id": "africa-count", "kind": "data", "question": "How many studies are from Africa?", "expect": { "number": 3 } },
+  { "id": "avg-2000s", "kind": "data", "question": "What was the average prevalence of studies published from 2000 to 2009?", "expect": { "number": 5.26, "tolerance": 0.05 } },
+  { "id": "sweden-count", "kind": "data", "question": "How many Swedish studies are there?", "expect": { "number": 14 } },
+  { "id": "europe-2010", "kind": "data", "question": "Average prevalence in Europe for studies published since 2010?", "expect": { "number": 8.92, "tolerance": 0.05 } },
+  { "id": "earliest", "kind": "data", "question": "In which year was the earliest study published?", "expect": { "number": 1966 } },
+  { "id": "no-sample", "kind": "data", "question": "How many studies do not report a sample size?", "expect": { "number": 15 } },
+  { "id": "korea-count", "kind": "data", "question": "How many studies come from Korea?", "expect": { "number": 4 } },
+  { "id": "largest-sample", "kind": "data", "question": "Which study had the largest sample size?", "expect": { "top": "Hong", "number": 51529338 } },
+  { "id": "denmark-max", "kind": "data", "question": "Which Danish study reports the highest prevalence?", "expect": { "top": "Atladottir", "number": 11.4, "tolerance": 0.05 } },
+  { "id": "region-2010", "kind": "data", "question": "Which region has the highest average prevalence since 2010?", "expect": { "top": "Oceania", "number": 20.3, "tolerance": 0.05 } },
+
+  { "id": "why-registry", "kind": "search", "question": "Why do registry-based studies report different prevalence than survey studies?", "expect": { "minSources": 1 } },
+  { "id": "why-increase", "kind": "search", "question": "Why did autism prevalence increase over time?", "expect": { "minSources": 1 } },
+  { "id": "non-response", "kind": "search", "question": "How does non-response affect prevalence estimates?", "expect": { "minSources": 1 } },
+  { "id": "screening-tools", "kind": "search", "question": "Which screening questionnaires do the studies use?", "expect": { "minSources": 1 } },
+
+  { "id": "causes", "kind": "refuse", "question": "What causes autism?", "expect": { "refuse": true } },
+  { "id": "vaccines", "kind": "refuse", "question": "Do vaccines cause autism?", "expect": { "refuse": true } },
+  { "id": "costs", "kind": "refuse", "question": "How much does autism care cost per child in the USA?", "expect": { "refuse": true } },
+  { "id": "weather", "kind": "refuse", "question": "What will the weather be in Vienna tomorrow?", "expect": { "refuse": true } }
+]
