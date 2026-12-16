@@ -178,3 +178,7 @@ Running the script again is safe. It keeps the resources that exist and updates 
 ## Stack
 
 TypeScript for the app, Python for the model. React 19, Vite, Recharts and d3-geo for the map on the front end. Node.js 22 on AWS Lambda with the Anthropic Bedrock SDK and AWS SDK v3 on the back end. pandas, scikit-learn and statsmodels for the analysis. On AWS it uses S3, Athena, the Glue Data Catalog, Bedrock, Lambda, API Gateway, DynamoDB, IAM and CloudWatch Logs.
+
+## How I built it
+
+I built this with Claude Code as a pair programmer. I chose the dataset, the questions, the AWS setup and the guardrails, set up the account and the permissions myself, and decided what went on each page. Claude Code wrote much of the code and I reviewed, tested and changed it step by step. I can explain every part of it, and the commit history shows how it grew.
