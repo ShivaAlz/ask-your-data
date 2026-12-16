@@ -181,4 +181,4 @@ TypeScript for the app, Python for the model. React 19, Vite, Recharts and d3-ge
 
 ## How I built it
 
-I built this with Claude Code as a pair programmer. I chose the dataset, the questions, the AWS setup and the guardrails, set up the account and the permissions myself, and decided what went on each page. Claude Code wrote much of the code and I reviewed, tested and changed it step by step. I can explain every part of it, and the commit history shows how it grew.
+Pair programmed with Claude Code.
