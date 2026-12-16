@@ -52,6 +52,7 @@ export const App = () => {
           Built by Shiva Alemzadeh, Ph.D., software engineer in Vienna.
         </p>
         <nav aria-label="About the author">
+          <a href="https://shivaalz.github.io/">Portfolio</a>
           <a href="https://www.linkedin.com/in/shiva-alemzadeh-97149813a/">LinkedIn</a>
           <a href="https://github.com/ShivaAlz">GitHub</a>
           <a href="https://github.com/ShivaAlz/ask-your-data">Source code</a>

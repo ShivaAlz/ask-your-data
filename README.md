@@ -2,7 +2,7 @@
 
 You type a question about 207 published autism prevalence studies. You get back a chart and the SQL that made it.
 
-Live at https://shivaalz.github.io/ask-your-data/, and the question box is on the [Ask page](https://shivaalz.github.io/ask-your-data/#/ask).
+Live at https://shivaalz.github.io/ask-your-data/, and the question box is on the [Ask page](https://shivaalz.github.io/ask-your-data/#/ask). I'm Shiva Alemzadeh, and my other work is at https://shivaalz.github.io/.
 
 ![Typing a question on the Ask page and getting a bar chart with the SQL underneath](docs/ask-demo.gif)
 
