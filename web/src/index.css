@@ -1162,3 +1162,54 @@ body {
   font-size: 0.75rem;
   line-height: 1.45;
 }
+
+/* ---- Dashboard sections ---- */
+
+.hero-question {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.section-head {
+  margin: 36px 0 12px;
+  max-width: 68ch;
+}
+
+.section-head h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.section-head p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.limits {
+  margin-top: 36px;
+  max-width: 820px;
+}
+
+.limits ul {
+  margin: 10px 0 0;
+  padding-left: 1.2em;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.limits li + li {
+  margin-top: 6px;
+}
+
+.limits h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.limits .footnote {
+  margin-top: 14px;
+  max-width: none;
+}

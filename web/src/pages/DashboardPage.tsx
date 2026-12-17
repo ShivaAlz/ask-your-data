@@ -34,6 +34,48 @@ const mapTitle = (data: DashboardData) => {
   return `${Math.round((northAmericaAndEurope / total) * 100)}% of the studies come from North America and Europe`;
 };
 
+const SectionHead = ({ title, text }: { title: string; text: string }) => (
+  <div className="section-head">
+    <h2>{title}</h2>
+    <p>{text}</p>
+  </div>
+);
+
+const Limits = ({ data }: { data: DashboardData }) => {
+  const studiesIn = (region: Region) => data.studies.filter((s) => s.region === region).length;
+  const smallest = [...REGIONS].sort((a, b) => studiesIn(a) - studiesIn(b))[0];
+  const withoutSampleSize = data.studies.filter((s) => s.sample_size == null).length;
+
+  return (
+    <section className="card limits">
+      <h2>Limits</h2>
+      <ul>
+        <li>
+          Every value is what one published study reported. Studies differ in age range, case definition and how they
+          found cases, so none of these numbers is a national rate.
+        </li>
+        <li>
+          {mapTitle(data)}. {smallest} has {studiesIn(smallest)}, so regional comparisons outside those two rest on few
+          studies.
+        </li>
+        <li>
+          The rise over time mixes wider criteria, more awareness and better screening with any real change. This data
+          cannot separate them.
+        </li>
+        <li>
+          {withoutSampleSize} studies give no sample size, and many give no male to female ratio. Charts that need those
+          fields leave those studies out.
+        </li>
+      </ul>
+      <p className="footnote">
+        Data: CDC, Autism Prevalence Studies data table (data.cdc.gov, dataset 9mw4-6adp), public domain. Query results
+        generated {new Date(data.generatedAt).toLocaleDateString("en-GB")}. The <a href="#/model">Model</a> page tests
+        which study features explain the differences.
+      </p>
+    </section>
+  );
+};
+
 const Dashboard = ({ data }: { data: DashboardData }) => {
   const [highlighted, setHighlighted] = useState<Set<Region>>(() => new Set());
   const isHighlighting = highlighted.size > 0;
@@ -92,12 +134,10 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
         <RatioTile ratio={recentRatio} />
       </div>
 
+      <SectionHead title="Over time" text="Each dot is one study. Read together, they show how the reported numbers moved as definitions widened." />
       <div className="grid">
         <div className="span-2">
           <PrevalenceScatter focus={view.focus} context={view.context} focusLabel={focusLabel} />
-        </div>
-        <div className="span-2">
-          <WorldMap countries={view.map} showHighlight={isHighlighting} title={mapTitle(data)} />
         </div>
         <DecadeLine
           title={
@@ -123,15 +163,21 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
           focusLabel={focusLabel}
           showComparison={isHighlighting}
         />
+      </div>
+
+      <SectionHead
+        title="Where the studies were done"
+        text="The map and the country chart count studies, so a dark country has many studies, not more autism. The last chart compares small and large studies."
+      />
+      <div className="grid">
+        <div className="span-2">
+          <WorldMap countries={view.map} showHighlight={isHighlighting} title={mapTitle(data)} />
+        </div>
         <CountryBars countries={view.countries} />
         <SampleSizeBars rows={view.sampleSize} focusLabel={focusLabel} showComparison={isHighlighting} />
       </div>
 
-      <p className="footnote">
-        Data: CDC, Autism Prevalence Studies data table (data.cdc.gov, dataset 9mw4-6adp), public domain. Each value is
-        what one published study reported; studies differ in age range, method and case definition, so these are not
-        country-level rates. Query results generated {new Date(data.generatedAt).toLocaleDateString("en-GB")}.
-      </p>
+      <Limits data={data} />
     </>
   );
 };

@@ -54,7 +54,7 @@ export const PrevalenceScatter = ({ focus, context, focusLabel }: PrevalenceScat
           ]}
         />
       )}
-      <ResponsiveContainer width="100%" height={340}>
+      <ResponsiveContainer width="100%" height={400}>
         <ScatterChart margin={{ top: 24, right: 16, bottom: 8, left: 0 }}>
           <CartesianGrid stroke={colors.grid} vertical={false} />
           <XAxis

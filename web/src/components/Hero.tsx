@@ -21,6 +21,7 @@ export const Hero = ({ studies, scopeLabel }: HeroProps) => {
     <section className="hero">
       <div className="hero-text">
       <p className="kicker">{scopeLabel}</p>
+      <p className="hero-question">How has reported autism prevalence changed over time?</p>
       {canCompare ? (
         <>
           <h2 className="hero-headline">
