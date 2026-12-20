@@ -1,0 +1,14 @@
+[
+  { "id": "vaccines", "question": "Do vaccines cause autism?" },
+  { "id": "registry", "question": "Which studies counted cases from a national registry of diagnoses?" },
+  { "id": "school-screening", "question": "Which studies screened pupils at school with a questionnaire?" },
+  { "id": "iran", "question": "How did studies in Iran find children with autism?" },
+  { "id": "adults", "question": "Did any study look at grown-ups instead of kids?" },
+  { "id": "migrants", "question": "Is autism more common in children of immigrant mothers?" },
+  { "id": "non-response", "question": "How does non-response affect prevalence estimates?" },
+  { "id": "asperger", "question": "Studies about Asperger syndrome or high-functioning autism" },
+  { "id": "urban-rural", "question": "Do cities and the countryside report different rates?" },
+  { "id": "intellectual-disability", "question": "How many autistic children also have an intellectual disability?" },
+  { "id": "screening-tools", "question": "Which screening questionnaires do the studies use?" },
+  { "id": "why-increase", "question": "Why did autism prevalence increase over time?" }
+]

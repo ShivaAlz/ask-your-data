@@ -111,3 +111,14 @@ Goal: turn the one-shot Ask flow into a small agent with tools, evaluation and c
 - Fix after launch (2026-12-14): "is vaccination related to autism?" was refused without a search, although 5 abstracts discuss vaccines (Taylor 1999, Lingam 2003, Geier 2004, Fombonne 2006, Lazoff 2010). Cause: prompt.ts still listed "causes" as unanswerable, and the eval had the vaccine question as "refuse". Fix: new prompt section on cause questions (search first, report each study, say these are prevalence studies, never present one claim as settled). Eval: vaccines and causes moved to "search" (vaccines must cite Taylor, Lingam, Fombonne or Lazoff); new refusal "Which autism therapy works best?". Now 27 questions. Full run 26/27 (the miss was an ambiguous refusal test, since replaced; new refusals 3/3 three times). Screening question flaky, about 1 in 10. Slowest question 21 s, close to the 22 s budget: watch this.
 - Deployed and pushed 2026-12-14. The deploy policy is attached to the dev user again; detach it when done.
 - Left over: `lambda/src/truth.tmp.ts` (the queries used to get the eval answers) can be deleted.
+
+## Round 8: keyword vs embedding search (in progress)
+
+Goal: learn embeddings and find out, with numbers, whether they would beat the Ask agent's keyword search.
+
+- [x] `rag/embedding_demo.py`: Titan Text Embeddings V2 on a few sentences and on all 187 abstracts (vectors cached in `data/text/`, git-ignored). The dev user's Bedrock policy now allows `amazon.titan-embed-text-v2:0`.
+- [x] `rag/compare_search.py`: 12 questions (`evals/retrieval_questions.json`), BM25 (the live `studySearch.ts`) vs embeddings vs both merged with reciprocal rank fusion. Relevance by pooling: top 10 of each method judged by Claude Haiku 4.5, saved in `evals/retrieval_labels.json`. Spot-checked 3 questions by hand and fixed 2 misses (Geier 2004 for vaccines, Steffenberg 1986 for urban/rural).
+  - Top 5: precision 47% / 53% / 55%, recall 54% / 66% / 63%, first result relevant 50% / 83% / 67% (BM25 / embeddings / hybrid).
+  - BM25 wins when the question uses the paper's own words ("national registry"); embeddings win on paraphrase ("grown-ups", "cities and the countryside"). One paper with three rows (Atladottir 2015) filled the whole top 3 until results were de-duplicated by PubMed ID.
+  - Haiku 4.5 needed a one-time Marketplace subscription by the root user; for some minutes after, calls failed now and then, and the new account throttled at about one call a second.
+- [ ] Decide whether to switch the Ask agent's search to embeddings or hybrid, and rerun `npm run eval`.
