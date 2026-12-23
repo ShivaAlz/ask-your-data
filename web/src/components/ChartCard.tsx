@@ -12,10 +12,19 @@ type ChartCardProps<Row> = {
   rows: Row[];
   columns: TableColumn<Row>[];
   children: ReactNode;
+  // For charts that still say something without rows, such as a map of a decade with no studies.
+  keepChartWhenEmpty?: boolean;
 };
 
 // Every chart can be switched to a plain table, so no value is only readable from the picture.
-export const ChartCard = <Row,>({ title, subtitle, rows, columns, children }: ChartCardProps<Row>) => {
+export const ChartCard = <Row,>({
+  title,
+  subtitle,
+  rows,
+  columns,
+  children,
+  keepChartWhenEmpty = false,
+}: ChartCardProps<Row>) => {
   const [showTable, setShowTable] = useState(false);
 
   return (
@@ -29,8 +38,8 @@ export const ChartCard = <Row,>({ title, subtitle, rows, columns, children }: Ch
           {showTable ? "Chart" : "Table"}
         </button>
       </header>
-      {rows.length === 0 ? (
-        <p className="empty">No studies for the selected regions.</p>
+      {rows.length === 0 && (showTable || !keepChartWhenEmpty) ? (
+        <p className="empty">No studies in this selection.</p>
       ) : showTable ? (
         <div className="table-wrap">
           <table>

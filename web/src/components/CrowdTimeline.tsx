@@ -35,18 +35,20 @@ type CrowdTimelineProps = {
 export const CrowdTimeline = ({ studies, period, onPeriodChange }: CrowdTimelineProps) => {
   const [playing, setPlaying] = useState(false);
   const step = period ?? LAST;
+  // Clearing the selection while it plays sets the period to null, which also stops it.
+  const isPlaying = playing && period !== null && step < LAST;
   const { label } = PERIODS[step];
   const { count, perThousand } = summarizePeriod(studies, PERIODS[step]);
   const highlighted = Array.from({ length: childrenInCrowd(perThousand ?? 0) }, (_, index) => spot(index));
 
   useEffect(() => {
-    if (!playing) return;
+    if (!isPlaying) return;
     const timer = setTimeout(() => {
       onPeriodChange(step + 1);
       if (step + 1 === LAST) setPlaying(false);
     }, PLAY_STEP_MS);
     return () => clearTimeout(timer);
-  }, [playing, step, onPeriodChange]);
+  }, [isPlaying, step, onPeriodChange]);
 
   const play = () => {
     onPeriodChange(0);
@@ -93,8 +95,8 @@ export const CrowdTimeline = ({ studies, period, onPeriodChange }: CrowdTimeline
         </span>
       </figcaption>
       <div className="crowd-controls">
-        <button type="button" className="ghost-button" onClick={playing ? () => setPlaying(false) : play}>
-          {playing ? "Pause" : "Play"}
+        <button type="button" className="ghost-button" onClick={isPlaying ? () => setPlaying(false) : play}>
+          {isPlaying ? "Pause" : "Play"}
         </button>
         <div className="crowd-slider">
           <input

@@ -15,6 +15,7 @@
   --error: #dc3c3d;
   --context: #d4d4d4;
   --map-empty: #ececec;
+  --map-earlier: #cfdff0;
   --seq-1: #84b9f3;
   --seq-2: #519ced;
   --seq-3: #257de0;
@@ -44,6 +45,7 @@
     --accent-wash: rgba(51, 140, 237, 0.16);
     --context: #3d3d3d;
     --map-empty: #262626;
+    --map-earlier: #1f3249;
     --seq-1: #1757ac;
     --seq-2: #2370cd;
     --seq-3: #338ced;
@@ -1343,12 +1345,67 @@ body {
   color: var(--text-primary);
 }
 
-.period-note {
+/* ---- Linked views: the map and the scatter show the same selection ---- */
+
+.selection-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 12px;
-  margin: 0 0 8px;
-  font-size: 0.8125rem;
+  gap: 8px 12px;
+  min-height: 34px;
+  margin: 4px 0 12px;
+  font-size: 0.875rem;
+}
+
+.selection-bar p {
+  margin: 0;
   color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.selection-bar strong {
+  color: var(--text-primary);
+}
+
+.selection-bar select {
+  font: inherit;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+}
+
+.selection-bar select:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+}
+
+.linked-views {
+  margin-bottom: 12px;
+}
+
+.map-country {
+  transition: fill 300ms ease, opacity 200ms ease;
+}
+
+.map-selected {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-note {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-country {
+    transition: none;
+  }
 }

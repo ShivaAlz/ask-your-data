@@ -30,10 +30,9 @@ type PrevalenceScatterProps = {
   context: Study[];
   focusLabel: string;
   period: Period | null;
-  onClearPeriod: () => void;
 };
 
-export const PrevalenceScatter = ({ focus, context, focusLabel, period, onClearPeriod }: PrevalenceScatterProps) => {
+export const PrevalenceScatter = ({ focus, context, focusLabel, period }: PrevalenceScatterProps) => {
   const colors = useChartColors();
   const hasContext = context.length > 0;
   const current = period ? focus.filter((study) => isInPeriod(study, period)) : focus;
@@ -42,8 +41,9 @@ export const PrevalenceScatter = ({ focus, context, focusLabel, period, onClearP
   return (
     <ChartCard
       title="Reported prevalence climbed as the definition of autism widened"
-      subtitle="One dot per study, ASD cases per 1,000 people (log scale). Lines mark new DSM editions; studies publish a few years after."
-      rows={focus}
+      subtitle="One dot per study, cases per 1,000 people (log scale). Lines mark new DSM editions."
+      rows={current}
+      keepChartWhenEmpty
       columns={[
         { label: "Year", value: (s) => s.year_published, numeric: true },
         { label: "Country", value: (s) => s.country },
@@ -52,23 +52,14 @@ export const PrevalenceScatter = ({ focus, context, focusLabel, period, onClearP
         { label: "Sample size", value: (s) => formatSample(s.sample_size), numeric: true },
       ]}
     >
-      {hasContext && (
-        <Legend
-          items={[
-            { label: focusLabel, color: colors.series, shape: "dot" },
-            { label: "Other studies", color: colors.context, shape: "dot" },
-          ]}
-        />
-      )}
-      {period && (
-        <p className="period-note">
-          Showing {period.label} from the timeline above.
-          <button type="button" className="ghost-button" onClick={onClearPeriod}>
-            Show all years
-          </button>
-        </p>
-      )}
-      <ResponsiveContainer width="100%" height={400}>
+      {/* Always there, so the chart does not jump when a country is picked. */}
+      <Legend
+        items={[
+          { label: focusLabel, color: colors.series, shape: "dot" },
+          ...(hasContext ? [{ label: "Other studies", color: colors.context, shape: "dot" as const }] : []),
+        ]}
+      />
+      <ResponsiveContainer width="100%" height={320}>
         <ScatterChart margin={{ top: 24, right: 16, bottom: 8, left: 0 }}>
           <CartesianGrid stroke={colors.grid} vertical={false} />
           <XAxis

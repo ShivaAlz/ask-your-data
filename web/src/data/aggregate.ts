@@ -93,23 +93,39 @@ const MAP_NAMES: { [country: string]: string } = {
   Wales: "United Kingdom",
 };
 
-export type MapCountry = { name: string; studies: number; highlighted: boolean; medianPrevalence: number };
+export const mapNameOf = (study: Study) => MAP_NAMES[study.country] ?? study.country;
 
-export const studiesByMapCountry = (studies: Study[], highlighted: ReadonlySet<Region>): MapCountry[] => {
-  const byName = new Map<string, { values: number[]; highlighted: boolean }>();
+export type MapCountry = {
+  name: string;
+  // In the given years, or in all years when there is no period.
+  studies: number;
+  medianPrevalence: number;
+  highlighted: boolean;
+  studiedEarlier: boolean;
+};
+
+export const studiesByMapCountry = (
+  studies: Study[],
+  highlighted: ReadonlySet<Region>,
+  years: { from: number; to: number } | null,
+): MapCountry[] => {
+  const byName = new Map<string, { values: number[]; highlighted: boolean; studiedEarlier: boolean }>();
   for (const study of studies) {
-    const name = MAP_NAMES[study.country] ?? study.country;
-    const entry = byName.get(name) ?? { values: [], highlighted: false };
-    entry.values.push(study.prevalence_per_1000);
+    const name = mapNameOf(study);
+    const entry = byName.get(name) ?? { values: [], highlighted: false, studiedEarlier: false };
+    const isEarlier = years !== null && study.year_published < years.from;
+    const isLater = years !== null && study.year_published > years.to;
+    if (!isEarlier && !isLater) entry.values.push(study.prevalence_per_1000);
+    entry.studiedEarlier ||= isEarlier;
     entry.highlighted ||= highlighted.has(study.region);
     byName.set(name, entry);
   }
   return [...byName.entries()]
-    .map(([name, { values, highlighted }]) => ({
+    .map(([name, { values, ...flags }]) => ({
       name,
       studies: values.length,
-      highlighted,
       medianPrevalence: median(values) ?? 0,
+      ...flags,
     }))
     .sort((a, b) => b.studies - a.studies);
 };
