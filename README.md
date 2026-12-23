@@ -6,7 +6,9 @@ Live at https://shivaalz.github.io/ask-your-data/, and the question box is on th
 
 ![Typing a question on the Ask page and getting a bar chart with the SQL underneath](docs/ask-demo.gif)
 
-There are three pages. The Dashboard tells the main story of the data with a few fixed charts: reported prevalence went up a lot as the definition of autism got wider. Those charts read JSON files I computed once, so the page has no backend and costs nothing to keep online.
+There are three pages. The Dashboard tells the main story of the data with a few fixed charts: reported prevalence went up a lot as the definition of autism got wider. You can play it decade by decade, zoom the map to a region, and click any dot to see the paper behind it. Those charts read JSON files I computed once, so the page has no backend and costs nothing to keep online.
+
+![Playing the decades on the dashboard, zooming the map to Europe and clicking a dot to see its paper](docs/dashboard-demo.gif)
 
 The Model page asks why studies disagree so much, and answers it with a small, cross-validated regression. More on that [below](#the-model-page).
 
@@ -110,7 +112,7 @@ Most answers take 3 to 10 seconds. The first question after a quiet period can t
 | Dashboard | Ask answer |
 |---|---|
 | ![Dashboard headline: studies since 2015 report about 25 times the prevalence of studies before 1990](docs/dashboard.jpg) | ![Bar chart of average prevalence by region since 2010, with a tooltip and the SQL below](docs/ask-answer.jpg) |
-| ![Scatter of prevalence per study over time with DSM edition lines](docs/dashboard-scatter.jpg) | ![World map of the number of studies per country](docs/dashboard-map.jpg) |
+| ![Scatter of prevalence per study over time, with one dot clicked and its paper shown below](docs/dashboard-scatter.jpg) | ![The panel for Europe: the crowd of 1,000 children and the map zoomed to Europe](docs/dashboard-map.jpg) |
 
 ## The data
 
@@ -134,7 +136,7 @@ A few things change how you should read the charts.
 | `lambda/` | The Ask backend: agent loop, tools, study search, SQL check, Athena, daily limit, eval runner |
 | `evals/` | Eval questions with known answers, and the results of each run |
 | `infra/` | IAM policies and `deploy.sh`, which creates or updates the AWS resources |
-| `docs/` | Screenshots and the GIF in this README |
+| `docs/` | Screenshots and the GIFs in this README |
 
 ## Running it
 
