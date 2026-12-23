@@ -100,7 +100,7 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
     return {
       focus,
       context,
-      countryCount: new Set(focus.map((s) => s.country)).size,
+      countryCount: new Set(focus.map(mapNameOf)).size,
       yearSpan: years.length ? `${Math.min(...years)}–${Math.max(...years)}` : "–",
       decades: compare(
         prevalenceByDecade(data.byDecade, focusRegions),

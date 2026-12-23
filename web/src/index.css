@@ -16,6 +16,7 @@
   --context: #d4d4d4;
   --map-empty: #ececec;
   --map-earlier: #cfdff0;
+  --link: #1b64be;
   --seq-1: #84b9f3;
   --seq-2: #519ced;
   --seq-3: #257de0;
@@ -46,6 +47,7 @@
     --context: #3d3d3d;
     --map-empty: #262626;
     --map-earlier: #1f3249;
+    --link: #6aabf1;
     --seq-1: #1757ac;
     --seq-2: #2370cd;
     --seq-3: #338ced;
@@ -1480,6 +1482,101 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .map-view,
   .map-country {
+    transition: none;
+  }
+}
+
+/* ---- The paper behind a dot ---- */
+
+.study-dot {
+  cursor: pointer;
+}
+
+.study-dot-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+}
+
+.study-dot:hover .study-dot-mark {
+  transform: scale(1.6);
+}
+
+@media (pointer: coarse) {
+  .study-dot-hit {
+    r: 9px;
+  }
+}
+
+.study-dot-ring {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.tooltip-hint {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.paper-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 118px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--accent-wash);
+  font-size: 0.875rem;
+}
+
+.paper-card.is-empty {
+  border: 1px dashed var(--axis);
+  background: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.paper-card p {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+}
+
+.paper-card strong,
+.paper-card h3 {
+  color: var(--text-primary);
+}
+
+.paper-card h3 {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.paper-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.paper-card .icon {
+  vertical-align: -0.125em;
+}
+
+.paper-list {
+  display: grid;
+  gap: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .study-dot-mark {
     transition: none;
   }
 }

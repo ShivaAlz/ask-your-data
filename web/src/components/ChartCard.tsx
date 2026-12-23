@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 
 export type TableColumn<Row> = {
   label: string;
-  value: (row: Row) => string | number;
+  value: (row: Row) => ReactNode;
   numeric?: boolean;
 };
 

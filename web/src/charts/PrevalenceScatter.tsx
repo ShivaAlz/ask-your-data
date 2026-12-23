@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useMemo, useState } from "react";
 import {
   CartesianGrid,
   ReferenceArea,
@@ -13,7 +13,9 @@ import {
 import { ChartCard } from "../components/ChartCard";
 import { ChartTooltip } from "../components/ChartTooltip";
 import { Legend } from "../components/Legend";
+import { PaperCard } from "../components/PaperCard";
 import { useChartColors } from "../components/useChartColors";
+import { paperLink, paperTitle, studiesAtSameSpot } from "../data/papers";
 import { isInPeriod, type Period } from "../data/periods";
 import type { Study } from "../data/types";
 
@@ -26,6 +28,22 @@ const DSM_EDITIONS = [
 
 const formatSample = (value: number | null) => (value == null ? "not reported" : value.toLocaleString("en-US"));
 
+// Recharts also allows gradients as a fill, this chart only uses plain colors.
+type DotProps = { cx?: number; cy?: number; fill?: unknown; fillOpacity?: number | string; stroke?: string };
+
+// The clear circle makes a dot easier to tap. It only grows on touch screens (see .study-dot-hit), since a big one
+// would cover the neighbours of a dot.
+const Dot = ({ cx, cy, fill, fillOpacity, stroke }: DotProps) => (
+  <g className="study-dot">
+    <circle cx={cx} cy={cy} r={5.5} fill="transparent" className="study-dot-hit" />
+    <circle cx={cx} cy={cy} r={4.5} fill={typeof fill === "string" ? fill : undefined} fillOpacity={fillOpacity} stroke={stroke} strokeWidth={2} className="study-dot-mark" />
+  </g>
+);
+
+const SelectedRing = ({ cx, cy }: DotProps) => <circle cx={cx} cy={cy} r={8} className="study-dot-ring" />;
+
+const studyOf = (point: unknown) => (point as { payload: Study }).payload;
+
 type PrevalenceScatterProps = {
   focus: Study[];
   context: Study[];
@@ -36,13 +54,16 @@ type PrevalenceScatterProps = {
 export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: PrevalenceScatterProps) => {
   const colors = useChartColors();
   const hasContext = context.length > 0;
+  const everyStudy = useMemo(() => [...focus, ...context], [focus, context]);
+  const [clicked, setClicked] = useState<Study[]>([]);
+  const openPaper = (point: unknown) => setClicked(studiesAtSameSpot(everyStudy, studyOf(point)));
   const current = period ? focus.filter((study) => isInPeriod(study, period)) : focus;
   const otherYears = period ? focus.filter((study) => !isInPeriod(study, period)) : [];
 
   return (
     <ChartCard
       title="Reported prevalence climbed as the definition of autism widened"
-      subtitle="One dot per study, cases per 1,000 people (log scale). Lines mark new DSM editions."
+      subtitle="One dot per study, cases per 1,000 people (log scale). Lines mark new DSM editions. Click a dot to see its paper."
       rows={current}
       keepChartWhenEmpty
       columns={[
@@ -51,6 +72,19 @@ export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: P
         { label: "Authors", value: (s) => s.author },
         { label: "Per 1,000", value: (s) => s.prevalence_per_1000, numeric: true },
         { label: "Sample size", value: (s) => formatSample(s.sample_size), numeric: true },
+        {
+          label: "Paper",
+          value: (s) => {
+            const link = paperLink(s);
+            return link ? (
+              <a href={link} target="_blank" rel="noreferrer">
+                {paperTitle(s)}
+              </a>
+            ) : (
+              paperTitle(s)
+            );
+          },
+        },
       ]}
     >
       {/* Always there, so the chart does not jump when a country is picked. */}
@@ -115,19 +149,22 @@ export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: P
                     { label: "Per 1,000", value: study.prevalence_per_1000 },
                     { label: "Sample size", value: formatSample(study.sample_size) },
                   ]}
+                  hint="Click for the paper"
                 />
               );
             }}
           />
           {hasContext && (
-            <Scatter data={context} zIndex={590} fill={colors.context} stroke={colors.surface} strokeWidth={2} isAnimationActive={false} />
+            <Scatter data={context} zIndex={590} fill={colors.context} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
           )}
           {period && (
-            <Scatter data={otherYears} zIndex={600} fill={colors.series} fillOpacity={0.22} isAnimationActive={false} />
+            <Scatter data={otherYears} zIndex={600} fill={colors.series} fillOpacity={0.22} shape={Dot} onClick={openPaper} isAnimationActive={false} />
           )}
-          <Scatter data={current} zIndex={610} fill={colors.series} stroke={colors.surface} strokeWidth={2} isAnimationActive={false} />
+          <Scatter data={current} zIndex={610} fill={colors.series} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
+          <Scatter data={clicked.slice(0, 1)} zIndex={620} shape={SelectedRing} isAnimationActive={false} />
         </ScatterChart>
       </ResponsiveContainer>
+      <PaperCard studies={clicked} onClose={() => setClicked([])} />
     </ChartCard>
   );
 });

@@ -20,11 +20,21 @@ export const median = (values: number[]): number | null => {
 
 export type CountryPoint = { country: string; studies: number; avgPrevalence: number };
 
-export const topCountries = (rows: CountryRow[], regions: ReadonlySet<Region>, limit: number): CountryPoint[] =>
-  inRegions(rows, regions)
-    .map((row) => ({ country: row.country, studies: row.studies, avgPrevalence: row.avg_prevalence_per_1000 }))
+// The CDC table lists some studies under England, Scotland or Wales and others under the United Kingdom.
+const UK_PARTS = new Set(["England", "Scotland", "Wales"]);
+
+export const topCountries = (rows: CountryRow[], regions: ReadonlySet<Region>, limit: number): CountryPoint[] => {
+  const totals = new Map<string, { studies: number; sum: number }>();
+  for (const row of inRegions(rows, regions)) {
+    const country = UK_PARTS.has(row.country) ? "United Kingdom" : row.country;
+    const total = totals.get(country) ?? { studies: 0, sum: 0 };
+    totals.set(country, { studies: total.studies + row.studies, sum: total.sum + row.prevalence_sum });
+  }
+  return [...totals.entries()]
+    .map(([country, { studies, sum }]) => ({ country, studies, avgPrevalence: round(sum / studies) }))
     .sort((a, b) => b.studies - a.studies || a.country.localeCompare(b.country))
     .slice(0, limit);
+};
 
 export type DecadePoint = { decade: string; studies: number; avgPrevalence: number };
 
