@@ -11,6 +11,12 @@ const round = (value: number, digits = 2) => Number(value.toFixed(digits));
 
 export const filterStudies = (studies: Study[], regions: ReadonlySet<Region>) => inRegions(studies, regions);
 
+// Percent of the studies that come from the two regions with by far the most.
+export const shareOfTopRegions = (studies: Study[]) => {
+  const count = studies.filter((s) => s.region === "North America" || s.region === "Europe").length;
+  return Math.round((count / studies.length) * 100);
+};
+
 export const median = (values: number[]): number | null => {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);

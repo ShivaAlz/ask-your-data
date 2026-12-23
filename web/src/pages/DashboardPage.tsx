@@ -7,6 +7,7 @@ import { WorldMap } from "../charts/WorldMap";
 import { Crowd } from "../components/Crowd";
 import { Hero } from "../components/Hero";
 import { Icon } from "../components/Icon";
+import { Limits } from "../components/Limits";
 import { PanelControls } from "../components/PanelControls";
 import { RatioTile } from "../components/RatioTile";
 import { RegionFilter } from "../components/RegionFilter";
@@ -18,6 +19,7 @@ import {
   prevalenceByDecade,
   prevalenceBySampleSize,
   sexRatioByDecade,
+  shareOfTopRegions,
   studiesByMapCountry,
   topCountries,
 } from "../data/aggregate";
@@ -33,11 +35,8 @@ const describeRegions = (highlighted: ReadonlySet<Region>) => {
   return names.length <= 2 ? names.join(" and ") : `${names.length} regions`;
 };
 
-const mapTitle = (data: DashboardData) => {
-  const total = data.studies.length;
-  const northAmericaAndEurope = data.studies.filter((s) => s.region === "North America" || s.region === "Europe").length;
-  return `${Math.round((northAmericaAndEurope / total) * 100)}% of the studies come from North America and Europe`;
-};
+const mapTitle = (data: DashboardData) =>
+  `${shareOfTopRegions(data.studies)}% of the studies come from North America and Europe`;
 
 const SectionHead = ({ title, text }: { title: string; text: string }) => (
   <div className="section-head">
@@ -45,41 +44,6 @@ const SectionHead = ({ title, text }: { title: string; text: string }) => (
     <p>{text}</p>
   </div>
 );
-
-const Limits = ({ data }: { data: DashboardData }) => {
-  const studiesIn = (region: Region) => data.studies.filter((s) => s.region === region).length;
-  const smallest = [...REGIONS].sort((a, b) => studiesIn(a) - studiesIn(b))[0];
-  const withoutSampleSize = data.studies.filter((s) => s.sample_size == null).length;
-
-  return (
-    <section className="card limits">
-      <h2>Limits</h2>
-      <ul>
-        <li>
-          Every value is what one published study reported. Studies differ in age range, case definition and how they
-          found cases, so none of these numbers is a national rate.
-        </li>
-        <li>
-          {mapTitle(data)}. {smallest} has {studiesIn(smallest)}, so regional comparisons outside those two rest on few
-          studies.
-        </li>
-        <li>
-          The rise over time mixes wider criteria, more awareness and better screening with any real change. This data
-          cannot separate them.
-        </li>
-        <li>
-          {withoutSampleSize} studies give no sample size, and many give no male to female ratio. Charts that need those
-          fields leave those studies out.
-        </li>
-      </ul>
-      <p className="footnote">
-        Data: CDC, Autism Prevalence Studies data table (data.cdc.gov, dataset 9mw4-6adp), public domain. Query results
-        generated {new Date(data.generatedAt).toLocaleDateString("en-GB")}. The <a href="#/model">Model</a> page tests
-        which study features explain the differences.
-      </p>
-    </section>
-  );
-};
 
 const Dashboard = ({ data }: { data: DashboardData }) => {
   const [highlighted, setHighlighted] = useState<Set<Region>>(() => new Set());
@@ -148,8 +112,8 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
     setCountry(null);
   };
 
-  const clearSelection = () => {
-    setHighlighted(new Set());
+  // The region stays, because it belongs to the whole page and not to the panel.
+  const clearPanel = () => {
     setCountry(null);
     setPeriodIndex(null);
   };
@@ -162,102 +126,104 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
     <>
       <Hero studies={data.studies} />
 
-      <section className="panel" aria-labelledby="panel-title">
-        <h2 id="panel-title">Explore by region, decade and country</h2>
-        <p className="panel-text">The children, the map and the chart change together.</p>
-        <ul className="panel-hints">
-          <li>
-            <Icon name="zoom" /> Pick a region to zoom in
-          </li>
-          <li>
-            <Icon name="play" /> Play the decades
-          </li>
-          <li>
-            <Icon name="pin" /> Click a country on the map
-          </li>
-        </ul>
+      {/* The region row sticks only inside this block, because the limits do not follow the region. */}
+      <div>
+        <SectionHead title="Pick a region" text="All the charts below follow it, and the map zooms in." />
         <RegionFilter highlighted={highlighted} onChange={changeRegions} />
-        <PanelControls
-          period={periodIndex}
-          onPeriodChange={setPeriodIndex}
-          countries={countryNames}
-          country={country}
-          onCountryChange={setCountry}
-          regionLabel={isHighlighting ? focusLabel : null}
-          studyCount={selected.length}
-          onClear={clearSelection}
+
+        <section className="panel" aria-labelledby="panel-title">
+          <h2 id="panel-title">Explore by decade and country</h2>
+          <p className="panel-text">The children, the map and the chart change together.</p>
+          <ul className="panel-hints">
+            <li>
+              <Icon name="play" /> Play the decades
+            </li>
+            <li>
+              <Icon name="pin" /> Click a country on the map
+            </li>
+          </ul>
+          <PanelControls
+            period={periodIndex}
+            onPeriodChange={setPeriodIndex}
+            countries={countryNames}
+            country={country}
+            onCountryChange={setCountry}
+            regionLabel={isHighlighting ? focusLabel : null}
+            studyCount={selected.length}
+            onClear={clearPanel}
+          />
+          <div className="grid">
+            <Crowd studies={selected} />
+            <WorldMap
+              countries={mapCountries}
+              showHighlight={isHighlighting}
+              title={mapTitle(data)}
+              period={period}
+              selected={country}
+              onSelect={setCountry}
+            />
+            <div className="span-2">
+              <PrevalenceScatter
+                focus={linked.focus}
+                context={linked.context}
+                focusLabel={country ?? focusLabel}
+                period={period}
+              />
+            </div>
+          </div>
+        </section>
+
+        <SectionHead
+          title={isHighlighting ? `More about ${focusLabel}` : "More about these studies"}
+          text="These charts follow the region, but not the decade or the country."
+        />
+        <div className="stat-row">
+          <StatTile
+            label="Studies"
+            value={String(view.focus.length)}
+            note={isHighlighting ? `of ${data.studies.length}` : undefined}
+          />
+          <StatTile label="Countries" value={String(view.countryCount)} />
+          <StatTile label="Published" value={view.yearSpan} />
+          <RatioTile ratio={recentRatio} />
+        </div>
+
+        <SectionHead title="Over time" text="Averages by decade of publication." />
+        <div className="grid">
+          <DecadeLine
+            title={
+              decadeValues.length >= 2
+                ? `Average prevalence went from ${decadeValues[0]} to ${decadeValues.at(-1)} per 1,000`
+                : "Prevalence by decade"
+            }
+            subtitle="Average reported cases per 1,000, by decade of publication"
+            rows={view.decades}
+            valueLabel="Avg per 1,000"
+            focusLabel={focusLabel}
+            showComparison={isHighlighting}
+          />
+          <DecadeLine
+            title={
+              ratioValues.length
+                ? `About ${Math.round(ratioValues.reduce((a, b) => a + b, 0) / ratioValues.length)} boys for every girl`
+                : "Male to female ratio"
+            }
+            subtitle="Average male:female ratio by decade, for the studies that report it"
+            rows={view.sexRatio}
+            valueLabel="Male:female"
+            focusLabel={focusLabel}
+            showComparison={isHighlighting}
+          />
+        </div>
+
+        <SectionHead
+          title="Countries and study size"
+          text="Which countries publish the most, and whether small and large studies report different numbers."
         />
         <div className="grid">
-          <Crowd studies={selected} />
-          <WorldMap
-            countries={mapCountries}
-            showHighlight={isHighlighting}
-            title={mapTitle(data)}
-            period={period}
-            selected={country}
-            onSelect={setCountry}
-          />
-          <div className="span-2">
-            <PrevalenceScatter
-              focus={linked.focus}
-              context={linked.context}
-              focusLabel={country ?? focusLabel}
-              period={period}
-            />
-          </div>
+          <CountryBars countries={view.countries} />
+          <SampleSizeBars rows={view.sampleSize} focusLabel={focusLabel} showComparison={isHighlighting} />
         </div>
-      </section>
-
-      <SectionHead
-        title={isHighlighting ? `More about ${focusLabel}` : "More about these studies"}
-        text="Everything from here down follows the region you pick above, but not the decade or the country."
-      />
-      <div className="stat-row">
-        <StatTile
-          label="Studies"
-          value={String(view.focus.length)}
-          note={isHighlighting ? `of ${data.studies.length}` : undefined}
-        />
-        <StatTile label="Countries" value={String(view.countryCount)} />
-        <StatTile label="Published" value={view.yearSpan} />
-        <RatioTile ratio={recentRatio} />
-      </div>
-
-      <SectionHead title="Over time" text="Averages by decade of publication." />
-      <div className="grid">
-        <DecadeLine
-          title={
-            decadeValues.length >= 2
-              ? `Average prevalence went from ${decadeValues[0]} to ${decadeValues.at(-1)} per 1,000`
-              : "Prevalence by decade"
-          }
-          subtitle="Average reported cases per 1,000, by decade of publication"
-          rows={view.decades}
-          valueLabel="Avg per 1,000"
-          focusLabel={focusLabel}
-          showComparison={isHighlighting}
-        />
-        <DecadeLine
-          title={
-            ratioValues.length
-              ? `About ${Math.round(ratioValues.reduce((a, b) => a + b, 0) / ratioValues.length)} boys for every girl`
-              : "Male to female ratio"
-          }
-          subtitle="Average male:female ratio by decade, for the studies that report it"
-          rows={view.sexRatio}
-          valueLabel="Male:female"
-          focusLabel={focusLabel}
-          showComparison={isHighlighting}
-        />
-      </div>
-
-      <SectionHead
-        title="Countries and study size"
-        text="Which countries publish the most, and whether small and large studies report different numbers."
-      />
-      <div className="grid">
-        <CountryBars countries={view.countries} />
-        <SampleSizeBars rows={view.sampleSize} focusLabel={focusLabel} showComparison={isHighlighting} />
       </div>
 
       <Limits data={data} />

@@ -74,7 +74,7 @@ export const PanelControls = ({
           </option>
         ))}
       </select>
-      <button type="button" className="ghost-button" onClick={clear} disabled={period === null && place === null}>
+      <button type="button" className="ghost-button" onClick={clear} disabled={period === null && country === null}>
         Clear
       </button>
       <p role="status">

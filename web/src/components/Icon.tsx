@@ -1,6 +1,5 @@
 // Small line icons, 16 by 16, in the color of the text around them. Always next to words, never instead of them.
 const PATHS = {
-  zoom: "M7 2.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9ZM10.3 10.3 14 14M7 5v4M5 7h4",
   play: "M4.5 2.8v10.4L13 8Z",
   pause: "M5 3v10M11 3v10",
   pointer: "M3.5 2.5 13 6.8 8.9 8.6 7.2 12.8Z",
