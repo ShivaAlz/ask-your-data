@@ -1,5 +1,6 @@
 import {
   CartesianGrid,
+  ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
   Scatter,
@@ -12,6 +13,7 @@ import { ChartCard } from "../components/ChartCard";
 import { ChartTooltip } from "../components/ChartTooltip";
 import { Legend } from "../components/Legend";
 import { useChartColors } from "../components/useChartColors";
+import { isInPeriod, type Period } from "../data/periods";
 import type { Study } from "../data/types";
 
 // Editions of the DSM (the US diagnostic manual) that changed how autism is defined.
@@ -27,11 +29,15 @@ type PrevalenceScatterProps = {
   focus: Study[];
   context: Study[];
   focusLabel: string;
+  period: Period | null;
+  onClearPeriod: () => void;
 };
 
-export const PrevalenceScatter = ({ focus, context, focusLabel }: PrevalenceScatterProps) => {
+export const PrevalenceScatter = ({ focus, context, focusLabel, period, onClearPeriod }: PrevalenceScatterProps) => {
   const colors = useChartColors();
   const hasContext = context.length > 0;
+  const current = period ? focus.filter((study) => isInPeriod(study, period)) : focus;
+  const otherYears = period ? focus.filter((study) => !isInPeriod(study, period)) : [];
 
   return (
     <ChartCard
@@ -53,6 +59,14 @@ export const PrevalenceScatter = ({ focus, context, focusLabel }: PrevalenceScat
             { label: "Other studies", color: colors.context, shape: "dot" },
           ]}
         />
+      )}
+      {period && (
+        <p className="period-note">
+          Showing {period.label} from the timeline above.
+          <button type="button" className="ghost-button" onClick={onClearPeriod}>
+            Show all years
+          </button>
+        </p>
       )}
       <ResponsiveContainer width="100%" height={400}>
         <ScatterChart margin={{ top: 24, right: 16, bottom: 8, left: 0 }}>
@@ -79,6 +93,15 @@ export const PrevalenceScatter = ({ focus, context, focusLabel }: PrevalenceScat
             axisLine={false}
             width={44}
           />
+          {period && (
+            <ReferenceArea
+              x1={period.from - 0.5}
+              x2={Math.min(period.to + 0.5, 2025)}
+              fill={colors.series}
+              fillOpacity={0.08}
+              ifOverflow="hidden"
+            />
+          )}
           {DSM_EDITIONS.map((edition) => (
             <ReferenceLine
               key={edition.label}
@@ -107,7 +130,10 @@ export const PrevalenceScatter = ({ focus, context, focusLabel }: PrevalenceScat
           {hasContext && (
             <Scatter data={context} zIndex={590} fill={colors.context} stroke={colors.surface} strokeWidth={2} isAnimationActive={false} />
           )}
-          <Scatter data={focus} zIndex={610} fill={colors.series} stroke={colors.surface} strokeWidth={2} isAnimationActive={false} />
+          {period && (
+            <Scatter data={otherYears} zIndex={600} fill={colors.series} fillOpacity={0.22} isAnimationActive={false} />
+          )}
+          <Scatter data={current} zIndex={610} fill={colors.series} stroke={colors.surface} strokeWidth={2} isAnimationActive={false} />
         </ScatterChart>
       </ResponsiveContainer>
     </ChartCard>

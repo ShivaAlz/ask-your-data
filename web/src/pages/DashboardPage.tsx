@@ -17,6 +17,7 @@ import {
   studiesByMapCountry,
   topCountries,
 } from "../data/aggregate";
+import { PERIODS } from "../data/periods";
 import { REGIONS, type DashboardData, type Region } from "../data/types";
 import { useDashboardData } from "../data/useDashboardData";
 
@@ -78,6 +79,8 @@ const Limits = ({ data }: { data: DashboardData }) => {
 
 const Dashboard = ({ data }: { data: DashboardData }) => {
   const [highlighted, setHighlighted] = useState<Set<Region>>(() => new Set());
+  // Index into PERIODS, or null until someone moves the timeline: then the scatter shows all years alike.
+  const [period, setPeriod] = useState<number | null>(null);
   const isHighlighting = highlighted.size > 0;
   const focusRegions = isHighlighting ? highlighted : ALL_REGIONS;
   const focusLabel = describeRegions(highlighted);
@@ -120,7 +123,7 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
 
   return (
     <>
-      <Hero studies={view.focus} scopeLabel={focusLabel} />
+      <Hero studies={view.focus} scopeLabel={focusLabel} period={period} onPeriodChange={setPeriod} />
       <RegionFilter highlighted={highlighted} onChange={setHighlighted} />
 
       <div className="stat-row">
@@ -137,7 +140,13 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
       <SectionHead title="Over time" text="Each dot is one study. Read together, they show how the reported numbers moved as definitions widened." />
       <div className="grid">
         <div className="span-2">
-          <PrevalenceScatter focus={view.focus} context={view.context} focusLabel={focusLabel} />
+          <PrevalenceScatter
+            focus={view.focus}
+            context={view.context}
+            focusLabel={focusLabel}
+            period={period === null ? null : PERIODS[period]}
+            onClearPeriod={() => setPeriod(null)}
+          />
         </div>
         <DecadeLine
           title={

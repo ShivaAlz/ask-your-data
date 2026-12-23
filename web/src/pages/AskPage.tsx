@@ -4,10 +4,10 @@ import { AnswerCard } from "../ask/AnswerCard";
 import exampleAnswer from "../ask/exampleAnswer.json";
 
 const EXAMPLE_QUESTIONS = [
-  "Which countries have the most studies?",
-  "How did average prevalence change per decade in Europe?",
-  "Do larger studies report lower prevalence?",
-  "What is the male to female ratio in studies from Asia?",
+  "Why did reported autism numbers rise so fast?",
+  "Do small studies find more autism than big ones?",
+  "Is the gap between boys and girls getting smaller?",
+  "Which country reports the highest prevalence?",
 ];
 
 const MAX_LENGTH = 300;
@@ -70,10 +70,10 @@ export const AskPage = () => {
       <section className="hero ask-hero">
         <div className="hero-text">
           <p className="kicker">Ask your data</p>
-          <h2 className="hero-headline">Ask a question about 207 autism prevalence studies</h2>
+          <h2 className="hero-headline">How common is autism, and why do studies disagree?</h2>
           <p className="hero-body">
-            Type a question in plain English. Claude on Amazon Bedrock queries the CDC data with Amazon Athena and, for
-            "why" questions, searches the study abstracts. You get a chart, the SQL behind it and the studies it used.
+            Ask in plain English. Claude looks through 207 published studies and answers with a chart, the SQL behind it
+            and, for "why" questions, the studies it used.
           </p>
           <form className="ask-form" onSubmit={onSubmit}>
             <label htmlFor="question" className="visually-hidden">
@@ -134,6 +134,7 @@ export const AskPage = () => {
       <p className="footnote">
         Claude can only read one table, with at most four queries per question. The demo allows a limited number of questions per day
         {remaining !== null ? ` (${remaining} left today)` : ""}. Claude can misread a question, so check the SQL.
+        Built with Claude on Amazon Bedrock and Amazon Athena.
       </p>
     </div>
   );

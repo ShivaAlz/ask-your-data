@@ -1229,3 +1229,124 @@ body {
   margin-top: 14px;
   max-width: none;
 }
+
+/* ---- Timeline: 1,000 children, more highlighted as the decades go by ---- */
+
+.crowd {
+  margin: 0;
+  padding: 16px;
+  background: var(--surface-1);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.crowd svg {
+  overflow: visible;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.crowd-child {
+  fill: var(--context);
+}
+
+/* Bigger than the crowd, with an outline in the card color, so they stand out at a glance. */
+.crowd-highlight {
+  fill: var(--series-1);
+  stroke: var(--surface-1);
+  stroke-width: 3;
+  paint-order: stroke;
+  transform: scale(2.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crowd-highlight {
+    animation: crowd-pop 450ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+}
+
+@keyframes crowd-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* Fixed height, so the controls stay put while the text changes. */
+.crowd figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 3.25rem;
+  margin-top: 12px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.crowd figcaption strong {
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.crowd-controls {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.crowd-controls .ghost-button {
+  min-width: 4.25rem;
+}
+
+.crowd-slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.crowd-slider input {
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--series-1);
+  cursor: pointer;
+}
+
+.crowd-slider input:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.crowd-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--text-secondary);
+}
+
+/* Each label is as wide as the thumb, so it centers under its step. */
+.crowd-ticks span {
+  display: flex;
+  justify-content: center;
+  width: 16px;
+  white-space: nowrap;
+}
+
+.crowd-ticks .is-current {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.period-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}

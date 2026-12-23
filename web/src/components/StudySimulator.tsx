@@ -153,7 +153,7 @@ export const StudySimulator = ({ coefficients, predictions }: StudySimulatorProp
                 : "Within 2× of the model."}
             </p>
           )}
-          <OneInN perThousand={predicted} earlyPerThousand={null} caption="children in a study like this." />
+          <OneInN perThousand={predicted} caption="children in a study like this." />
           <p className="sim-note">
             {similar.length > 0
               ? `${similar.length} real ${similar.length === 1 ? "study" : "studies"} from ${input.region} were published within 5 years of ${input.year}.`

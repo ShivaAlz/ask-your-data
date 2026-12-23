@@ -35,7 +35,7 @@ export const App = () => {
             <SpectrumMark />
             Autism Prevalence Explorer
           </h1>
-          <p className="subtitle">How common is autism? What 207 published studies report, 1966–2022. Data: CDC.</p>
+          <p className="subtitle">What published studies report, 1966–2022. Data: CDC.</p>
         </div>
         <nav>
           <a href="#/" aria-current={page === "dashboard" ? "page" : undefined}>
