@@ -1,6 +1,5 @@
 import { median } from "../data/aggregate";
 import type { Study } from "../data/types";
-import { CrowdTimeline } from "./CrowdTimeline";
 
 const EARLY_BEFORE = 1990;
 const RECENT_FROM = 2015;
@@ -8,14 +7,12 @@ const RECENT_FROM = 2015;
 type HeroProps = {
   studies: Study[];
   scopeLabel: string;
-  period: number | null;
-  onPeriodChange: (period: number | null) => void;
 };
 
 const medianOf = (studies: Study[]) => median(studies.map((s) => s.prevalence_per_1000));
 
 // The headline: how far apart early and recent studies are, for whatever is highlighted.
-export const Hero = ({ studies, scopeLabel, period, onPeriodChange }: HeroProps) => {
+export const Hero = ({ studies, scopeLabel }: HeroProps) => {
   const early = studies.filter((s) => s.year_published < EARLY_BEFORE);
   const recent = studies.filter((s) => s.year_published >= RECENT_FROM);
   const earlyMedian = medianOf(early);
@@ -61,7 +58,6 @@ export const Hero = ({ studies, scopeLabel, period, onPeriodChange }: HeroProps)
           Ask this data a question
         </a>
       </div>
-      <CrowdTimeline studies={studies} period={period} onPeriodChange={onPeriodChange} />
     </section>
   );
 };

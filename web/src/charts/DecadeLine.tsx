@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartCard } from "../components/ChartCard";
 import { ChartTooltip } from "../components/ChartTooltip";
@@ -16,7 +17,7 @@ type DecadeLineProps = {
 
 // Used for both "prevalence by decade" and "male:female ratio by decade".
 // With regions highlighted it draws the highlighted line in blue over a gray all-studies line.
-export const DecadeLine = ({ title, subtitle, rows, valueLabel, focusLabel, showComparison }: DecadeLineProps) => {
+export const DecadeLine = memo(({ title, subtitle, rows, valueLabel, focusLabel, showComparison }: DecadeLineProps) => {
   const colors = useChartColors();
   const dot = (color: string) => ({ r: 4, fill: color, stroke: colors.surface, strokeWidth: 2 });
 
@@ -95,4 +96,4 @@ export const DecadeLine = ({ title, subtitle, rows, valueLabel, focusLabel, show
       </ResponsiveContainer>
     </ChartCard>
   );
-};
+});

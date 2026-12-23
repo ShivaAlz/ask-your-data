@@ -1,6 +1,6 @@
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import type { Feature, FeatureCollection, Geometry } from "geojson";
-import { useMemo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { feature } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
@@ -48,7 +48,7 @@ type WorldMapProps = {
 
 type Hover = { country: MapCountry; x: number; y: number };
 
-export const WorldMap = ({ countries: data, showHighlight, title, period, selected, onSelect }: WorldMapProps) => {
+export const WorldMap = memo(({ countries: data, showHighlight, title, period, selected, onSelect }: WorldMapProps) => {
   const colors = useChartColors();
   const [hover, setHover] = useState<Hover | null>(null);
   const byName = useMemo(() => new Map(data.map((country) => [country.name, country])), [data]);
@@ -145,4 +145,4 @@ export const WorldMap = ({ countries: data, showHighlight, title, period, select
       </p>
     </ChartCard>
   );
-};
+});

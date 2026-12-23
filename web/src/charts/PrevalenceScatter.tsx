@@ -1,3 +1,4 @@
+import { memo } from "react";
 import {
   CartesianGrid,
   ReferenceArea,
@@ -32,7 +33,7 @@ type PrevalenceScatterProps = {
   period: Period | null;
 };
 
-export const PrevalenceScatter = ({ focus, context, focusLabel, period }: PrevalenceScatterProps) => {
+export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: PrevalenceScatterProps) => {
   const colors = useChartColors();
   const hasContext = context.length > 0;
   const current = period ? focus.filter((study) => isInPeriod(study, period)) : focus;
@@ -129,4 +130,4 @@ export const PrevalenceScatter = ({ focus, context, focusLabel, period }: Preval
       </ResponsiveContainer>
     </ChartCard>
   );
-};
+});

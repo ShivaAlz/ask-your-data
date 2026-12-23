@@ -1,10 +1,11 @@
+import { memo } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartCard } from "../components/ChartCard";
 import { ChartTooltip } from "../components/ChartTooltip";
 import { useChartColors } from "../components/useChartColors";
 import type { CountryPoint } from "../data/aggregate";
 
-export const CountryBars = ({ countries }: { countries: CountryPoint[] }) => {
+export const CountryBars = memo(({ countries }: { countries: CountryPoint[] }) => {
   const colors = useChartColors();
   const height = Math.max(160, countries.length * 28 + 24);
 
@@ -54,4 +55,4 @@ export const CountryBars = ({ countries }: { countries: CountryPoint[] }) => {
       </ResponsiveContainer>
     </ChartCard>
   );
-};
+});

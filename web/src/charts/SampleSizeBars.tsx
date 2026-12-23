@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartCard } from "../components/ChartCard";
 import { ChartTooltip } from "../components/ChartTooltip";
@@ -19,7 +20,7 @@ const takeaway = (rows: ComparisonRow[], showComparison: boolean) => {
     : "Larger studies report higher prevalence";
 };
 
-export const SampleSizeBars = ({ rows, focusLabel, showComparison }: SampleSizeBarsProps) => {
+export const SampleSizeBars = memo(({ rows, focusLabel, showComparison }: SampleSizeBarsProps) => {
   const colors = useChartColors();
 
   return (
@@ -79,4 +80,4 @@ export const SampleSizeBars = ({ rows, focusLabel, showComparison }: SampleSizeB
       </ResponsiveContainer>
     </ChartCard>
   );
-};
+});

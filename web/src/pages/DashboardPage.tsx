@@ -1,13 +1,14 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { CountryBars } from "../charts/CountryBars";
 import { DecadeLine } from "../charts/DecadeLine";
 import { PrevalenceScatter } from "../charts/PrevalenceScatter";
 import { SampleSizeBars } from "../charts/SampleSizeBars";
 import { WorldMap } from "../charts/WorldMap";
+import { Crowd } from "../components/Crowd";
 import { Hero } from "../components/Hero";
+import { PanelControls } from "../components/PanelControls";
 import { RatioTile } from "../components/RatioTile";
 import { RegionFilter } from "../components/RegionFilter";
-import { SelectionBar } from "../components/SelectionBar";
 import { StatTile } from "../components/StatTile";
 import {
   compare,
@@ -81,10 +82,12 @@ const Limits = ({ data }: { data: DashboardData }) => {
 
 const Dashboard = ({ data }: { data: DashboardData }) => {
   const [highlighted, setHighlighted] = useState<Set<Region>>(() => new Set());
-  // The map and the scatter share these two. The period is an index into PERIODS, null means all years.
+  // Every view in the panel shares these two. The period is an index into PERIODS, null means all years.
   const [periodIndex, setPeriodIndex] = useState<number | null>(null);
   const [country, setCountry] = useState<string | null>(null);
-  const period = periodIndex === null ? null : PERIODS[periodIndex];
+  // The slider moves first and the views follow, so drawing them does not hold up the slider.
+  const shownIndex = useDeferredValue(periodIndex);
+  const period = shownIndex === null ? null : PERIODS[shownIndex];
   const isHighlighting = highlighted.size > 0;
   const focusRegions = isHighlighting ? highlighted : ALL_REGIONS;
   const focusLabel = describeRegions(highlighted);
@@ -133,6 +136,11 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
     };
   }, [data, view, country]);
 
+  const selected = useMemo(
+    () => (period ? linked.focus.filter((study) => isInPeriod(study, period)) : linked.focus),
+    [linked, period],
+  );
+
   // A country and a region would compete for the same highlight, so picking a region drops the country.
   const changeRegions = (next: Set<Region>) => {
     setHighlighted(next);
@@ -145,36 +153,42 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
 
   return (
     <>
-      <Hero studies={view.focus} scopeLabel={focusLabel} period={periodIndex} onPeriodChange={setPeriodIndex} />
+      <Hero studies={view.focus} scopeLabel={focusLabel} />
       <RegionFilter highlighted={highlighted} onChange={changeRegions} />
 
-      <SelectionBar
-        countries={countryNames}
-        country={country}
-        period={period}
-        selected={period ? linked.focus.filter((study) => isInPeriod(study, period)) : linked.focus}
-        onCountryChange={setCountry}
-        onClear={() => {
-          setCountry(null);
-          setPeriodIndex(null);
-        }}
-      />
-      <div className="grid linked-views">
-        <WorldMap
-          countries={mapCountries}
-          showHighlight={isHighlighting}
-          title={mapTitle(data)}
-          period={period}
-          selected={country}
-          onSelect={setCountry}
+      <section className="panel" aria-labelledby="panel-title">
+        <h2 id="panel-title">Explore by decade and country</h2>
+        <p className="panel-text">
+          The children, the map and the chart change together. Press Play, or pick a country in the list or on the map.
+        </p>
+        <PanelControls
+          period={periodIndex}
+          onPeriodChange={setPeriodIndex}
+          countries={countryNames}
+          country={country}
+          onCountryChange={setCountry}
+          studyCount={selected.length}
         />
-        <PrevalenceScatter
-          focus={linked.focus}
-          context={linked.context}
-          focusLabel={country ?? focusLabel}
-          period={period}
-        />
-      </div>
+        <div className="grid">
+          <Crowd studies={selected} />
+          <WorldMap
+            countries={mapCountries}
+            showHighlight={isHighlighting}
+            title={mapTitle(data)}
+            period={period}
+            selected={country}
+            onSelect={setCountry}
+          />
+          <div className="span-2">
+            <PrevalenceScatter
+              focus={linked.focus}
+              context={linked.context}
+              focusLabel={country ?? focusLabel}
+              period={period}
+            />
+          </div>
+        </div>
+      </section>
 
       <div className="stat-row">
         <StatTile
