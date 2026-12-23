@@ -19,7 +19,10 @@ export const App = () => {
   const [page, setPage] = useState<Page>(pageFromHash);
 
   useEffect(() => {
-    const onHashChange = () => setPage(pageFromHash());
+    const onHashChange = () => {
+      setPage(pageFromHash());
+      window.scrollTo(0, 0);
+    };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);

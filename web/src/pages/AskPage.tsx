@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ask, AskError, type Answer } from "../ask/api";
 import { AnswerCard } from "../ask/AnswerCard";
+import exampleAnswer from "../ask/exampleAnswer.json";
 
 const EXAMPLE_QUESTIONS = [
   "Which countries have the most studies?",
@@ -10,6 +11,9 @@ const EXAMPLE_QUESTIONS = [
 ];
 
 const MAX_LENGTH = 300;
+
+// A real answer from the live agent, saved on 23 December 2026, so visitors see what they get before asking.
+const EXAMPLE = exampleAnswer as Answer;
 
 // Shown while waiting, so the 5–20 seconds read as work being done.
 const STEPS = ["Claude is planning…", "Testing queries and reading the studies…", "Writing the answer…"];
@@ -110,6 +114,16 @@ export const AskPage = () => {
         )}
         {error && <p className="status error">{error}</p>}
       </div>
+
+      {answers.length === 0 && !loading && (
+        <section className="example" aria-labelledby="example-title">
+          <div className="section-head">
+            <h2 id="example-title">What an answer looks like</h2>
+            <p>A real answer, saved earlier. Ask your own question above and it replaces this one.</p>
+          </div>
+          <AnswerCard answer={EXAMPLE} />
+        </section>
+      )}
 
       <div className="answers">
         {answers.map((answer, index) => (

@@ -1,0 +1,88 @@
+{
+  "status": "answered",
+  "question": "How did average prevalence change per decade, and what do the studies say about why?",
+  "sql": "SELECT (year_published / 10) * 10 AS decade,\n       COUNT(*) AS studies,\n       ROUND(AVG(prevalence_per_1000), 2) AS avg_prevalence_per_1000\nFROM ask_your_data.autism_prevalence\nWHERE prevalence_per_1000 IS NOT NULL\nGROUP BY 1\nORDER BY 1\nLIMIT 200",
+  "chart": {
+    "type": "line",
+    "x": "decade",
+    "y": "avg_prevalence_per_1000",
+    "title": "Average Reported Autism Prevalence per 1,000 Children by Decade"
+  },
+  "explanation": "The average prevalence reported across studies rose from about 0.5 per 1,000 in the 1960s to 18 per 1,000 in the 2020s. Note that this is a plain average of study-level estimates, not a population-weighted figure. Several studies discuss why: Idring et al. (2015) found the increase in Sweden was mainly driven by ASD without intellectual disability and attributed it to increased awareness and improved diagnostics. Al-Mamri et al. (2019) similarly pointed to better screening programmes, broader diagnostic criteria, and greater awareness. Ouellette-Kuntz et al. (2007) noted considerable controversy over reasons for the rise. These are prevalence studies, not studies designed to test causes, so the explanations are interpretive rather than conclusive.",
+  "columns": [
+    "decade",
+    "studies",
+    "avg_prevalence_per_1000"
+  ],
+  "rows": [
+    {
+      "decade": 1960,
+      "studies": 1,
+      "avg_prevalence_per_1000": 0.45
+    },
+    {
+      "decade": 1970,
+      "studies": 4,
+      "avg_prevalence_per_1000": 1.37
+    },
+    {
+      "decade": 1980,
+      "studies": 13,
+      "avg_prevalence_per_1000": 0.69
+    },
+    {
+      "decade": 1990,
+      "studies": 11,
+      "avg_prevalence_per_1000": 2.24
+    },
+    {
+      "decade": 2000,
+      "studies": 53,
+      "avg_prevalence_per_1000": 5.26
+    },
+    {
+      "decade": 2010,
+      "studies": 102,
+      "avg_prevalence_per_1000": 10.29
+    },
+    {
+      "decade": 2020,
+      "studies": 23,
+      "avg_prevalence_per_1000": 18.04
+    }
+  ],
+  "sources": [
+    {
+      "author": "Idring, et al.",
+      "year_published": 2015,
+      "title": "Changes in prevalence of autism spectrum disorders in 2001-2011: findings from the Stockholm youth cohort",
+      "pmid": "25475364"
+    },
+    {
+      "author": "Al-Mamri, et al.",
+      "year_published": 2019,
+      "title": "Revisiting the prevalence of autism spectrum disorder among Omani children: A multicentre study",
+      "pmid": "31897313"
+    },
+    {
+      "author": "Ouellette-Kuntz, et al.",
+      "year_published": 2007,
+      "title": "Trends for special education code assignment for autism: Implication for prevalence estimates",
+      "pmid": "17216561"
+    }
+  ],
+  "steps": [
+    {
+      "kind": "sql",
+      "sql": "\nSELECT (year_published / 10) * 10 AS decade,\n       COUNT(*) AS studies,\n       ROUND(AVG(prevalence_per_1000), 2) AS avg_prevalence_per_1000\nFROM ask_your_data.autism_prevalence\nWHERE prevalence_per_1000 IS NOT NULL\nGROUP BY 1\nORDER BY 1\n",
+      "ok": true,
+      "rows": 7
+    },
+    {
+      "kind": "search",
+      "query": "reasons prevalence increase diagnosis awareness",
+      "hits": 5
+    }
+  ],
+  "remaining": 46
+}

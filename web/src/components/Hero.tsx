@@ -52,6 +52,9 @@ export const Hero = ({ studies, scopeLabel }: HeroProps) => {
           </p>
         </>
       )}
+        <a className="ask-link" href="#/ask">
+          Ask this data a question
+        </a>
       </div>
       {recentMedian != null && recentMedian > 0 && (
         <OneInN perThousand={recentMedian} earlyPerThousand={canCompare ? earlyMedian : null} />

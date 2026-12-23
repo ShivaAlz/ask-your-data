@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  --button: #1b64be;
+  --button-hover: #164f97;
   --page: #f9f9f9;
   --surface-1: #ffffff;
   --text-primary: #191919;
@@ -670,13 +672,14 @@ body {
   outline-offset: 1px;
 }
 
-.ask-button {
+.ask-button,
+.ask-link {
   font: inherit;
   font-weight: 600;
   padding: 0 22px;
   border-radius: 12px;
   border: none;
-  background: var(--series-1);
+  background: var(--button);
   color: #fff;
   cursor: pointer;
 }
@@ -687,7 +690,20 @@ body {
   cursor: default;
 }
 
-.ask-button:focus-visible {
+.ask-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 20px;
+  text-decoration: none;
+}
+
+.ask-button:hover:not(:disabled),
+.ask-link:hover {
+  background: var(--button-hover);
+}
+
+.ask-button:focus-visible,
+.ask-link:focus-visible {
   outline: 2px solid var(--series-1);
   outline-offset: 2px;
 }
