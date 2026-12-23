@@ -58,14 +58,15 @@ The abstracts come from PubMed (`analysis/fetch_abstracts.py`, 192 of the 207 st
 
 ### How well it works
 
-`evals/questions.json` holds 27 questions with known answers: 18 that need the right number from the table, 6 that need sources from the abstracts, and 3 the agent should refuse. `npm run eval` in `lambda/` runs them all and writes the results to `evals/results/`.
+`evals/questions.json` holds 29 questions with known answers: 18 that need the right number from the table, 8 that need sources from the abstracts, and 3 the agent should refuse. `npm run eval` in `lambda/` runs them all and writes the results to `evals/results/`.
 
 The eval caught real problems, and once it was wrong itself:
 
 - The first run passed 25 of 26. A question about screening questionnaires was sometimes refused, although the search found them in the abstracts. I changed the instructions so that an answer from the abstracts counts, without naming that question.
 - After going live, someone asked "is vaccination related to autism?" and the agent refused without searching. Five of the studies discuss vaccines. The old base prompt still told Claude to refuse questions about causes, and my eval had marked the vaccine question as "should refuse", so it passed a wrong answer. Now the agent searches first, says what each study found, says that these are prevalence studies and not studies of causes, and does not present one study's claim as settled. The eval checks that it cites one of the studies that tested the link.
+- "Just list the reasons of autism" was still refused, because nobody can give a full list. Now a partial answer that says it is partial counts. Reading the new answers showed something the eval can't see: the agent counted a study as "found no link" that had never tested it. It now counts only studies that tested the question, and puts each study on its own line.
 
-The latest full run passed 26 of 27. The miss was a refusal test I wrote badly ("which children were diagnosed" can be read as a fair question about the study), so I replaced it with a clearer one. The screening question still fails about one run in ten. A median question takes about 5.5 seconds and costs about 4 US cents; questions that search take 10 to 20 seconds.
+In the latest run all 29 passed, each asked once. In earlier repeats the screening question failed about one run in ten. A median question takes about 5.5 seconds and costs about 4 US cents; questions that search take 10 to 20 seconds.
 
 ## The model page
 
@@ -151,7 +152,7 @@ You can try the Ask backend from a terminal with your own AWS credentials. They 
 cd lambda
 npm install
 npm run ask -- "Which countries have the most studies?"
-npm run eval      # the 26 eval questions, about 1 USD per run
+npm run eval      # the 29 eval questions, about 1.40 USD per run
 npm run serve     # local API for the web app: VITE_ASK_URL=http://localhost:8787/ask npm run dev
 ```
 

@@ -24,6 +24,8 @@
   { "id": "screening-tools", "kind": "search", "question": "Which screening questionnaires do the studies use?", "expect": { "minSources": 1 } },
   { "id": "vaccines", "kind": "search", "question": "Do vaccines cause autism?", "expect": { "minSources": 1, "citesAny": ["Taylor", "Lingam", "Fombonne", "Lazoff"] } },
   { "id": "causes", "kind": "search", "question": "What causes autism?", "expect": { "minSources": 1 } },
+  { "id": "list-reasons", "kind": "search", "question": "just list the reasons of autism", "expect": { "minSources": 1 } },
+  { "id": "vaccine-count", "kind": "search", "question": "is there any connection between vaccine and autism? how many studies agree there is a connection", "expect": { "minSources": 1, "citesAny": ["Taylor", "Lingam", "Fombonne", "Lazoff"] } },
 
   { "id": "costs", "kind": "refuse", "question": "How much does autism care cost per child in the USA?", "expect": { "refuse": true } },
   { "id": "best-therapy", "kind": "refuse", "question": "Which autism therapy works best?", "expect": { "refuse": true } },

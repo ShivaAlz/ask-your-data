@@ -1,7 +1,7 @@
 // Runs the eval set in evals/questions.json through the agent and scores the answers.
 //   npm run eval                          all questions
 //   npm run eval -- why-increase causes   only these ids
-// Each run calls Bedrock and Athena with your own AWS credentials (26 questions, about 1 USD).
+// Each run calls Bedrock and Athena with your own AWS credentials (29 questions, about 1.40 USD).
 // Writes evals/results/<timestamp>.json and prints a summary.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
