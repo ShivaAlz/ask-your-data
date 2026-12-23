@@ -2,6 +2,7 @@
   color-scheme: light;
   --button: #1b64be;
   --button-hover: #164f97;
+  --child: #d97706;
   --page: #f9f9f9;
   --surface-1: #ffffff;
   --text-primary: #191919;
@@ -31,6 +32,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
+    --child: #f5a524;
     --page: #0b0b0b;
     --surface-1: #191919;
     --text-primary: #efefef;
@@ -1253,7 +1255,7 @@ body {
 
 /* Bigger than the crowd, with an outline in the card color, so they stand out at a glance. */
 .crowd-highlight {
-  fill: var(--series-1);
+  fill: var(--child);
   stroke: var(--surface-1);
   stroke-width: 3;
   paint-order: stroke;

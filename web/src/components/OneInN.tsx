@@ -24,7 +24,7 @@ export const OneInN = ({ perThousand, caption }: OneInNProps) => {
           <ChildFigure
             key={index}
             size={size}
-            color={index === highlighted ? colors.series : colors.context}
+            color={index === highlighted ? "var(--child)" : colors.context}
             className={index === highlighted ? "one-in-n-highlight" : undefined}
           />
         ))}
