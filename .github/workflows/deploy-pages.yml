@@ -1,4 +1,4 @@
-# Builds the web app in web/ and publishes it to GitHub Pages on every push to main.
+# Builds and tests the web app in web/ and publishes it to GitHub Pages on every push to main.
 name: Deploy to GitHub Pages
 
 on:
@@ -30,6 +30,9 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run build
+      # A failed test stops the job here, so a broken page never reaches the site.
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

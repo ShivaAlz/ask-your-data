@@ -148,6 +148,13 @@ npm install
 npm run dev
 ```
 
+The page tests use Playwright. They click through the Dashboard and the Ask page the way a visitor would, against the production build. Ask gets a saved answer, so a run costs nothing. GitHub runs them on every push, and the site only updates when they pass.
+
+```bash
+npm run build
+npm test          # uses Microsoft Edge on your machine
+```
+
 You can try the Ask backend from a terminal with your own AWS credentials. They need Athena access and Bedrock access to Claude in `eu-central-1`.
 
 ```bash
