@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { PERIODS } from "../data/periods";
 import { DecadeSlider } from "./DecadeSlider";
+import { Icon } from "./Icon";
 
 const LAST = PERIODS.length - 1;
 
@@ -11,7 +12,10 @@ type PanelControlsProps = {
   countries: string[];
   country: string | null;
   onCountryChange: (country: string | null) => void;
+  // Set when only some regions are highlighted.
+  regionLabel: string | null;
   studyCount: number;
+  onClear: () => void;
 };
 
 // One set of controls for every view in the panel. The country list is also the way to pick a country by
@@ -22,12 +26,15 @@ export const PanelControls = ({
   countries,
   country,
   onCountryChange,
+  regionLabel,
   studyCount,
+  onClear,
 }: PanelControlsProps) => {
   const [playing, setPlaying] = useState(false);
   // Clearing the selection while it plays sets the period to null, which also stops it.
   const isPlaying = playing && period !== null && period < LAST;
   const periodLabel = period === null ? "All years" : PERIODS[period].label;
+  const place = country ?? regionLabel;
   const studies = `${studyCount} ${studyCount === 1 ? "study" : "studies"}`;
 
   const stopPlaying = useCallback(() => setPlaying(false), []);
@@ -39,13 +46,13 @@ export const PanelControls = ({
 
   const clear = () => {
     setPlaying(false);
-    onPeriodChange(null);
-    onCountryChange(null);
+    onClear();
   };
 
   return (
     <div className="panel-controls">
       <button type="button" className="ghost-button play-button" onClick={isPlaying ? stopPlaying : play}>
+        <Icon name={isPlaying ? "pause" : "play"} />
         {isPlaying ? "Pause" : "Play"}
       </button>
       <DecadeSlider
@@ -67,13 +74,12 @@ export const PanelControls = ({
           </option>
         ))}
       </select>
-      <button type="button" className="ghost-button" onClick={clear} disabled={period === null && country === null}>
+      <button type="button" className="ghost-button" onClick={clear} disabled={period === null && place === null}>
         Clear
       </button>
       <p role="status">
         <strong>
-          {country ? `${country}, ` : ""}
-          {country ? periodLabel.replace(/^All/, "all") : periodLabel}:
+          {place ? `${place}, ${periodLabel.replace(/^All/, "all")}` : periodLabel}:
         </strong>{" "}
         {studies}
       </p>

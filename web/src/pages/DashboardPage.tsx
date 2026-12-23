@@ -6,6 +6,7 @@ import { SampleSizeBars } from "../charts/SampleSizeBars";
 import { WorldMap } from "../charts/WorldMap";
 import { Crowd } from "../components/Crowd";
 import { Hero } from "../components/Hero";
+import { Icon } from "../components/Icon";
 import { PanelControls } from "../components/PanelControls";
 import { RatioTile } from "../components/RatioTile";
 import { RegionFilter } from "../components/RegionFilter";
@@ -147,27 +148,44 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
     setCountry(null);
   };
 
+  const clearSelection = () => {
+    setHighlighted(new Set());
+    setCountry(null);
+    setPeriodIndex(null);
+  };
+
   const ratioValues = view.sexRatio.map((row) => (isHighlighting ? row.focus : row.all)).filter((v): v is number => v != null);
   const recentRatio = ratioValues.at(-1);
   const decadeValues = view.decades.map((row) => (isHighlighting ? row.focus : row.all)).filter((v): v is number => v != null);
 
   return (
     <>
-      <Hero studies={view.focus} scopeLabel={focusLabel} />
-      <RegionFilter highlighted={highlighted} onChange={changeRegions} />
+      <Hero studies={data.studies} />
 
       <section className="panel" aria-labelledby="panel-title">
-        <h2 id="panel-title">Explore by decade and country</h2>
-        <p className="panel-text">
-          The children, the map and the chart change together. Press Play, or pick a country in the list or on the map.
-        </p>
+        <h2 id="panel-title">Explore by region, decade and country</h2>
+        <p className="panel-text">The children, the map and the chart change together.</p>
+        <ul className="panel-hints">
+          <li>
+            <Icon name="zoom" /> Pick a region to zoom in
+          </li>
+          <li>
+            <Icon name="play" /> Play the decades
+          </li>
+          <li>
+            <Icon name="pin" /> Click a country on the map
+          </li>
+        </ul>
+        <RegionFilter highlighted={highlighted} onChange={changeRegions} />
         <PanelControls
           period={periodIndex}
           onPeriodChange={setPeriodIndex}
           countries={countryNames}
           country={country}
           onCountryChange={setCountry}
+          regionLabel={isHighlighting ? focusLabel : null}
           studyCount={selected.length}
+          onClear={clearSelection}
         />
         <div className="grid">
           <Crowd studies={selected} />
@@ -190,6 +208,10 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
         </div>
       </section>
 
+      <SectionHead
+        title={isHighlighting ? `More about ${focusLabel}` : "More about these studies"}
+        text="Everything from here down follows the region you pick above, but not the decade or the country."
+      />
       <div className="stat-row">
         <StatTile
           label="Studies"
@@ -201,7 +223,7 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
         <RatioTile ratio={recentRatio} />
       </div>
 
-      <SectionHead title="Over time" text="Averages by decade of publication, for the highlighted regions." />
+      <SectionHead title="Over time" text="Averages by decade of publication." />
       <div className="grid">
         <DecadeLine
           title={

@@ -15,8 +15,8 @@ export const RegionFilter = ({ highlighted, onChange }: RegionFilterProps) => {
   };
 
   return (
-    <div className="filters" role="group" aria-label="Highlight regions">
-      <span className="filters-label">Highlight</span>
+    <div className="filters" role="group" aria-label="Region">
+      <span className="filters-label">Region</span>
       <button type="button" className="chip" aria-pressed={highlighted.size === 0} onClick={() => onChange(new Set())}>
         All regions
       </button>
