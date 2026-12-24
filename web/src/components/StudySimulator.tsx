@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { formatRate } from "../data/format";
 import {
   predictPerThousand,
   type Coefficients,
@@ -27,8 +28,6 @@ const roundSampleSize = (value: number) => {
   const digits = Math.max(0, Math.floor(Math.log10(value)) - 1);
   return Math.round(value / 10 ** digits) * 10 ** digits;
 };
-
-const formatRate = (value: number) => (value < 1 ? value.toFixed(2) : value < 10 ? value.toFixed(1) : String(Math.round(value)));
 
 const pickRandom = (predictions: Prediction[], current: Prediction | null) => {
   const others = predictions.filter((p) => p !== current);

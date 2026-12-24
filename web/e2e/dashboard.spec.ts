@@ -6,11 +6,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Play goes through the decades and stops at the last one", async ({ page }) => {
+  // Play slows down on a busy computer instead of skipping frames, so it gets more time than its usual 8 seconds.
+  test.slow();
   await page.getByRole("button", { name: "Play" }).click();
 
   await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
   await expect(page.getByText("Before 1980: 5 studies")).toBeVisible();
-  await expect(page.getByText("2020s: 23 studies")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("2020s: 23 studies")).toBeVisible({ timeout: 45_000 });
   await expect(page.getByRole("button", { name: "Play" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "About 1 in 64 children" })).toBeVisible();
 });

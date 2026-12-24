@@ -63,10 +63,11 @@ export const FactorBars = ({ factors }: { factors: FactorContribution[] }) => {
               );
             }}
           />
-          <Bar dataKey="alone" fill={colors.context} barSize={14} radius={[0, 4, 4, 0]}>
+          {/* Recharts leaves out the label of a bar without a width, so a 0 gets one pixel. */}
+          <Bar dataKey="alone" fill={colors.context} minPointSize={1} barSize={14} radius={[0, 4, 4, 0]}>
             <LabelList dataKey="alone" position="right" fill={colors.textSecondary} fontSize={12} formatter={(v) => asPercent(Number(v))} />
           </Bar>
-          <Bar dataKey="added" fill={colors.series} barSize={14} radius={[0, 4, 4, 0]}>
+          <Bar dataKey="added" fill={colors.series} minPointSize={1} barSize={14} radius={[0, 4, 4, 0]}>
             <LabelList dataKey="added" position="right" fill={colors.textSecondary} fontSize={12} formatter={(v) => asPercent(Number(v))} />
           </Bar>
         </BarChart>

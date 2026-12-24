@@ -60,7 +60,8 @@ export const ModelComparison = ({ models, cv }: { models: Record<string, ModelSc
               );
             }}
           />
-          <Bar dataKey="r2" barSize={18} radius={[0, 4, 4, 0]}>
+          {/* Recharts leaves out the label of a bar without a width, so a 0 gets one pixel. */}
+          <Bar dataKey="r2" minPointSize={1} barSize={18} radius={[0, 4, 4, 0]}>
             {rows.map((row) => (
               <Cell key={row.model} fill={row.model === BEST ? colors.series : colors.context} />
             ))}

@@ -432,7 +432,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--series-1);
+  color: var(--link);
 }
 
 .hero-headline {
@@ -812,118 +812,226 @@ body {
 }
 
 /* Model page */
-.forest {
-  position: relative;
-  font-size: 13px;
+.effects {
+  --effect-columns: 240px minmax(0, 1fr) 108px;
+  font-size: 0.875rem;
 }
 
-.forest-plot {
-  position: absolute;
-  inset: 0 56px 0 220px;
+.effects ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.forest-gridline {
-  position: absolute;
-  top: 0;
-  bottom: 28px;
-  width: 1px;
-}
-
-.forest-one {
-  width: 1.5px;
-}
-
-.forest-tick {
-  position: absolute;
-  transform: translateX(-50%);
-  color: var(--text-secondary);
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.forest-heading {
-  position: absolute;
-  left: 0;
-  right: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 26px;
-}
-
-.forest-reference {
-  font-weight: 400;
-  color: var(--text-secondary);
-}
-
-.forest-row {
-  position: absolute;
-  left: 0;
-  right: 0;
+.effect-row {
   display: grid;
-  grid-template-columns: 220px 1fr 56px;
+  grid-template-columns: var(--effect-columns);
+  gap: 0 16px;
   align-items: center;
-  border-radius: 4px;
+  min-height: 48px;
 }
 
-.forest-row:hover {
-  background: var(--accent-wash);
+.effect-label {
+  font-weight: 500;
+  line-height: 1.3;
 }
 
-.forest-label {
-  padding-left: 12px;
+.effect-label span {
+  display: block;
   color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-wrap: balance;
 }
 
-.forest-track {
+.effect-track {
   position: relative;
-  height: 100%;
+  height: 20px;
 }
 
-.forest-interval {
+.effect-track > * {
   position: absolute;
+}
+
+.effect-bar {
+  inset-block: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--series-1);
+}
+
+.effect-bar.is-less {
+  border-radius: 4px 0 0 4px;
+}
+
+.is-unclear .effect-bar {
+  background: var(--context);
+}
+
+.effect-interval {
   top: 50%;
   height: 2px;
-  transform: translateY(-50%);
-  border-radius: 1px;
+  translate: 0 -50%;
+  background: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--surface-1);
 }
 
-.forest-dot {
-  position: absolute;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid;
-  transform: translate(-50%, -50%);
-  box-sizing: content-box;
-}
-
-.forest-value {
-  text-align: right;
+.effect-value {
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--text-primary);
-  padding-right: 4px;
 }
 
-.forest-tooltip {
-  position: absolute;
-  bottom: calc(100% + 4px);
-  transform: translateX(-50%);
+.is-unclear .effect-value {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.effect-tooltip {
+  bottom: calc(100% + 6px);
+  translate: -50% 0;
   z-index: 2;
   width: max-content;
   max-width: 260px;
   pointer-events: none;
 }
 
+.effect-head {
+  min-height: 28px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.effect-head .effect-track > * {
+  padding-inline: 10px;
+  white-space: nowrap;
+}
+
+.effect-body {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.effect-grid {
+  position: absolute;
+  inset: 0;
+  align-items: stretch;
+}
+
+.effect-grid .effect-track {
+  grid-column: 2;
+  height: auto;
+}
+
+.effect-grid .effect-track > span {
+  top: 0;
+  bottom: 24px;
+  width: 1px;
+  background: var(--grid);
+}
+
+.effect-grid .effect-track > .is-same {
+  background: var(--axis);
+}
+
+.effect-grid em {
+  position: absolute;
+  top: calc(100% + 4px);
+  translate: -50% 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+
+.effect-note {
+  position: relative;
+  margin: 12px 0 4px;
+  color: var(--text-secondary);
+}
+
+/* On a phone the bar goes under its label and gets the full width. */
+@media (max-width: 600px) {
+  .effects {
+    --effect-columns: minmax(0, 1fr) auto;
+  }
+
+  .effect-row {
+    row-gap: 6px;
+    padding-block: 8px;
+  }
+
+  .effect-row > .effect-track {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .effect-head,
+  .effect-grid {
+    padding: 0;
+  }
+
+  .effect-head .effect-track > * {
+    padding-inline: 4px;
+  }
+
+  .effect-head > .effect-track,
+  .effect-grid > .effect-track {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+
+  /* The lines would run through the labels. */
+  .effect-grid .effect-track > span {
+    top: auto;
+    height: 0;
+  }
+}
+
+.close-band polygon {
+  fill: var(--accent-wash);
+}
+
+.close-band line {
+  stroke: var(--text-secondary);
+  stroke-dasharray: 4 4;
+}
+
+.close-band text {
+  fill: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+
+.biggest-miss {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.biggest-miss strong {
+  color: var(--text-primary);
+}
+
 .method-notes {
   margin-top: 16px;
-  max-width: 760px;
+}
+
+.method-notes p {
+  max-width: 720px;
+}
+
+.foldout > .grid {
+  margin-top: 14px;
+}
+
+.takeaway {
+  max-width: 22ch;
+  margin: 56px 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.takeaway em {
+  font-style: normal;
+  color: var(--series-1);
 }
 
 .method-notes p {
@@ -935,23 +1043,9 @@ body {
   font-size: 0.92em;
 }
 
-@media (max-width: 600px) {
-  .forest-plot {
-    inset: 0 48px 0 140px;
-  }
-
-  .forest-row {
-    grid-template-columns: 140px 1fr 48px;
-  }
-
-  .forest-tick-minor {
-    display: none;
-  }
-}
-
 .findings {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -999,6 +1093,173 @@ body {
 
 .simulator {
   margin-bottom: 16px;
+}
+
+.guess {
+  margin-bottom: 16px;
+}
+
+.guess-study {
+  margin: 16px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--accent-wash);
+}
+
+.guess-study h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.guess-study dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+}
+
+.guess-study dt {
+  color: var(--text-secondary);
+}
+
+.guess-study dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.guess-row {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 3rem;
+  gap: 12px;
+  align-items: center;
+  min-height: 36px;
+}
+
+.guess-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.guess-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.guess-row input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--series-1);
+}
+
+/* The middle of a slider's handle stops 8px before each end, so the dots do too. */
+.guess-track {
+  position: relative;
+  height: 2px;
+  margin: 0 8px;
+  background: var(--grid);
+}
+
+.guess-dot {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  animation: guess-in 0.35s ease-out;
+}
+
+.guess-dot.is-model {
+  border: 3px solid var(--text-secondary);
+  background: var(--surface-1);
+}
+
+.guess-dot.is-study {
+  background: var(--series-1);
+}
+
+@keyframes guess-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guess-dot {
+    animation: none;
+  }
+}
+
+.guess-ticks {
+  min-height: 20px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.guess-ticks .guess-track {
+  height: 1em;
+  background: none;
+}
+
+.guess-ticks .guess-track span {
+  position: absolute;
+  translate: -50% 0;
+  line-height: 1;
+}
+
+.guess-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-start;
+  margin-top: 16px;
+}
+
+/* Room for three lines, so the page does not jump when the answer comes in. */
+.guess-verdict {
+  flex: 1 1 320px;
+  min-height: 4.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.guess-verdict p {
+  margin: 0 0 4px;
+}
+
+.guess-verdict strong {
+  color: var(--text-primary);
+}
+
+.guess-footer .ask-button {
+  min-height: 44px;
+}
+
+/* On a phone the line gets the full width, under its label and number. */
+@media (max-width: 600px) {
+  .guess-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+    padding-block: 6px;
+  }
+
+  .guess-row > :nth-child(2) {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+
+  .guess-row .guess-track:not(.guess-ticks *) {
+    margin-block: 7px;
+  }
+
+  .guess-ticks {
+    padding: 0;
+  }
+
+  .guess-verdict {
+    min-height: 8.5rem;
+  }
 }
 
 .sim-body {
@@ -1208,7 +1469,7 @@ body {
 }
 
 /* Grey, panel and marks, not blue like the panel above: blue follows the selection, and these never change. */
-.limits {
+.foldout {
   --mark: #5f5f5f;
   margin-top: 44px;
   padding: 16px;
@@ -1217,7 +1478,7 @@ body {
   box-shadow: 0 0 0 1px var(--border);
 }
 
-.limits summary {
+.foldout summary {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -1227,29 +1488,29 @@ body {
   cursor: pointer;
 }
 
-.limits summary::-webkit-details-marker {
+.foldout summary::-webkit-details-marker {
   display: none;
 }
 
-.limits summary:focus-visible {
+.foldout summary:focus-visible {
   outline: 2px solid var(--series-1);
   outline-offset: 4px;
 }
 
-.limits-toggle {
+.foldout-toggle {
   flex: none;
   background: var(--surface-1);
 }
 
-.limits-toggle::before {
+.foldout-toggle::before {
   content: "Show";
 }
 
-.limits[open] .limits-toggle::before {
+.foldout[open] .foldout-toggle::before {
   content: "Hide";
 }
 
-.limits h2 {
+.foldout h2 {
   font-size: 1.25rem;
   letter-spacing: -0.01em;
 }
@@ -1373,7 +1634,7 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-  .limits {
+  .foldout {
     --mark: #757575;
   }
 }
@@ -1587,7 +1848,7 @@ body {
 
 @media (max-width: 600px) {
   .panel,
-  .limits {
+  .foldout {
     margin-inline: -8px;
     padding: 12px;
   }

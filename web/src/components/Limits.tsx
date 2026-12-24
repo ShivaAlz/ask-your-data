@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { shareOfTopRegions } from "../data/aggregate";
 import { REGIONS, type DashboardData, type Region, type Study } from "../data/types";
+import { Foldout } from "./Foldout";
 
 const MIN_STUDIES_TO_COMPARE = 4;
 const CAUSES = ["Wider criteria", "More awareness", "Better screening", "Real change?"];
@@ -65,7 +66,7 @@ const Meter = ({ label, count, total }: { label: string; count: number; total: n
   </div>
 );
 
-// Always about all studies, whatever region is picked. Closed at first, the title and the line under it say what is inside.
+// Always about all studies, whatever region is picked.
 export const Limits = ({ data }: { data: DashboardData }) => {
   const total = data.studies.length;
   const spread = widestSpread(data.studies);
@@ -76,16 +77,10 @@ export const Limits = ({ data }: { data: DashboardData }) => {
   const withRatio = data.sexRatio.reduce((sum, row) => sum + row.studies_with_ratio, 0);
 
   return (
-    <details className="limits">
-      <summary>
-        <div>
-          <h2>What these numbers can't tell you</h2>
-          <p className="panel-text">
-            Four things to know before you quote them. They are about all {total} studies, whatever region you pick.
-          </p>
-        </div>
-        <span className="ghost-button limits-toggle" />
-      </summary>
+    <Foldout
+      title="What these numbers can't tell you"
+      text={`Four things to know before you quote them. They are about all ${total} studies, whatever region you pick.`}
+    >
       <ul className="limit-list">
         <Limit title="They are not national rates" picture={<SpreadStrip studies={spread} />}>
           {spread.length} studies from the {spread[0].country}, all published in {spread[0].year_published}, report{" "}
@@ -134,6 +129,6 @@ export const Limits = ({ data }: { data: DashboardData }) => {
         generated {new Date(data.generatedAt).toLocaleDateString("en-GB")}. The <a href="#/model">Model</a> page tests
         which study features explain the differences.
       </p>
-    </details>
+    </Foldout>
   );
 };

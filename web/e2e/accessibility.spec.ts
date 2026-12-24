@@ -13,6 +13,9 @@ for (const { name, path } of PAGES) {
     test(`${name} has no accessibility problems axe can find (${colorScheme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
       await page.goto(path);
+      // Closed sections would be skipped, so open them first.
+      await expect(page.locator("h2").first()).toBeVisible();
+      for (const closed of await page.locator("details:not([open]) > summary").all()) await closed.click();
       await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
 
       const { violations } = await new AxeBuilder({ page }).analyze();
