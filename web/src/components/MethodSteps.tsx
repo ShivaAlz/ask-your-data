@@ -29,9 +29,10 @@ export const MethodSteps = ({ studies, cv }: { studies: number; cv: string }) =>
             </span>
           ))}
         </div>
-        <h3 className="finding-headline">Hide a fifth, guess it from the rest</h3>
+        <h3 className="finding-headline">Hide one part, guess it from the rest</h3>
         <p className="finding-body">
-          Each fifth gets its turn, so the scores come from studies the model did not see. In technical terms: {cv}.
+          I split the studies into 5 parts. Each part gets its turn to be hidden, so the scores come from studies the
+          model did not see. In technical terms: {cv}.
         </p>
       </li>
     </ol>
