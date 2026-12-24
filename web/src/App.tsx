@@ -28,7 +28,7 @@ export const App = () => {
   }, []);
 
   return (
-    <div className="app">
+    <div className="app" data-page={page}>
       <header className="app-header">
         <div>
           <h1>

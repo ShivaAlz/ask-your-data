@@ -389,7 +389,31 @@ th {
 /* ---- Hero ---- */
 
 body {
+  --page-accent: var(--link);
   background: linear-gradient(180deg, var(--hero-from) 0, var(--hero-to) 520px) no-repeat, var(--page);
+}
+
+/* Each page has its own tint at the top. Buttons and charts stay blue everywhere, since there the color means something. */
+body:has([data-page="model"]) {
+  --hero-from: #f0eafc;
+  --page-accent: #6b46c1;
+}
+
+body:has([data-page="ask"]) {
+  --hero-from: #e0f4f1;
+  --page-accent: #0b7268;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:has([data-page="model"]) {
+    --hero-from: #211a3b;
+    --page-accent: #b79cf5;
+  }
+
+  body:has([data-page="ask"]) {
+    --hero-from: #0c2b2a;
+    --page-accent: #5cc9bc;
+  }
 }
 
 .app-header h1 {
@@ -445,6 +469,11 @@ body {
 .hero-headline em {
   font-style: normal;
   color: var(--series-1);
+}
+
+.hero .kicker,
+[data-page="model"] .hero-headline em {
+  color: var(--page-accent);
 }
 
 .hero-body {
@@ -1020,18 +1049,39 @@ body {
 }
 
 .takeaway {
-  max-width: 22ch;
-  margin: 56px 0;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-bottom: 16px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  background: var(--hero-from);
+}
+
+.takeaway p {
+  flex: 1 1 320px;
+  max-width: 30ch;
+  margin: 0;
+  font-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 .takeaway em {
   font-style: normal;
-  color: var(--series-1);
+  color: var(--page-accent);
+}
+
+.takeaway .ask-link {
+  margin: 0;
+}
+
+.takeaway + .foldout {
+  margin-top: 0;
 }
 
 .method-notes p {

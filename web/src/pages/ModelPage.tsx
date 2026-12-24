@@ -31,9 +31,14 @@ const Model = ({ results }: { results: ModelResults }) => {
       <FindingCards results={results} />
       <StudySimulator coefficients={results.coefficients} predictions={results.predictions} />
 
-      <p className="takeaway">
-        Next time you see an autism statistic, ask <em>when, where and how</em> they counted.
-      </p>
+      <section className="takeaway">
+        <p>
+          Next time you see an autism statistic, ask <em>when, where and how</em> they counted.
+        </p>
+        <a className="ask-link" href="#/ask">
+          Ask this data a question
+        </a>
+      </section>
 
       <Foldout
         title="How the model works"
