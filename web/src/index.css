@@ -1035,14 +1035,6 @@ body:has([data-page="ask"]) {
   color: var(--text-primary);
 }
 
-.method-notes {
-  margin-top: 16px;
-}
-
-.method-notes p {
-  max-width: 720px;
-}
-
 .foldout > .grid {
   margin-top: 14px;
 }
@@ -1083,13 +1075,76 @@ body:has([data-page="ask"]) {
   margin-top: 0;
 }
 
-.method-notes p {
-  color: var(--text-secondary);
-  line-height: 1.6;
+.method {
+  margin-top: 16px;
 }
 
-.method-notes code {
-  font-size: 0.92em;
+.method-steps,
+.method-cautions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.method-steps li {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--hero-from);
+}
+
+/* Five parts of the data. The model learns from four and has to guess the hidden one. */
+.fold-strip {
+  display: flex;
+  gap: 4px;
+  height: 2.5rem;
+}
+
+.fold-strip span {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--page-accent);
+  border-radius: 6px;
+  background: var(--page-accent);
+  color: var(--page-accent);
+  font-weight: 700;
+}
+
+.fold-strip .is-hidden {
+  border-style: dashed;
+  background: none;
+}
+
+.method-title {
+  margin: 24px 0 0;
+  font-size: 1rem;
+}
+
+.method-cautions {
+  gap: 12px 28px;
+}
+
+.method-cautions dt {
+  font-weight: 600;
+}
+
+.method-cautions dd {
+  margin: 2px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.method-code {
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.method-code a {
+  color: var(--link);
 }
 
 .findings {
