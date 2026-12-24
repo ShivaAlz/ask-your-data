@@ -2,7 +2,7 @@ import { paperLink, paperTitle } from "../data/papers";
 import type { Study } from "../data/types";
 import { Icon } from "./Icon";
 
-type PaperCardProps = { studies: Study[]; onClose: () => void };
+type PaperCardProps = { studies: Study[]; preview: Study | null; onClose: () => void };
 
 const Paper = ({ study }: { study: Study }) => {
   const link = paperLink(study);
@@ -38,9 +38,17 @@ const Paper = ({ study }: { study: Study }) => {
 
 // The paper behind the dot someone clicked. Without one it says that the dots can be clicked, in the same space,
 // so the page does not jump.
-export const PaperCard = ({ studies, onClose }: PaperCardProps) => (
+export const PaperCard = ({ studies, preview, onClose }: PaperCardProps) => (
   <div className={studies.length > 0 ? "paper-card" : "paper-card is-empty"} role="status">
-    {studies.length === 0 ? (
+    {studies.length === 0 && preview ? (
+      // Hidden from screen readers, which already read the study out from the chart.
+      <p aria-hidden="true">
+        <strong>
+          {preview.author} ({preview.year_published})
+        </strong>
+        , {preview.country}, {preview.prevalence_per_1000} per 1,000. <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Enter</kbd> for the paper.
+      </p>
+    ) : studies.length === 0 ? (
       <p>
         <Icon name="pointer" /> The paper you click shows up here.
       </p>

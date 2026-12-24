@@ -95,7 +95,7 @@ export const EffectsForest = ({ effects }: { effects: Effect[] }) => {
               <span className="forest-label">
                 {row.effect.level}
                 {row.effect.factor !== "Publication year" && row.effect.factor !== "Sample size" && (
-                  <span className="forest-n"> ({row.effect.studies})</span>
+                  <span> ({row.effect.studies})</span>
                 )}
               </span>
               <div className="forest-track">

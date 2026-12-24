@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import {
   CartesianGrid,
   ReferenceArea,
@@ -18,6 +18,7 @@ import { useChartColors } from "../components/useChartColors";
 import { paperLink, paperTitle, studiesAtSameSpot } from "../data/papers";
 import { isInPeriod, type Period } from "../data/periods";
 import type { Study } from "../data/types";
+import { useDotKeys } from "./useDotKeys";
 
 // Editions of the DSM (the US diagnostic manual) that changed how autism is defined.
 const DSM_EDITIONS = [
@@ -56,9 +57,19 @@ export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: P
   const hasContext = context.length > 0;
   const everyStudy = useMemo(() => [...focus, ...context], [focus, context]);
   const [clicked, setClicked] = useState<Study[]>([]);
-  const openPaper = (point: unknown) => setClicked(studiesAtSameSpot(everyStudy, studyOf(point)));
-  const current = period ? focus.filter((study) => isInPeriod(study, period)) : focus;
+  const current = useMemo(() => (period ? focus.filter((study) => isInPeriod(study, period)) : focus), [focus, period]);
   const otherYears = period ? focus.filter((study) => !isInPeriod(study, period)) : [];
+
+  const chartRef = useRef<HTMLDivElement>(null);
+  const showPaper = (study: Study) => setClicked(studiesAtSameSpot(everyStudy, study));
+  const closePaper = () => setClicked([]);
+  // The keyboard goes through the highlighted dots, or through all of them when none is highlighted.
+  const dotKeys = useDotKeys({ studies: current.length > 0 ? current : everyStudy, onOpen: showPaper, onClose: closePaper });
+  const openPaper = (point: unknown) => {
+    showPaper(studyOf(point));
+    dotKeys.moveTo(studyOf(point));
+  };
+  const ringed = dotKeys.active ? [dotKeys.active] : clicked.slice(0, 1);
 
   return (
     <ChartCard
@@ -94,77 +105,87 @@ export const PrevalenceScatter = memo(({ focus, context, focusLabel, period }: P
           ...(hasContext ? [{ label: "Other studies", color: colors.context, shape: "dot" as const }] : []),
         ]}
       />
-      <ResponsiveContainer width="100%" height={320}>
-        <ScatterChart margin={{ top: 24, right: 16, bottom: 8, left: 0 }}>
-          <CartesianGrid stroke={colors.grid} vertical={false} />
-          <XAxis
-            type="number"
-            dataKey="year_published"
-            domain={[1960, 2025]}
-            ticks={[1960, 1970, 1980, 1990, 2000, 2010, 2020]}
-            stroke={colors.axis}
-            tick={{ fill: colors.textSecondary, fontSize: 12 }}
-            tickLine={false}
-          />
-          <YAxis
-            type="number"
-            dataKey="prevalence_per_1000"
-            scale="log"
-            domain={[0.05, 100]}
-            ticks={[0.1, 1, 10, 100]}
-            allowDataOverflow
-            stroke={colors.axis}
-            tick={{ fill: colors.textSecondary, fontSize: 12 }}
-            tickLine={false}
-            axisLine={false}
-            width={44}
-          />
-          {period && (
-            <ReferenceArea
-              x1={period.from - 0.5}
-              x2={Math.min(period.to + 0.5, 2025)}
-              fill={colors.series}
-              fillOpacity={0.08}
-              ifOverflow="hidden"
-            />
-          )}
-          {DSM_EDITIONS.map((edition) => (
-            <ReferenceLine
-              key={edition.label}
-              x={edition.year}
+      <div ref={chartRef} className="dot-chart" aria-label="Studies on the chart, by year. Press Enter to see the paper." {...dotKeys.sliderProps}>
+        <ResponsiveContainer width="100%" height={320}>
+          <ScatterChart accessibilityLayer={false} margin={{ top: 24, right: 16, bottom: 8, left: 0 }}>
+            <CartesianGrid stroke={colors.grid} vertical={false} />
+            <XAxis
+              type="number"
+              dataKey="year_published"
+              domain={[1960, 2025]}
+              ticks={[1960, 1970, 1980, 1990, 2000, 2010, 2020]}
               stroke={colors.axis}
-              label={{ value: edition.label, position: "top", fill: colors.textSecondary, fontSize: 11 }}
+              tick={{ fill: colors.textSecondary, fontSize: 12 }}
+              tickLine={false}
             />
-          ))}
-          <Tooltip
-            cursor={false}
-            content={({ active, payload }) => {
-              const study = payload?.[0]?.payload as Study | undefined;
-              if (!active || !study) return null;
-              return (
-                <ChartTooltip
-                  title={`${study.author} (${study.year_published})`}
-                  lines={[
-                    { label: "Country", value: study.country },
-                    { label: "Per 1,000", value: study.prevalence_per_1000 },
-                    { label: "Sample size", value: formatSample(study.sample_size) },
-                  ]}
-                  hint="Click for the paper"
-                />
-              );
-            }}
-          />
-          {hasContext && (
-            <Scatter data={context} zIndex={590} fill={colors.context} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
-          )}
-          {period && (
-            <Scatter data={otherYears} zIndex={600} fill={colors.series} fillOpacity={0.22} shape={Dot} onClick={openPaper} isAnimationActive={false} />
-          )}
-          <Scatter data={current} zIndex={610} fill={colors.series} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
-          <Scatter data={clicked.slice(0, 1)} zIndex={620} shape={SelectedRing} isAnimationActive={false} />
-        </ScatterChart>
-      </ResponsiveContainer>
-      <PaperCard studies={clicked} onClose={() => setClicked([])} />
+            <YAxis
+              type="number"
+              dataKey="prevalence_per_1000"
+              scale="log"
+              domain={[0.05, 100]}
+              ticks={[0.1, 1, 10, 100]}
+              allowDataOverflow
+              stroke={colors.axis}
+              tick={{ fill: colors.textSecondary, fontSize: 12 }}
+              tickLine={false}
+              axisLine={false}
+              width={44}
+            />
+            {period && (
+              <ReferenceArea
+                x1={period.from - 0.5}
+                x2={Math.min(period.to + 0.5, 2025)}
+                fill={colors.series}
+                fillOpacity={0.08}
+                ifOverflow="hidden"
+              />
+            )}
+            {DSM_EDITIONS.map((edition) => (
+              <ReferenceLine
+                key={edition.label}
+                x={edition.year}
+                stroke={colors.axis}
+                label={{ value: edition.label, position: "top", fill: colors.textSecondary, fontSize: 12 }}
+              />
+            ))}
+            <Tooltip
+              cursor={false}
+              content={({ active, payload }) => {
+                const study = payload?.[0]?.payload as Study | undefined;
+                if (!active || !study) return null;
+                return (
+                  <ChartTooltip
+                    title={`${study.author} (${study.year_published})`}
+                    lines={[
+                      { label: "Country", value: study.country },
+                      { label: "Per 1,000", value: study.prevalence_per_1000 },
+                      { label: "Sample size", value: formatSample(study.sample_size) },
+                    ]}
+                    hint="Click for the paper"
+                  />
+                );
+              }}
+            />
+            {hasContext && (
+              <Scatter data={context} zIndex={590} fill={colors.context} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
+            )}
+            {period && (
+              <Scatter data={otherYears} zIndex={600} fill={colors.series} fillOpacity={0.22} shape={Dot} onClick={openPaper} isAnimationActive={false} />
+            )}
+            <Scatter data={current} zIndex={610} fill={colors.series} stroke={colors.surface} shape={Dot} onClick={openPaper} isAnimationActive={false} />
+            <Scatter data={ringed} zIndex={620} shape={SelectedRing} isAnimationActive={false} />
+          </ScatterChart>
+        </ResponsiveContainer>
+      </div>
+      <PaperCard
+        studies={clicked}
+        preview={dotKeys.active}
+        onClose={() => {
+          closePaper();
+          // The Close button is gone now, so the keyboard goes back to the chart.
+          chartRef.current?.focus({ preventScroll: true });
+        }}
+      />
     </ChartCard>
   );
 });
