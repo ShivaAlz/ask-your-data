@@ -393,7 +393,7 @@ body {
   background: linear-gradient(180deg, var(--hero-from) 0, var(--hero-to) 520px) no-repeat, var(--page);
 }
 
-/* Each page has its own tint at the top. Buttons and charts stay blue everywhere, since there the color means something. */
+/* Each page has its own color for backgrounds and highlighted words. Buttons and charts stay blue everywhere, since there the color means something. */
 body:has([data-page="model"]) {
   --hero-from: #f0eafc;
   --page-accent: #6b46c1;
@@ -456,7 +456,7 @@ body:has([data-page="ask"]) {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--link);
+  color: var(--page-accent);
 }
 
 .hero-headline {
@@ -471,7 +471,6 @@ body:has([data-page="ask"]) {
   color: var(--series-1);
 }
 
-.hero .kicker,
 [data-page="model"] .hero-headline em {
   color: var(--page-accent);
 }
@@ -1112,7 +1111,7 @@ body:has([data-page="ask"]) {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--series-1);
+  color: var(--page-accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1153,7 +1152,7 @@ body:has([data-page="ask"]) {
   margin: 16px 0;
   padding: 14px 18px;
   border-radius: 12px;
-  background: var(--accent-wash);
+  background: var(--hero-from);
 }
 
 .guess-study h3 {
@@ -1365,7 +1364,7 @@ body:has([data-page="ask"]) {
 }
 
 .sim-result {
-  background: var(--accent-wash);
+  background: var(--hero-from);
   border-radius: 12px;
   padding: 18px;
 }
@@ -1382,7 +1381,7 @@ body:has([data-page="ask"]) {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--series-1);
+  color: var(--page-accent);
   font-variant-numeric: tabular-nums;
 }
 
