@@ -70,7 +70,7 @@ export const AskPage = () => {
       <section className="hero ask-hero">
         <div className="hero-text">
           <p className="kicker">Ask your data</p>
-          <h2 className="hero-headline">How common is autism, and why do studies disagree?</h2>
+          <h2 className="hero-headline">Curious about autism numbers? Just ask.</h2>
           <p className="hero-body">
             Ask in plain English. Claude looks through 207 published studies and answers with a chart, the SQL behind it
             and, for "why" questions, the studies it used.
