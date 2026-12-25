@@ -1,14 +1,14 @@
-import { EffectBars } from "../charts/EffectBars";
-import { FactorBars } from "../charts/FactorBars";
-import { ModelComparison } from "../charts/ModelComparison";
-import { PredictedVsActual } from "../charts/PredictedVsActual";
+import { lazy } from "react";
 import { FindingCards } from "../components/FindingCards";
 import { Foldout } from "../components/Foldout";
 import { GuessGame } from "../components/GuessGame";
+import { LazyPart } from "../components/LazyPart";
 import { MethodSteps } from "../components/MethodSteps";
 import { StudySimulator } from "../components/StudySimulator";
 import { closeGuesses } from "../data/modelScores";
 import { useModelResults, type ModelResults } from "../data/useModelResults";
+
+const ModelCharts = lazy(() => import("./ModelCharts").then((file) => ({ default: file.ModelCharts })));
 
 const Model = ({ results }: { results: ModelResults }) => {
   const close = closeGuesses(results.predictions);
@@ -45,20 +45,9 @@ const Model = ({ results }: { results: ModelResults }) => {
         title="How the model works"
         text="For the curious: which facts matter, how far off the model is, and how I built it."
       >
-        <div className="grid">
-          <div className="span-2">
-            <FactorBars factors={results.factors} />
-          </div>
-          <div className="span-2">
-            <EffectBars effects={results.effects} />
-          </div>
-          <div className="span-2">
-            <PredictedVsActual predictions={results.predictions} />
-          </div>
-          <div className="span-2">
-            <ModelComparison models={results.models} cv={results.cv} />
-          </div>
-        </div>
+        <LazyPart waiting={<p className="status">Loading charts…</p>}>
+          <ModelCharts results={results} />
+        </LazyPart>
 
         <MethodSteps studies={results.studies} cv={results.cv} />
       </Foldout>
@@ -68,7 +57,7 @@ const Model = ({ results }: { results: ModelResults }) => {
 
 export const ModelPage = () => {
   const state = useModelResults();
-  if (state.status === "loading") return <p className="status">Loading model results…</p>;
+  if (state.status === "loading") return <p className="status page-loading">Loading model results…</p>;
   if (state.status === "error") return <p className="status error">{state.message}</p>;
   return <Model results={state.results} />;
 };

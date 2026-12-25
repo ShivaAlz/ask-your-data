@@ -374,6 +374,11 @@ th {
   font-size: 0.875rem;
 }
 
+/* Keeps the footer off the screen until the page is there, so it does not jump. */
+.page-loading {
+  min-height: 100vh;
+}
+
 .status.error {
   color: var(--error);
 }

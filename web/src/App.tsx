@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
+import { lazy, useEffect, useState } from "react";
+import { LazyPart } from "./components/LazyPart";
 import { SpectrumMark } from "./components/SpectrumMark";
-import { AskPage } from "./pages/AskPage";
-import { DashboardPage } from "./pages/DashboardPage";
-import { ModelPage } from "./pages/ModelPage";
 
 // Hash routing (#/, #/model and #/ask) so the app works on GitHub Pages without server rewrites.
 type Page = "dashboard" | "model" | "ask";
@@ -13,7 +11,12 @@ const pageFromHash = (): Page => {
   return "dashboard";
 };
 
-const PAGES = { dashboard: DashboardPage, model: ModelPage, ask: AskPage };
+// Each page is its own file, so a visitor only downloads the one they open.
+const PAGES = {
+  dashboard: lazy(() => import("./pages/DashboardPage").then((file) => ({ default: file.DashboardPage }))),
+  model: lazy(() => import("./pages/ModelPage").then((file) => ({ default: file.ModelPage }))),
+  ask: lazy(() => import("./pages/AskPage").then((file) => ({ default: file.AskPage }))),
+};
 
 export const App = () => {
   const [page, setPage] = useState<Page>(pageFromHash);
@@ -26,6 +29,8 @@ export const App = () => {
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
+
+  const Current = PAGES[page];
 
   return (
     <div className="app" data-page={page}>
@@ -49,7 +54,11 @@ export const App = () => {
           </a>
         </nav>
       </header>
-      <main>{(() => { const Current = PAGES[page]; return <Current />; })()}</main>
+      <main>
+        <LazyPart key={page} waiting={<p className="status page-loading">Loading…</p>}>
+          <Current />
+        </LazyPart>
+      </main>
       <footer className="app-footer">
         <p>
           Built by Shiva Alemzadeh, Ph.D., software engineer in Vienna.

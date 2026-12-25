@@ -1,12 +1,9 @@
-import { useDeferredValue, useMemo, useState } from "react";
-import { CountryBars } from "../charts/CountryBars";
-import { DecadeLine } from "../charts/DecadeLine";
-import { PrevalenceScatter } from "../charts/PrevalenceScatter";
-import { SampleSizeBars } from "../charts/SampleSizeBars";
+import { lazy, useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { WorldMap } from "../charts/WorldMap";
 import { Crowd } from "../components/Crowd";
 import { Hero } from "../components/Hero";
 import { Icon } from "../components/Icon";
+import { LazyPart } from "../components/LazyPart";
 import { Limits } from "../components/Limits";
 import { PanelControls } from "../components/PanelControls";
 import { RatioTile } from "../components/RatioTile";
@@ -26,6 +23,17 @@ import {
 import { isInPeriod, PERIODS } from "../data/periods";
 import { REGIONS, type DashboardData, type Region } from "../data/types";
 import { useDashboardData } from "../data/useDashboardData";
+
+// These four use the chart library, so they load after the text, the children and the map.
+const CountryBars = lazy(() => import("../charts/CountryBars").then((file) => ({ default: file.CountryBars })));
+const DecadeLine = lazy(() => import("../charts/DecadeLine").then((file) => ({ default: file.DecadeLine })));
+const PrevalenceScatter = lazy(() => import("../charts/PrevalenceScatter").then((file) => ({ default: file.PrevalenceScatter })));
+const SampleSizeBars = lazy(() => import("../charts/SampleSizeBars").then((file) => ({ default: file.SampleSizeBars })));
+
+// An empty card about as tall as the chart, so the page below does not jump when the chart arrives.
+const ChartPart = ({ height, children }: { height: number; children: ReactNode }) => (
+  <LazyPart waiting={<div className="card" style={{ minHeight: height }} />}>{children}</LazyPart>
+);
 
 const ALL_REGIONS: ReadonlySet<Region> = new Set(REGIONS);
 
@@ -163,12 +171,14 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
               onSelect={setCountry}
             />
             <div className="span-2">
-              <PrevalenceScatter
-                focus={linked.focus}
-                context={linked.context}
-                focusLabel={country ?? focusLabel}
-                period={period}
-              />
+              <ChartPart height={565}>
+                <PrevalenceScatter
+                  focus={linked.focus}
+                  context={linked.context}
+                  focusLabel={country ?? focusLabel}
+                  period={period}
+                />
+              </ChartPart>
             </div>
           </div>
         </section>
@@ -190,30 +200,34 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
 
         <SectionHead title="Over time" text="Averages by decade of publication." />
         <div className="grid">
-          <DecadeLine
-            title={
-              decadeValues.length >= 2
-                ? `Average prevalence went from ${decadeValues[0]} to ${decadeValues.at(-1)} per 1,000`
-                : "Prevalence by decade"
-            }
-            subtitle="Average reported cases per 1,000, by decade of publication"
-            rows={view.decades}
-            valueLabel="Avg per 1,000"
-            focusLabel={focusLabel}
-            showComparison={isHighlighting}
-          />
-          <DecadeLine
-            title={
-              ratioValues.length
-                ? `About ${Math.round(ratioValues.reduce((a, b) => a + b, 0) / ratioValues.length)} boys for every girl`
-                : "Male to female ratio"
-            }
-            subtitle="Average male:female ratio by decade, for the studies that report it"
-            rows={view.sexRatio}
-            valueLabel="Male:female"
-            focusLabel={focusLabel}
-            showComparison={isHighlighting}
-          />
+          <ChartPart height={351}>
+            <DecadeLine
+              title={
+                decadeValues.length >= 2
+                  ? `Average prevalence went from ${decadeValues[0]} to ${decadeValues.at(-1)} per 1,000`
+                  : "Prevalence by decade"
+              }
+              subtitle="Average reported cases per 1,000, by decade of publication"
+              rows={view.decades}
+              valueLabel="Avg per 1,000"
+              focusLabel={focusLabel}
+              showComparison={isHighlighting}
+            />
+          </ChartPart>
+          <ChartPart height={351}>
+            <DecadeLine
+              title={
+                ratioValues.length
+                  ? `About ${Math.round(ratioValues.reduce((a, b) => a + b, 0) / ratioValues.length)} boys for every girl`
+                  : "Male to female ratio"
+              }
+              subtitle="Average male:female ratio by decade, for the studies that report it"
+              rows={view.sexRatio}
+              valueLabel="Male:female"
+              focusLabel={focusLabel}
+              showComparison={isHighlighting}
+            />
+          </ChartPart>
         </div>
 
         <SectionHead
@@ -221,8 +235,12 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
           text="Which countries publish the most, and whether small and large studies report different numbers."
         />
         <div className="grid">
-          <CountryBars countries={view.countries} />
-          <SampleSizeBars rows={view.sampleSize} focusLabel={focusLabel} showComparison={isHighlighting} />
+          <ChartPart height={472}>
+            <CountryBars countries={view.countries} />
+          </ChartPart>
+          <ChartPart height={472}>
+            <SampleSizeBars rows={view.sampleSize} focusLabel={focusLabel} showComparison={isHighlighting} />
+          </ChartPart>
         </div>
       </div>
 
@@ -233,7 +251,7 @@ const Dashboard = ({ data }: { data: DashboardData }) => {
 
 export const DashboardPage = () => {
   const state = useDashboardData();
-  if (state.status === "loading") return <p className="status">Loading data…</p>;
+  if (state.status === "loading") return <p className="status page-loading">Loading data…</p>;
   if (state.status === "error") return <p className="status error">{state.message}</p>;
   return <Dashboard data={state.data} />;
 };

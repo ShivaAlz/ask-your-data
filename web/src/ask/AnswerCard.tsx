@@ -1,8 +1,21 @@
-import { useState } from "react";
+import { lazy, useState } from "react";
+import { LazyPart } from "../components/LazyPart";
+import { canDraw, chartHeight, formatCell, labelOf } from "./answerData";
 import type { Answer, Source, Step } from "./api";
-import { AnswerChart, canDraw, formatCell, labelOf } from "./AnswerChart";
+
+const AnswerChart = lazy(() => import("./AnswerChart").then((file) => ({ default: file.AnswerChart })));
 
 type Answered = Extract<Answer, { status: "answered" }>;
+
+const AnswerNumber = ({ answer }: { answer: Answered }) => {
+  const column = answer.chart.y ?? "";
+  return (
+    <div className="answer-number">
+      <span className="stat-value">{formatCell(answer.rows[0][column], column)}</span>
+      <span className="stat-label">{labelOf(column)}</span>
+    </div>
+  );
+};
 
 const AnswerTable = ({ answer }: { answer: Answered }) => (
   <div className="table-wrap">
@@ -141,7 +154,13 @@ export const AnswerCard = ({ answer }: { answer: Answer }) => {
         <p className="empty">The query ran but found no matching studies.</p>
       ) : drawable && !showTable ? (
         <div className="chart">
-          <AnswerChart chart={answer.chart} rows={answer.rows} columns={answer.columns} />
+          {answer.chart.type === "number" ? (
+            <AnswerNumber answer={answer} />
+          ) : (
+            <LazyPart waiting={<div style={{ height: chartHeight(answer.chart, answer.rows) }} />}>
+              <AnswerChart chart={answer.chart} rows={answer.rows} columns={answer.columns} />
+            </LazyPart>
+          )}
         </div>
       ) : (
         <AnswerTable answer={answer} />
